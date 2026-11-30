@@ -67,6 +67,11 @@ export const blogPostPaths = {
     en: '/en/blog/seo-translation',
     fr: '/fr/blog/traduction-seo',
   },
+  'auditoria-seo-de-mi-web-que-cambie': {
+    es: '/blog/auditoria-seo-de-mi-web-que-cambie',
+    en: '/en/blog/seo-audit-of-my-website-what-i-changed',
+    fr: '/fr/blog/audit-seo-de-mon-site-ce-que-j-ai-change',
+  },
 };
 
 // German, Italian and Catalan are not published (15/11/2026): each of their pages

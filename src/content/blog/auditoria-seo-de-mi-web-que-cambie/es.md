@@ -1,6 +1,6 @@
 ---
 slug: "auditoria-seo-de-mi-web-que-cambie"
-translationKey: "auditoria-seo-de-mi-web"
+translationKey: "auditoria-seo-de-mi-web-que-cambie"
 title: "Auditoría SEO de mi web: qué cambié en 10 días y por qué"
 description: "Audité mi propia web con Screaming Frog, Ahrefs y Search Console. Te cuento qué estaba mal, qué cambié y qué datos tengo 10 días después."
 date: "2026-11-27"
