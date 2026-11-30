@@ -1,6 +1,6 @@
 ---
 slug: "seo-audit-of-my-website-what-i-changed"
-translationKey: "auditoria-seo-de-mi-web"
+translationKey: "auditoria-seo-de-mi-web-que-cambie"
 title: "SEO audit of my website: what I changed in 10 days"
 description: "I audited my own website with Screaming Frog, Ahrefs and Search Console. Here's what was wrong, what I changed and what the data says 10 days later."
 date: "2026-11-27"
