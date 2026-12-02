@@ -3,13 +3,13 @@ slug: "traduccion-seo"
 translationKey: "traduccion-seo"
 title: "Traducción SEO: cómo traducir tu web sin perder posicionamiento"
 seoTitle: "Traducción SEO: traduce tu web sin perder posicionamiento"
-description: "He terminado el curso de SEO internacional de Semrush. Te cuento qué hace falta para traducir tu web sin perder posicionamiento en Google."
+description: "He aplicado en mi web el curso de SEO internacional de Semrush. Te cuento qué hace falta para traducir tu web sin perder posicionamiento en Google."
 date: "2026-11-17"
 tags: ["traducción SEO", "SEO internacional", "hreflang", "localización"]
 lang: "es"
 ---
 
-La semana pasada te conté que estaba haciendo el curso de SEO internacional de Semrush Academy, impartido por Aleyda Solis. Ya lo he terminado y tengo la certificación. Si tuviera que resumir las trece lecciones en una frase, sería esta: **la traducción SEO no consiste en traducir los textos palabra por palabra, sino en conseguir que cada versión de tu web posicione en su propio mercado: que Google sepa qué versión mostrar en cada país y que cada una use las palabras que de verdad se buscan allí**.
+He aplicado en mi propia web lo que enseña el curso de SEO internacional de Semrush Academy, impartido por Aleyda Solis, y ya tengo la certificación. Si tuviera que resumir lo aprendido en una frase, sería esta: **la traducción SEO no consiste en traducir los textos palabra por palabra, sino en conseguir que cada versión de tu web posicione en su propio mercado: que Google sepa qué versión mostrar en cada país y que cada una use las palabras que de verdad se buscan allí**.
 
 <figure>
   <img src="/images/blog/certificado-seo-internacional-semrush.webp" alt="Certificado del curso International SEO de Semrush Academy a nombre de Marta Gallardo Albertu, firmado por Aleyda Solis" width="1200" height="848" loading="lazy" decoding="async" />
@@ -34,7 +34,7 @@ Lo primero es decidir dónde va cada versión de tu web. El curso presenta tres 
 
 Y una opción que **no hay que usar nunca**: los parámetros en la URL, como `tuweb.com/servicios?lang=fr`. Google no los recomienda para separar idiomas.
 
-En mi web uso subcarpetas (`/en/` y `/fr/`). Para un negocio pequeño que quiere llegar a varios mercados con un solo dominio, suele ser la opción más sensata.
+En mi web uso subcarpetas (`/en/` y `/fr/`). Si quieres llegar a varios mercados con un solo dominio, suele ser la opción más sensata.
 
 ## Hreflang: cómo le dices a Google qué versión mostrar
 

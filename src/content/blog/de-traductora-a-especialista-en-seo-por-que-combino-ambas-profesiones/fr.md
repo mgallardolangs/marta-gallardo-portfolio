@@ -9,6 +9,8 @@ tags: ["traduction", "traductrice SEO", "langues"]
 lang: "fr"
 ---
 
+Je suis traductrice de formation et aujourd'hui je travaille pour que les sites apparaissent sur Google dans plusieurs langues. Mon propre site, marttelier.com, est mon premier cas : je l'ai audité et optimisé avec ce que je partage sur ce blog. Avant de vous le montrer, voici d'où je viens et pourquoi j'associe traduction et SEO.
+
 ## L'origine de ma passion pour les langues et la traduction
 
 Ma relation avec les langues a commencé bien avant l'université. Enfant, j'avais un exemple très proche de ce que signifiait évoluer entre plusieurs langues et cultures, et ce fut ma première source d'inspiration : j'ai compris, sans encore savoir le formuler, que **parler d'autres langues me donnait accès à des mondes** qui, autrement, seraient restés hors de portée.
