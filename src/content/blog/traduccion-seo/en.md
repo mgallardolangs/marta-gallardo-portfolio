@@ -91,7 +91,7 @@ The course's final idea is that international SEO doesn't run on autopilot. Once
 
 ## My next goal
 
-With the International SEO course finished, this week I've started a course on writing articles with AI. I want to understand which parts of content work can be automated and which need a person behind them. That will be the topic of the next article in this series.
+With the International SEO course finished, this week I've started a course on writing articles with AI. I want to understand which parts of content work can be automated and which need a person behind them. That will be the topic of an upcoming article. In the meantime, if your business has international customers, I explain what they see when they search for you on Google in [this post on Google Business Profile in English](/en/blog/google-business-profile-in-english-international-customers).
 
 ## Summary
 

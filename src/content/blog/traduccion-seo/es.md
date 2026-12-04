@@ -91,7 +91,7 @@ La última idea del curso es que el SEO internacional no se deja funcionando sol
 
 ## Mi siguiente meta
 
-Con el curso de SEO internacional terminado, esta semana he empezado un curso sobre cómo escribir artículos con IA. Quiero entender bien qué partes del trabajo de contenido se pueden automatizar y cuáles necesitan a una persona detrás. De eso hablaré en el próximo artículo de esta serie.
+Con el curso de SEO internacional terminado, esta semana he empezado un curso sobre cómo escribir artículos con IA. Quiero entender bien qué partes del trabajo de contenido se pueden automatizar y cuáles necesitan a una persona detrás. De eso hablaré en un próximo artículo. Mientras tanto, si tu negocio tiene clientes extranjeros, te cuento qué ven cuando te buscan en Google en [este artículo sobre la ficha de Google en inglés](/blog/ficha-de-google-en-ingles-clientes-extranjeros).
 
 ## Resumen
 
