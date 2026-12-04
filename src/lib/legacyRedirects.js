@@ -72,6 +72,11 @@ export const blogPostPaths = {
     en: '/en/blog/seo-audit-of-my-website-what-i-changed',
     fr: '/fr/blog/audit-seo-de-mon-site-ce-que-j-ai-change',
   },
+  'ficha-de-google-en-ingles-clientes-extranjeros': {
+    es: '/blog/ficha-de-google-en-ingles-clientes-extranjeros',
+    en: '/en/blog/google-business-profile-in-english-international-customers',
+    fr: '/fr/blog/fiche-google-en-anglais-clients-etrangers',
+  },
 };
 
 // German, Italian and Catalan are not published (15/11/2026): each of their pages
