@@ -2,13 +2,13 @@
 slug: "seo-internacional-mas-alla-de-traducir-tu-web"
 translationKey: "seo-internacional-mas-alla-de-traducir-tu-web"
 title: "SEO internacional: más allá de traducir tu web"
-description: "Estoy aprendiendo SEO internacional desde la traducción. Te cuento por qué elegir bien los mercados importa más que traducir a muchos idiomas."
+description: "Aplico el SEO internacional a mi propia web. Te cuento por qué elegir bien los mercados importa más que traducir a muchos idiomas."
 date: "2026-11-10"
 tags: ["SEO internacional", "SEO multilingüe", "traducción"]
 lang: "es"
 ---
 
-Soy traductora y estoy haciendo un curso de SEO internacional. Llevo tres lecciones y me quedan diez, pero ya me ha dejado una conclusión clara: **antes de traducir una web a varios idiomas, hay que decidir en qué mercados tiene sentido estar**. Te cuento lo que he entendido hasta ahora, por si tienes un negocio que quiere vender fuera y no sabes por dónde empezar.
+Soy traductora y estoy aplicando en mi propia web lo que enseña el curso de SEO internacional de Semrush Academy. Lo primero que me ha hecho replantear es esto: **antes de traducir una web a varios idiomas, hay que decidir en qué mercados tiene sentido estar**. Te cuento cómo se eligen esos mercados, por si tienes un negocio que quiere vender fuera y no sabes por dónde empezar.
 
 ## ¿Qué es el SEO internacional y por qué traducir no basta?
 

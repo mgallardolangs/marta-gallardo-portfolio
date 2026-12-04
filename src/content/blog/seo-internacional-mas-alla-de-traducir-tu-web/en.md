@@ -2,13 +2,13 @@
 slug: "international-seo-beyond-translating-your-website"
 translationKey: "seo-internacional-mas-alla-de-traducir-tu-web"
 title: "International SEO: Going Beyond Translating Your Website"
-description: "I'm learning international SEO from a translator's perspective. Here's why choosing the right markets matters more than translating into many languages."
+description: "I'm applying international SEO to my own website. Here's why choosing the right markets matters more than translating into many languages."
 date: "2026-11-10"
 tags: ["international SEO", "multilingual SEO", "translation"]
 lang: "en"
 ---
 
-I'm a translator and I'm currently taking an International SEO course. I've done three lessons and have ten to go, but it has already left me with a clear conclusion: **before translating a website into several languages, you need to decide which markets make sense for you**. Here is what I've understood so far, in case you run a business that wants to sell abroad and you're not sure where to start.
+I'm a translator, and I'm applying what Semrush Academy's International SEO course teaches to my own website. The first thing it made me rethink is this: **before translating a website into several languages, you need to decide which markets make sense for you**. Here's how to choose those markets, in case you run a business that wants to sell abroad and you're not sure where to start.
 
 ## What Is International SEO, and Why Isn't Translation Enough?
 

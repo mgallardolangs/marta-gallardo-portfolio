@@ -3,13 +3,13 @@ slug: "seo-translation"
 translationKey: "traduccion-seo"
 title: "SEO Translation: How to Translate Your Website Without Losing Rankings"
 seoTitle: "SEO Translation: Translate Your Site Without Losing Rankings"
-description: "I've finished Semrush's International SEO course. Here's what it takes to translate your website without losing your Google rankings."
+description: "I've applied Semrush's International SEO course to my own website. Here's what it takes to translate your website without losing your Google rankings."
 date: "2026-11-17"
 tags: ["SEO translation", "international SEO", "hreflang", "localization"]
 lang: "en"
 ---
 
-Last week I told you I was taking the International SEO course from Semrush Academy, taught by Aleyda Solis. I've now finished it and earned the certificate. If I had to sum up its thirteen lessons, it would be this: **SEO translation isn't about translating your text word for word. It's about getting each language version of your website to rank in its own market: Google needs to know which version to show in each country, and each version needs to use the words people actually search for there**.
+I've applied everything from Semrush Academy's International SEO course, taught by Aleyda Solis, to my own website, and I'm now certified. If I had to sum up what I learned in one sentence, it would be this: **SEO translation isn't about translating your text word for word. It's about getting each language version of your website to rank in its own market: Google needs to know which version to show in each country, and each version needs to use the words people actually search for there**.
 
 <figure>
   <img src="/images/blog/certificado-seo-internacional-semrush.webp" alt="Semrush Academy International SEO certificate awarded to Marta Gallardo Albertu, signed by Aleyda Solis" width="1200" height="848" loading="lazy" decoding="async" />
@@ -34,7 +34,7 @@ The first step is deciding where each version of your website will live. The cou
 
 And one option you should **never use**: URL parameters, such as `yoursite.com/services?lang=fr`. Google doesn't recommend them for separating languages.
 
-On my own website I use subfolders (`/en/` and `/fr/`). For a small business that wants to reach several markets with a single domain, it's usually the most sensible choice.
+On my own website I use subfolders (`/en/` and `/fr/`). If you want to reach several markets with a single domain, it's usually the most sensible choice.
 
 ## Hreflang: how you tell Google which version to show
 
@@ -91,7 +91,7 @@ The course's final idea is that international SEO doesn't run on autopilot. Once
 
 ## My next goal
 
-With the International SEO course finished, this week I've started a course on writing articles with AI. I want to understand which parts of content work can be automated and which need a person behind them. That will be the topic of the next article in this series.
+With the International SEO course finished, this week I've started a course on writing articles with AI. I want to understand which parts of content work can be automated and which need a person behind them. That will be the topic of an upcoming article. In the meantime, if your business has international customers, I explain what they see when they search for you on Google in [this post on Google Business Profile in English](/en/blog/google-business-profile-in-english-international-customers).
 
 ## Summary
 

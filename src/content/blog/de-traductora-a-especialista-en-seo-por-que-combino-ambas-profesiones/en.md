@@ -9,6 +9,8 @@ tags: ["translation", "SEO translator", "languages"]
 lang: "en"
 ---
 
+I trained as a translator, and today I work on getting websites to show up on Google in several languages. My own site, marttelier.com, is my first case: I've audited and optimized it using what I share on this blog. Before I show you, here's where I come from and why I combine translation and SEO.
+
 ## The Origin of My Passion for Languages and Translation
 
 My relationship with languages began long before university. As a child, I had a close example of what it meant to move between languages and cultures, and that was my first inspiration: I understood, without yet being able to put it into words, that **speaking other languages gave me access to worlds** that would otherwise have been out of reach.

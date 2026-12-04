@@ -3,13 +3,13 @@ slug: "traduction-seo"
 translationKey: "traduccion-seo"
 title: "Traduction SEO : traduire votre site sans perdre son référencement"
 seoTitle: "Traduction SEO : traduire votre site sans perdre en SEO"
-description: "J'ai terminé la formation SEO international de Semrush. Voici ce qu'il faut pour traduire votre site sans perdre votre référencement sur Google."
+description: "J'ai appliqué sur mon site la formation SEO international de Semrush. Voici ce qu'il faut pour traduire votre site sans perdre votre référencement sur Google."
 date: "2026-11-17"
 tags: ["traduction SEO", "SEO international", "hreflang", "localisation"]
 lang: "fr"
 ---
 
-La semaine dernière, je vous racontais que je suivais la formation SEO international de Semrush Academy, animée par Aleyda Solis. Je l'ai terminée et j'ai obtenu la certification. Si je devais résumer ses treize leçons en une phrase, ce serait celle-ci : **la traduction SEO ne consiste pas à traduire les textes mot à mot, mais à faire en sorte que chaque version de votre site se positionne sur son propre marché : que Google sache quelle version afficher dans chaque pays et que chacune reprenne les mots que l'on y recherche vraiment**.
+J'ai appliqué sur mon propre site ce qu'enseigne la formation SEO international de Semrush Academy, animée par Aleyda Solis, et j'ai obtenu la certification. Si je devais résumer ce que j'ai appris en une phrase, ce serait celle-ci : **la traduction SEO ne consiste pas à traduire les textes mot à mot, mais à faire en sorte que chaque version de votre site se positionne sur son propre marché : que Google sache quelle version afficher dans chaque pays et que chacune reprenne les mots que l'on y recherche vraiment**.
 
 <figure>
   <img src="/images/blog/certificado-seo-internacional-semrush.webp" alt="Certificat de la formation International SEO de Semrush Academy au nom de Marta Gallardo Albertu, signé par Aleyda Solis" width="1200" height="848" loading="lazy" decoding="async" />
@@ -34,7 +34,7 @@ La première étape consiste à décider où placer chaque version de votre site
 
 Et une option à **ne jamais utiliser** : les paramètres d'URL, comme `votresite.com/services?lang=fr`. Google ne les recommande pas pour séparer les langues.
 
-Sur mon site, j'utilise des sous-répertoires (`/en/` et `/fr/`). Pour une petite entreprise qui veut toucher plusieurs marchés avec un seul domaine, c'est souvent le choix le plus judicieux.
+Sur mon site, j'utilise des sous-répertoires (`/en/` et `/fr/`). Si vous voulez toucher plusieurs marchés avec un seul domaine, c'est souvent le choix le plus judicieux.
 
 ## Hreflang : comment indiquer à Google quelle version afficher
 
@@ -91,7 +91,7 @@ Dernière idée de la formation : le SEO international ne fonctionne pas tout se
 
 ## Mon prochain objectif
 
-Maintenant que la formation SEO international est terminée, j'ai commencé cette semaine une formation sur la rédaction d'articles avec l'IA. Je veux bien comprendre quelles parties du travail de contenu peuvent être automatisées et lesquelles ont besoin d'une personne. Ce sera le sujet du prochain article de cette série.
+Maintenant que la formation SEO international est terminée, j'ai commencé cette semaine une formation sur la rédaction d'articles avec l'IA. Je veux bien comprendre quelles parties du travail de contenu peuvent être automatisées et lesquelles ont besoin d'une personne. Ce sera le sujet d'un prochain article. En attendant, si votre entreprise a des clients étrangers, je vous explique ce qu'ils voient quand ils vous cherchent sur Google dans [cet article sur la fiche Google en anglais](/fr/blog/fiche-google-en-anglais-clients-etrangers).
 
 ## En résumé
 

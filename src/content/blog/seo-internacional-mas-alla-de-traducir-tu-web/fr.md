@@ -2,13 +2,13 @@
 slug: "seo-international-au-dela-de-la-traduction-de-votre-site"
 translationKey: "seo-internacional-mas-alla-de-traducir-tu-web"
 title: "SEO international : au-delà de la traduction de votre site"
-description: "J'apprends le SEO international en tant que traductrice. Voici pourquoi bien choisir ses marchés compte plus que traduire dans de nombreuses langues."
+description: "J'applique le SEO international à mon propre site. Voici pourquoi bien choisir ses marchés compte plus que traduire dans de nombreuses langues."
 date: "2026-11-10"
 tags: ["SEO international", "SEO multilingue", "traduction"]
 lang: "fr"
 ---
 
-Je suis traductrice et je suis actuellement un cours de SEO international. J'ai suivi trois leçons et il m'en reste dix, mais j'en tire déjà une conclusion claire : **avant de traduire un site dans plusieurs langues, il faut décider sur quels marchés il est pertinent d'être présent**. Voici ce que j'ai compris jusqu'ici, au cas où vous auriez une entreprise qui souhaite vendre à l'étranger sans savoir par où commencer.
+Je suis traductrice et j'applique sur mon propre site ce qu'enseigne la formation SEO international de Semrush Academy. La première chose qu'elle m'a fait revoir, c'est ceci : **avant de traduire un site dans plusieurs langues, il faut décider sur quels marchés il est pertinent d'être présent**. Voici comment choisir ces marchés, au cas où vous auriez une entreprise qui souhaite vendre à l'étranger sans savoir par où commencer.
 
 ## Qu'est-ce que le SEO international, et pourquoi la traduction ne suffit-elle pas ?
 
