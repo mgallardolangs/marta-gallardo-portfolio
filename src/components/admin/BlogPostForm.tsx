@@ -25,12 +25,33 @@ const LOCALE_NATIVE_LABELS: Record<SupportedLang, string> = {
   ca: 'Català',
 };
 
+const LOCALE_URL_PREFIX: Record<SupportedLang, string> = {
+  es: '/blog/',
+  en: '/en/blog/',
+  fr: '/fr/blog/',
+  de: '/de/blog/',
+  it: '/it/blog/',
+  ca: '/ca/blog/',
+};
+
+const LOCALE_SPANISH_NAMES: Record<SupportedLang, string> = {
+  es: 'español',
+  en: 'inglés',
+  fr: 'francés',
+  de: 'alemán',
+  it: 'italiano',
+  ca: 'catalán',
+};
+
 const DEFAULT_BODY_PLACEHOLDER = '# Nuevo post\n\nEscribe aquí...';
 
 const emptyFeaturedImageState: BlogImagePreviewState = { file: null, previewUrl: '' };
 
 export type BlogPostFormLocaleValues = {
   title: string;
+  /** URL slug for this locale; follows the title until edited by hand. */
+  slug: string;
+  slugEdited: boolean;
   description: string;
   tags: string;
   body: string;
@@ -38,6 +59,7 @@ export type BlogPostFormLocaleValues = {
 
 export type BlogPostFormInitialTranslation = {
   title: string;
+  slug?: string;
   description: string;
   tags: string[];
   body: string;
@@ -72,13 +94,15 @@ function getDefaultDate(): string {
 }
 
 function createEmptyLocaleValues(): BlogPostFormLocaleValues {
-  return { title: '', description: '', tags: '', body: DEFAULT_BODY_PLACEHOLDER };
+  return { title: '', slug: '', slugEdited: false, description: '', tags: '', body: DEFAULT_BODY_PLACEHOLDER };
 }
 
 function toLocaleValues(translation: BlogPostFormInitialTranslation | undefined): BlogPostFormLocaleValues {
   if (!translation) return createEmptyLocaleValues();
   return {
     title: translation.title,
+    slug: translation.slug ?? '',
+    slugEdited: true,
     description: translation.description,
     tags: translation.tags.join(', '),
     body: translation.body,
@@ -95,6 +119,7 @@ function buildTranslationsPayload(translations: Partial<Record<SupportedLang, Bl
       locale,
       {
         title: values.title.trim(),
+        slug: (values.slug || slugify(values.title)).trim(),
         description: values.description.trim(),
         tags: values.tags.split(',').map((tag) => tag.trim()).filter(Boolean),
         body: values.body,
@@ -130,7 +155,8 @@ export default function BlogPostForm({ mode, visibleLocales: initialVisibleLocal
   const [error, setError] = useState('');
   const [successPath, setSuccessPath] = useState('');
 
-  const derivedSlug = useMemo(() => slugify(translations.es?.title ?? ''), [translations.es?.title]);
+  // The Spanish URL also names the post's folder (and its translationKey).
+  const derivedSlug = translations.es?.slug || slugify(translations.es?.title ?? '');
   const slug = mode === 'edit' && initialPost ? initialPost.slug : derivedSlug;
 
   const activeValues = translations[effectiveActiveLocale] ?? createEmptyLocaleValues();
@@ -139,11 +165,14 @@ export default function BlogPostForm({ mode, visibleLocales: initialVisibleLocal
   const createPreviewUrl = useCallback((file: File) => URL.createObjectURL(file), []);
   const revokePreviewUrl = useCallback((url: string) => URL.revokeObjectURL(url), []);
 
-  const updateLocaleField = useCallback((locale: SupportedLang, field: keyof BlogPostFormLocaleValues, value: string) => {
-    setTranslations((current) => ({
-      ...current,
-      [locale]: { ...(current[locale] ?? createEmptyLocaleValues()), [field]: value },
-    }));
+  const updateLocaleField = useCallback((locale: SupportedLang, field: Exclude<keyof BlogPostFormLocaleValues, 'slugEdited'>, value: string) => {
+    setTranslations((current) => {
+      const previous = current[locale] ?? createEmptyLocaleValues();
+      const next = { ...previous, [field]: value };
+      if (field === 'title' && !previous.slugEdited) next.slug = slugify(value);
+      if (field === 'slug') next.slugEdited = value.trim() !== '';
+      return { ...current, [locale]: next };
+    });
   }, []);
 
   const handleToolbarAction = useCallback((action: BlogToolbarAction) => {
@@ -239,10 +268,6 @@ export default function BlogPostForm({ mode, visibleLocales: initialVisibleLocal
           <input id="blog-date" type="date" value={date} onChange={(event) => setDate(event.target.value)} className={inputClass} />
         </div>
 
-        <div>
-          <label className={labelClass} htmlFor="blog-slug">Slug</label>
-          <input id="blog-slug" value={slug} readOnly={mode === 'edit'} className={`${inputClass} text-warm-gray`} />
-        </div>
 
         <div className="md:col-span-2">
           <label className={labelClass} htmlFor="blog-featured-image">Imagen destacada</label>
@@ -314,6 +339,27 @@ export default function BlogPostForm({ mode, visibleLocales: initialVisibleLocal
                       onChange={(event) => updateLocaleField(locale, 'title', event.target.value)}
                       className={inputClass}
                     />
+                  </div>
+
+                  <div className="md:col-span-2">
+                    <label className={labelClass} htmlFor={`blog-slug-${locale}`}>URL en {LOCALE_SPANISH_NAMES[locale]}</label>
+                    <div className="flex items-stretch">
+                      <span className="flex items-center border border-r-0 border-black/10 px-3 text-sm text-warm-gray">{LOCALE_URL_PREFIX[locale]}</span>
+                      <input
+                        id={`blog-slug-${locale}`}
+                        value={values.slug}
+                        readOnly={mode === 'edit'}
+                        onChange={(event) => updateLocaleField(locale, 'slug', event.target.value)}
+                        onBlur={(event) => updateLocaleField(locale, 'slug', slugify(event.target.value))}
+                        className={`${inputClass} ${mode === 'edit' ? 'text-warm-gray' : ''}`}
+                        placeholder={slugify(values.title) || 'se-rellena-con-el-titulo'}
+                      />
+                    </div>
+                    <p className="mt-2 text-xs text-warm-gray">
+                      {mode === 'edit'
+                        ? 'La URL no se cambia al editar: rompería los enlaces que ya tiene Google.'
+                        : 'Se rellena con el título de este idioma. Puedes acortarla: minúsculas, sin acentos y con guiones.'}
+                    </p>
                   </div>
 
                   <div className="md:col-span-2">
