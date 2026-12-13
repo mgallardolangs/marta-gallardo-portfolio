@@ -22,6 +22,7 @@ export async function getStaticPaths() {
             locale,
             {
               title: post.data.title,
+              slug: post.data.slug,
               description: post.data.description,
               tags: post.data.tags,
               body: post.body ?? '',

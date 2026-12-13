@@ -216,3 +216,53 @@ test('createBlogPost refreshes Identity before using Git Gateway after a long ed
     'blog reads and writes should use the refreshed token',
   );
 });
+
+test('createBlogPost writes each visible locale with its own URL slug, and rejects an invalid one before any write', async () => {
+  const { AdminStore } = await import('../src/components/admin/adminStore.ts');
+  const store = new AdminStore();
+  store.init({ es: {}, en: {}, fr: {} }, {}, 'es', 'publish-token');
+
+  const calls = [];
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (input, init = {}) => {
+    const method = init.method ?? 'GET';
+    calls.push({ method, input: String(input), body: init.body ?? null });
+    if (method === 'GET') {
+      return new Response(JSON.stringify({ message: 'Not Found' }), { status: 404, headers: { 'Content-Type': 'application/json' } });
+    }
+    return new Response(JSON.stringify({ content: { sha: 'written-sha' } }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  };
+
+  const translations = {
+    es: { title: 'Mi post', slug: 'mi-post', description: 'd', tags: ['seo'], body: '# Mi post' },
+    en: { title: 'My post', slug: 'my-post', description: 'd', tags: ['seo'], body: '# My post' },
+    fr: { title: 'Mon article', slug: 'mon-article', description: 'd', tags: ['seo'], body: '# Mon article' },
+  };
+
+  try {
+    await store.createBlogPost({ slug: 'mi-post', date: '2026-12-07', translations });
+
+    await assert.rejects(
+      store.createBlogPost({ slug: 'otro-post', date: '2026-12-07', translations: { ...translations, en: { ...translations.en, slug: 'My Post' } } }),
+      /La URL de la traducción EN/,
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+
+  const slugWritten = (locale) => {
+    const put = calls.find((call) => call.method === 'PUT' && call.input.includes(`src/content/blog/mi-post/${locale}.md`));
+    assert.ok(put, `${locale}.md should be written inside the Spanish-named folder`);
+    const markdown = Buffer.from(JSON.parse(put.body).content, 'base64').toString('utf8');
+    return markdown.match(/^slug: "(.*)"$/m)?.[1];
+  };
+
+  assert.equal(slugWritten('es'), 'mi-post');
+  assert.equal(slugWritten('en'), 'my-post');
+  assert.equal(slugWritten('fr'), 'mon-article');
+  assert.equal(slugWritten('de'), 'mi-post', 'hidden locales keep the Spanish slug');
+  assert.ok(
+    !calls.some((call) => call.method === 'PUT' && call.input.includes('otro-post')),
+    'an invalid locale URL should be rejected before anything is written',
+  );
+});

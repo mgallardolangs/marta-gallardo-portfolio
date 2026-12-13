@@ -417,7 +417,9 @@ export type BlogLocaleTranslation = {
   body: string;
 };
 
-export type BlogTranslationsInput = Partial<Record<SupportedLang, Partial<BlogLocaleTranslation>>>;
+// `slug` is the locale's own URL (e.g. /en/blog/<slug>). Only used on create, and only for
+// visible non-Spanish locales; Spanish and hidden locales use the shared slug.
+export type BlogTranslationsInput = Partial<Record<SupportedLang, Partial<BlogLocaleTranslation> & { slug?: string }>>;
 
 export type BlogPostCreateInput = {
   slug: string;
@@ -479,6 +481,30 @@ function validateBlogSlug(slug: string): string {
     );
   }
   return trimmedSlug;
+}
+
+/**
+ * The URL slug each locale file gets on create: a visible non-Spanish locale uses its
+ * own submitted slug (validated, error names the locale), falling back to the shared
+ * Spanish slug when left empty; Spanish and hidden locales always use the shared slug.
+ */
+function resolveBlogLocaleSlugs(
+  sharedSlug: string,
+  visibleLocales: SupportedLang[],
+  translations: BlogTranslationsInput,
+): Record<SupportedLang, string> {
+  return Object.fromEntries(
+    SUPPORTED_LANGS.map((locale) => {
+      const submitted = translations[locale]?.slug?.trim() ?? '';
+      if (locale === 'es' || !visibleLocales.includes(locale) || !submitted) return [locale, sharedSlug];
+      if (!BLOG_SLUG_PATTERN.test(submitted)) {
+        throw new Error(
+          `La URL de la traducción ${locale.toUpperCase()} solo puede contener minúsculas, números y guiones simples (sin espacios, mayúsculas, acentos ni barras).`,
+        );
+      }
+      return [locale, submitted];
+    }),
+  ) as Record<SupportedLang, string>;
 }
 
 function validateBlogDate(date: string): void {
@@ -1659,6 +1685,7 @@ export class AdminStore {
     }
 
     const translationKey = slug;
+    const localeSlugs = resolveBlogLocaleSlugs(slug, visibleLocales, post.translations);
     const localePaths = getBlogLocaleMarkdownPaths(slug);
     const esTranslation = post.translations.es as BlogLocaleTranslation;
     // The deterministic path the shared image WOULD get, computed without uploading
@@ -1682,7 +1709,7 @@ export class AdminStore {
     const existingLocaleCount = SUPPORTED_LANGS.filter((locale) => existingFilesByLocale[locale]).length;
     const hasMismatchedExistingLogicalIdentity = SUPPORTED_LANGS.some((locale) => {
       const parsed = parsedExistingFilesByLocale[locale];
-      return parsed ? !blogLocaleMatchesSharedIdentity(parsed, { slug, translationKey }) : false;
+      return parsed ? !blogLocaleMatchesSharedIdentity(parsed, { slug: localeSlugs[locale], translationKey }) : false;
     });
 
     if (hasMismatchedExistingLogicalIdentity) {
@@ -1696,7 +1723,7 @@ export class AdminStore {
         const expectedTranslation = resolveBlogLocaleTranslation(locale, visibleLocales, post.translations, esTranslation);
 
         return blogLocaleMatchesExpected(parsed, expectedTranslation, {
-          slug,
+          slug: localeSlugs[locale],
           translationKey,
           date: post.date,
           image: pendingImagePath,
@@ -1725,7 +1752,7 @@ export class AdminStore {
       const translation = resolveBlogLocaleTranslation(locale, visibleLocales, post.translations, esTranslation);
 
       const markdown = buildBlogLocaleMarkdown({
-        slug,
+        slug: localeSlugs[locale],
         translationKey,
         title: translation.title,
         description: translation.description,
