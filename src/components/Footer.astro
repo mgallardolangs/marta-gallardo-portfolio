@@ -7,11 +7,19 @@ import EditableText from './admin/EditableText';
 interface Props {
   lang: Lang;
   adminMode?: boolean;
+  /** Page-specific closing call (e.g. the UGC page talks to brands, not to websites). */
+  cta?: { eyebrow: string; eyebrowAccent?: string; support: string } | false;
 }
 
-const { lang, adminMode = false } = Astro.props;
+const { lang, adminMode = false, cta: ctaProp } = Astro.props;
+// cta={false}: the page is already the contact page, so the closing call is not shown
+const showCta = ctaProp !== false;
+const cta = ctaProp === false ? undefined : ctaProp;
 const i = t(lang);
 const year = new Date().getFullYear();
+const ctaEyebrow = cta?.eyebrow ?? i.footer.eyebrow;
+const ctaEyebrowAccent = cta ? cta.eyebrowAccent : i.footer.eyebrowAccent;
+const ctaSupport = cta?.support ?? i.footer.support;
 const navPath = (path: string) => (adminMode ? `/admin${path === '/' ? '' : path}` : getLocalizedPath(path, lang));
 const publicNavItems = [
   { route: 'home', label: i.nav.home },
@@ -37,12 +45,13 @@ import { accentHtml } from '../lib/accentHtml';
 <footer class="footer-shell bg-ink text-paper">
   <div class="py-14 md:py-20">
     <div class="site-container footer-shell__reveal" data-footer-reveal data-reveal-mode="idle">
+      {showCta && (
       <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
         <div class="space-y-5">
           {adminMode ? (
             <EditableText client:load i18nKey="footer.eyebrow" as="p" className="font-body text-xs font-semibold uppercase tracking-[0.34em] text-paper" />
           ) : (
-            <p class="footer-eyebrow-line font-body text-paper"><span class="footer-eyebrow" set:html={accentHtml(i.footer.eyebrow, i.footer.eyebrowAccent) ?? i.footer.eyebrow} /></p>
+            <p class="footer-eyebrow-line font-body text-paper"><span class="footer-eyebrow" set:html={accentHtml(ctaEyebrow, ctaEyebrowAccent) ?? ctaEyebrow} /></p>
           )}
           {adminMode ? (
             <EditableText client:load i18nKey="footer.headline" as="h2" className="font-heading text-5xl uppercase leading-none text-white md:text-7xl" />
@@ -52,7 +61,7 @@ import { accentHtml } from '../lib/accentHtml';
           {adminMode ? (
             <EditableText client:load i18nKey="footer.support" as="p" className="max-w-2xl text-base leading-7 text-white/70 md:text-lg" />
           ) : (
-            <p class="max-w-2xl text-base leading-7 text-white/70 md:text-lg">{i.footer.support}</p>
+            <p class="max-w-2xl text-base leading-7 text-white/70 md:text-lg">{ctaSupport}</p>
           )}
         </div>
 
@@ -72,7 +81,9 @@ import { accentHtml } from '../lib/accentHtml';
         )}
       </div>
 
-      <div class="mt-12 flex flex-col gap-10 border-t border-white/10 pt-10">
+      )}
+
+      <div class:list={['flex flex-col gap-10', showCta && 'mt-12 border-t border-white/10 pt-10']}>
         <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-4">
             {adminMode ? (
@@ -122,7 +133,6 @@ import { accentHtml } from '../lib/accentHtml';
             <EditableText client:load i18nKey="footer.brand" as="span" className="font-heading text-base uppercase tracking-[0.34em] text-white" />
           ) : (
             <a href={getLocalizedRoute('home', lang)} class="inline-flex items-center gap-3" aria-label="Marttelier">
-              <ClayWordmark variant="mono" label="" />
               <ClayWordmark class="clay-wordmark--light text-2xl" label={i.footer.brand} />
             </a>
           )}
@@ -193,7 +203,7 @@ import { accentHtml } from '../lib/accentHtml';
     align-items: center;
     justify-content: center;
     border-radius: 999px;
-    border: 1px solid rgb(244 143 161 / 0.45);
+    border: 1px solid rgb(238 154 142 / 0.45);
     background: var(--color-amaranth);
     padding: 0.95rem 1.5rem;
     color: var(--color-ink);
@@ -226,7 +236,7 @@ import { accentHtml } from '../lib/accentHtml';
     display: block;
     height: 1rem;
     overflow: hidden;
-    color: rgb(251 244 239 / 0.72);
+    color: rgb(246 236 223 / 0.72);
   }
 
   .footer-nav-link__line > span {
@@ -264,7 +274,7 @@ import { accentHtml } from '../lib/accentHtml';
     align-items: center;
     justify-content: center;
     border-radius: 999px;
-    border: 1px solid rgb(251 244 239 / 0.12);
+    border: 1px solid rgb(246 236 223 / 0.12);
     background: transparent;
     color: var(--color-paper);
     box-shadow: none;
@@ -286,9 +296,9 @@ import { accentHtml } from '../lib/accentHtml';
   .footer-social:hover,
   .footer-social:focus-visible {
     transform: translateY(-3px);
-    background: rgb(251 244 239 / 0.06);
+    background: rgb(246 236 223 / 0.06);
     color: var(--color-amaranth);
-    box-shadow: 0 4px 0 rgb(244 143 161 / 0.25);
+    box-shadow: 0 4px 0 rgb(238 154 142 / 0.25);
   }
 
   @keyframes footer-reveal {

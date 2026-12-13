@@ -5,7 +5,6 @@ import RichText from '../components/RichText.astro';
 import RelatedArticles from '../components/RelatedArticles.astro';
 import TypedTitle from '../components/TypedTitle.astro';
 import ServiceGlance from '../components/services/ServiceGlance.astro';
-import ServiceSteps from '../components/services/ServiceSteps.astro';
 import PriceCards from '../components/services/PriceCards.astro';
 import { accentHtml } from '../lib/accentHtml';
 import { getLangFromUrl, getLocalizedRoute, t } from '../i18n';
@@ -36,9 +35,15 @@ const serviceJsonLd = professionalServiceJsonLd({
   description: pageSeo.description,
   serviceType: ['Traducción SEO', 'Localización web', 'Traducción profesional'],
 });
+// Contact links open the Translation tab directly (see contactSwitcher.ts)
+const contactHref = `${getLocalizedRoute('contact', lang)}#${lang === 'fr' ? 'traduction' : lang === 'es' || lang === 'ca' ? 'traduccion' : 'translation'}`;
 ---
 
-<BaseLayout title={pageSeo.title} description={pageSeo.description}>
+<BaseLayout
+  title={pageSeo.title}
+  description={pageSeo.description}
+  footerCta={page.closing ? { eyebrow: page.closing.title, eyebrowAccent: page.closing.titleAccent, support: page.closing.text } : undefined}
+>
   <GsapPageRuntime />
   <JsonLd data={serviceJsonLd} />
   <div class="bg-paper service-page--pink" data-translation-service-page>
@@ -54,8 +59,8 @@ const serviceJsonLd = professionalServiceJsonLd({
         <div class="service-hero__side">
           <ServiceGlance title={page.glanceTitle} items={page.glance} tone="amaranth" />
           <div class="service-hero__actions">
-            <a href={getLocalizedRoute('contact', lang)} data-translation-cta="contact" class="home-hero__cta home-hero__cta--primary">
-              <span class="home-hero__cta-label">{i.translationPage.hero.ctaSecondary}</span>
+            <a href={contactHref} data-translation-cta="contact" class="home-hero__cta home-hero__cta--primary">
+              <span class="home-hero__cta-label">{page.pricing.cta}</span>
             </a>
             <a href="#translation-prices" class="home-hero__cta home-hero__cta--secondary">
               <span class="home-hero__cta-label">{page.pricing.title}</span>
@@ -184,13 +189,11 @@ const serviceJsonLd = professionalServiceJsonLd({
           <article class="clay-card clay-card--paper" data-translation-panel="skills">
             <p class="font-body text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-hazel">{page.arsenal.skillsTitle}</p>
             <span class="mt-4 block h-px bg-ink/12"></span>
-            <div class="mt-4 flex flex-wrap gap-2">
+            <ul class="translate-skill-list mt-1" role="list">
               {arsenal.skills.map((skill) => (
-                <span class="service-chip service-chip--light" data-translation-skill>
-                  {skill.label}
-                </span>
+                <li data-translation-skill>{skill.label}</li>
               ))}
-            </div>
+            </ul>
           </article>
         </div>
       </div>
@@ -198,7 +201,6 @@ const serviceJsonLd = professionalServiceJsonLd({
 
     <section id="translation-prices" class="scroll-mt-24 bg-clay px-6 py-16 md:py-24" data-translation-pricing>
       <div class="site-container flex flex-col gap-14">
-        <ServiceSteps title={page.process.title} steps={page.process.steps} />
         <div class="flex flex-col gap-8">
           <h2 class="font-heading text-4xl leading-none text-ink md:text-5xl">{page.pricing.title}</h2>
           <PriceCards
@@ -208,8 +210,9 @@ const serviceJsonLd = professionalServiceJsonLd({
             note={page.pricing.note}
             extra={page.pricing.example}
             ctaLabel={page.pricing.cta}
-            ctaHref={getLocalizedRoute('contact', lang)}
+            ctaHref={contactHref}
           />
+          {page.pricing.extras && <p class="translate-pricing-extras">{page.pricing.extras}</p>}
         </div>
       </div>
     </section>

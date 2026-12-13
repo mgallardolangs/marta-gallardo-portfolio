@@ -94,8 +94,7 @@ test('UGC page retains the contact sheet and adds the four-step approved process
 
   assert.equal(site.ugcPortfolio.length, 12);
   assert.match(pageSource, /<UgcContactSheet/);
-  assert.match(pageSource, /ugcPage\.benefits\.title/);
-  assert.match(pageSource, /ugcPage\.process\.steps\.map/);
+  assert.match(pageSource, /ugcPage\.offer\.items\.map/);
 });
 
 test('localized Blog article keeps its visible link labels and points only to current canonical pages', async () => {

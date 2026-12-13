@@ -33,19 +33,8 @@ test('BlogIndexPage removes only the full-width hero divider and keeps latest/ar
     /border-b border-black\/10/,
     'data-blog-hero should no longer render the full-width divider between the hero and latest story',
   );
-  assert.match(
-    latestBlock,
-    /border-y border-black\/10/,
-    'data-blog-latest-story should keep its bordered editorial frame',
-  );
-  assert.match(
-    archiveBlock,
-    /border-t border-black\/10/,
-    'data-blog-archive should keep its top archive divider',
-  );
-  assert.match(
-    archiveBlock,
-    /border-b border-black\/10/,
-    'data-blog-archive should keep its contained row dividers',
-  );
+  // 13/12/2026 redesign: the latest story and the archive posts are clay cards instead of bordered rows
+  assert.match(latestBlock, /data-blog-latest-story class="clay-card clay-card--paper blog-latest"/, 'data-blog-latest-story should be a clay card');
+  assert.match(source, /<article class="clay-card clay-card--paper blog-card group">/, 'archive posts should be clay cards');
+  assert.match(archiveBlock, /blog-archive-grid|border-b border-black\/10/, 'data-blog-archive should keep its grid (or the coming-soon row)');
 });

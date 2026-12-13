@@ -32,7 +32,7 @@ const expectedExactChrome = {
     arsenalEyebrow: '02 · PERFIL Y HERRAMIENTAS',
     aboutTrajectoryEyebrow: 'TRAYECTORIA',
     experienceEyebrow: '03 · TRAYECTORIA',
-    experienceSectionTitle: 'Experiencia y Formación',
+    experienceSectionTitle: 'Experiencia y formación',
     methodologyEyebrow: '04 · METODOLOGÍA E INFOGRAFÍA',
     methodologyDisplayTitle: 'Un proceso claro, de principio a fin',
     whyEyebrow: '05 · VALOR DIFERENCIAL',
@@ -43,7 +43,7 @@ const expectedExactChrome = {
     arsenalEyebrow: '02 · PROFILE & TOOLS',
     aboutTrajectoryEyebrow: 'EXPERIENCE',
     experienceEyebrow: '03 · EXPERIENCE',
-    experienceSectionTitle: 'Experience & Education',
+    experienceSectionTitle: 'Experience & education',
     methodologyEyebrow: '04 · METHODOLOGY & INFOGRAPHICS',
     methodologyDisplayTitle: 'A clear process, from start to finish',
     whyEyebrow: '05 · WHAT SETS ME APART',
@@ -265,7 +265,9 @@ test('public Translation hero keeps the contact link compact while its underline
 
   assert.doesNotMatch(source, /page\.heroMark/, 'public translation hero should stop rendering the vertical hero mark');
   assert.doesNotMatch(source, /data-translation-cta="portfolio"/, 'public translation hero should stop rendering the parked portfolio CTA anchor');
-  assert.match(contactCta, /href=\{getLocalizedRoute\('contact', lang\)\}/, 'public translation hero should keep the localized contact CTA anchor');
+  // 13/12/2026: the link opens the Translation tab of the contact page (#traduccion / #translation / #traduction)
+  assert.match(contactCta, /href=\{contactHref\}/, 'public translation hero should keep the localized contact CTA anchor');
+  assert.match(source, /const contactHref = `\$\{getLocalizedRoute\('contact', lang\)\}#/);
   // 24/11/2026: the hero contact link became the clay primary button (same as Home).
   assert.match(contactCta, /class="home-hero__cta home-hero__cta--primary"/);
   assert.match(source, /<div class="service-hero__actions">[\s\S]*data-translation-cta="contact"/);
@@ -548,5 +550,5 @@ test('existing Home and UGC stable markers stay untouched by the translation cor
   assert.match(homeSource, /i\.home\.orbit\.index/, 'Home should keep the approved orbit index marker');
   assert.match(ugcSource, /data-ugc-hero/, 'UGC should keep the approved hero marker');
   assert.match(ugcSource, /<UgcContactSheet\b/, 'UGC should keep the shared contact-sheet composition');
-  assert.match(ugcSource, /i\.ugcPage\.contactSheet\.headline/, 'UGC should keep the approved contact-sheet headline wiring');
+  assert.match(ugcSource, /i\.ugcPage\.work\.title/, 'UGC should keep the portfolio section heading (Rediseño 2, 13/12)');
 });

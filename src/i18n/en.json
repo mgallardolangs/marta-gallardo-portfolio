@@ -61,8 +61,8 @@
     "readMore": "Read more",
     "backToList": "Back to blog",
     "emptyState": "No posts yet. More soon.",
-    "eyebrow": "NOTES · PROCESSES · IDEAS",
-    "subtitle": "AN ARCHIVE OF IDEAS ON CONTENT, LANGUAGES, CREATIVITY, AND STRATEGY.",
+    "eyebrow": "SEO · TRANSLATION · LANGUAGES",
+    "subtitle": "What I learn ranking websites in several languages, explained clearly and with real examples.",
     "metaDescription": "Insights on translation, multilingual SEO and content creation to help brands connect with new markets.",
     "latestStory": "Latest story",
     "archive": "Archive",
@@ -73,23 +73,37 @@
     "nextStory": "Next story",
     "end": "End of article",
     "relatedTitle": "Related articles",
-    "metaTitle": "SEO & SEO Translation Blog | Marttelier"
+    "metaTitle": "SEO & SEO Translation Blog | Marttelier",
+    "author": {
+      "eyebrow": "Written by",
+      "name": "Marta Gallardo",
+      "bio": "Translator and SEO consultant based in Elche, Spain. I write about what I apply to my own website and my clients', in Spanish, English and French.",
+      "aboutCta": "About me",
+      "auditCta": "Get your free mini audit"
+    },
+    "closing": {
+      "title": "Want to apply this to your website?",
+      "titleAccent": "your website",
+      "text": "Start with the free mini audit: a 15-minute video call where I tell you what I'd fix first."
+    }
   },
   "contact": {
-    "title": "Let's collaborate",
-    "subtitle": "Tell me what you want to create, adapt or position. I’ll reply with a clear proposal to shape the project.",
+    "title": "Tell me about your project",
+    "subtitle": "Choose what you need and write to me: I'll reply within 24 hours with a clear proposal.",
     "tabs": {
-      "ugc": "UGC",
-      "seo": "Translation / SEO"
+      "seo": "SEO",
+      "translation": "Translation",
+      "ugc": "UGC"
     },
     "fields": {
       "company": "Company",
       "email": "Email",
-      "ugcDetails": "Tell me more about the creative project",
-      "seoDetails": "What content needs translating, localizing, or optimizing?"
+      "seoDetails": "What's your website and what would you like to improve?",
+      "translationDetails": "What do you need translated, and into which languages?",
+      "ugcDetails": "Tell me about your brand and the product you want to show"
     },
     "companyOptional": "Optional",
-    "responseNote": "Clear reply · direct contact",
+    "responseNote": "Reply within 24 hours",
     "send": "Send",
     "response": {
       "title": "Message sent",
@@ -99,7 +113,19 @@
     "errorRequired": "Please fill in this field.",
     "privacyConsent": "I have read and accept the {link}.",
     "privacyConsentLink": "privacy policy",
-    "privacyConsentError": "You must accept the privacy policy."
+    "privacyConsentError": "You must accept the privacy policy.",
+    "titleAccent": "your project",
+    "aside": {
+      "eyebrow": "Before you write",
+      "title": "Start with the free mini audit",
+      "titleAccent": "free",
+      "items": [
+        "15 min video call: I look at your website and tell you what I'd fix first",
+        "Your written proposal within 24 hours",
+        "In person in Elche; online across Alicante, the Costa Blanca and other countries"
+      ],
+      "social": "You can also find me on"
+    }
   },
   "footer": {
     "rights": "All rights reserved",
@@ -123,13 +149,13 @@
   "home": {
     "hero": {
       "kicker": "marttelier",
-      "description": "I'm Marta Gallardo, an **SEO consultant**, translator and UGC creator based in Elche, Spain. I help your project get found, understood and chosen in several languages with **technical SEO audits**, **local and international SEO**, **SEO translation** and UGC videos made to convert.",
+      "description": "I'm Marta Gallardo, a **freelance SEO consultant** and translator based in Elche, Spain. I help businesses ==show up on Google at home and in their customers' language==, with **local SEO**, **international SEO** and **SEO translation** that I review sentence by sentence myself.",
       "mainPhoto": "Main Photo",
       "scrollCue": "Discover how I work",
       "coverLabel": "Cover Story",
-      "title": "SEO consultant and translator so your website ranks in any language",
-      "titleAccent": "in any language",
-      "ctaDiagnosis": "Request an SEO assessment",
+      "title": "Freelance SEO consultant and translator: get found in Spain and in other languages",
+      "titleAccent": "in other languages",
+      "ctaDiagnosis": "Get your free mini audit",
       "ctaServices": "View services",
       "photos": {
         "languages": "Flags from different countries flying over the Porto riverside",
@@ -140,6 +166,7 @@
       "eyebrow": "About",
       "highlight": "",
       "languagesLabel": "Working Languages",
+      "languagesNote": "This website is in Spanish, English and French, but I translate from all six languages in this passport.",
       "languages": [
         "Spanish",
         "French",
@@ -165,8 +192,8 @@
         "professionLabel": "Profession",
         "profession": "Translator and SEO consultant",
         "seoItems": [
-          "International SEO · Semrush certificate",
-          "Private SEO and digital marketing course · Freelancer y Nómada Digital"
+          "“International SEO”, Semrush Academy with Aleyda Solis · 2026",
+          "Digital marketing and SEO · Freelancer y Nómada Digital, with Andrea Peris"
         ]
       }
     },
@@ -191,27 +218,27 @@
       "note": "CONTENT · LANGUAGES · TRAVEL · ART"
     },
     "services": {
-      "title": "Complete solutions to grow your brand",
-      "titleAccent": "grow",
+      "title": "Two services, one goal: getting you found",
+      "titleAccent": "getting you found",
       "items": {
-        "seo": "SEO Consulting & Audits",
-        "translation": "Website Translation & Localization",
+        "seo": "Local and international SEO",
+        "translation": "SEO translation",
         "ugc": "UGC Content Creation"
       },
       "descriptions": {
-        "seo": "On-page strategies, technical optimization and web architecture designed to help your website climb Google search results.",
-        "translation": "Professional linguistic adaptation with an SEO focus to internationalize your e-commerce store or digital project without losing naturalness.",
+        "seo": "Your Google Business Profile, your website and your content, so you show up when people search for you in Spain and abroad.",
+        "translation": "Your website in English and French, using the words your customers search with in each country.",
         "ugc": "Organic video production (Reels, TikToks and ads) to connect authentically with your audience and improve your conversion rate."
       }
     },
     "visibility": {
-      "title": "Visibility, Languages & Conversion",
-      "titleAccent": "Conversion",
-      "text": "More traffic is worthless if it doesn't reach the right people. That's why, as a translator and content creator, I work across languages, cultures and formats: I design SEO strategies suited to each project and combine them with translation, localization and UGC video, so every message keeps its intent, connects naturally and builds trust at first glance.",
+      "title": "What changes when we work together",
+      "titleAccent": "work together",
+      "text": "**You show up in their language.** Your website and your Google profile appear when a customer abroad searches in English or French.\n**You know what to do first.** A clear plan without jargon, with priorities, instead of an endless list of errors.\n**You work with me directly.** No agency, no middlemen: I tell you from the start what I can and can't do.",
       "steps": [
         {
-          "title": "Free diagnosis",
-          "text": "I review your website and give you three prioritised findings, with a 30-minute call to go through them."
+          "title": "Free mini audit",
+          "text": "I review your website and give you three prioritised findings, with a 15-minute video call to go through them."
         },
         {
           "title": "Tailored proposal",
@@ -223,6 +250,11 @@
         }
       ],
       "stepsTitle": "How we work"
+    },
+    "ugcStrip": {
+      "eyebrow": "UGC content creation",
+      "text": "I also create UGC videos in Spanish, English and French for brands that want to connect with their audience in every language.",
+      "cta": "View UGC portfolio"
     },
     "latestArticles": {
       "title": "Latest articles on SEO and digital marketing",
@@ -240,8 +272,8 @@
       "highlight": ""
     },
     "pageDescription": "Professional UGC portfolio for Marta Gallardo featuring editorial placeholder campaigns across travel, languages, and art.",
-    "pageTitle": "UGC Content Creator for Brands",
-    "pageTitleAccent": "Brands",
+    "pageTitle": "UGC content creator for brands",
+    "pageTitleAccent": "for brands",
     "nicheLabel": "Niche",
     "backToTop": "Back to top",
     "placeholder": "Placeholder",
@@ -371,8 +403,8 @@
     },
     "process": {
       "eyebrow": "From idea to delivery",
-      "title": "How I work: from the idea to the final edit",
-      "titleAccent": "final edit",
+      "title": "How I work: from idea to final piece",
+      "titleAccent": "final piece",
       "steps": [
         {
           "title": "Briefing",
@@ -442,7 +474,68 @@
             "10 product photos"
           ]
         }
+      ],
+      "summary": "Videos from **€100**. I'll send you a fixed quote based on what you need.",
+      "vat": "Prices exclude VAT."
+    },
+    "intro": {
+      "eyebrow": "UGC content creation",
+      "text": "I'm Marta, a UGC creator based in Spain. I film natural videos and photos that show your product ==the way someone who really uses it would==.",
+      "ctaWork": "See my work",
+      "ctaQuote": "Request a quote",
+      "badgeValue": "1 shoot",
+      "badgeText": "ready for 3 markets",
+      "pauseVideo": "Pause video",
+      "playVideo": "Play video"
+    },
+    "work": {
+      "eyebrow": "Portfolio",
+      "title": "My work as a UGC creator",
+      "titleAccent": "UGC creator"
+    },
+    "offer": {
+      "eyebrow": "Services",
+      "title": "What I can do for you",
+      "titleAccent": "for you",
+      "items": [
+        {
+          "title": "UGC videos",
+          "text": "Your product shown naturally: talking to camera, with a voiceover or as a demo."
+        },
+        {
+          "title": "Product photos",
+          "text": "Real-life and flat-lay photos for your website, your ads and your social media."
+        },
+        {
+          "title": "One piece, three languages",
+          "text": "The same video in Spanish, English and French, subtitled or narrated by me."
+        },
+        {
+          "title": "Ad variations",
+          "text": "Several hooks for the same video, so you can test which one works best."
+        }
       ]
+    },
+    "closing": {
+      "title": "Shall we create something memorable?",
+      "titleAccent": "memorable",
+      "text": "Tell me which product you want to show and who it's for, and I'll send you an idea with a fixed quote."
+    },
+    "photos": {
+      "eyebrow": "UGC photography",
+      "title": "Product photos",
+      "titleAccent": "photos",
+      "text": "Real-life and flat-lay photos, ready for your website, your ads and your social media.",
+      "placeholder": "Product photo"
+    },
+    "social": {
+      "eyebrow": "Beyond the portfolio",
+      "title": "Follow me on social media",
+      "titleAccent": "social media",
+      "text": "That's where I share my shoots, my travels and what I learn along the way.",
+      "bio": "UGC creator · travel, languages and art",
+      "instagram": "Instagram",
+      "tiktok": "TikTok"
     }
   },
   "translationPage": {
@@ -493,9 +586,10 @@
       "intro": "Hands-on experience in real communication, direct contact with people and language adaptation across different contexts.",
       "cards": [
         {
-          "title": "E-commerce content translation and management + customer service in French",
+          "title": "E-commerce content translation and customer service in French",
           "highlight": "Las Tijeras Mágicas",
-          "text": "Daily translation of product sheets (ES→FR/DE/IT), catalogue management and support for French-speaking clients, maintaining accuracy and brand tone."
+          "period": "March 2024 – June 2025",
+          "text": "Daily translation of product sheets (ES→FR/DE/IT/EN), catalogue management and support for French-speaking clients, maintaining accuracy and brand tone."
         },
         {
           "title": "Freelance legal translation internship",
@@ -514,8 +608,9 @@
       "studies": [
         "Degree in Translation and Interpreting, specializing in French, writing and content adaptation. Second languages: German and Italian. Training in literary, legal-economic, technical-scientific and audiovisual translation.",
         "Erasmus+ program in Paris and daily practice in French-speaking environments.",
-        "Ongoing training in clear writing, terminology and digital content optimization.",
-        "Private course in Digital Marketing and SEO."
+        "“International SEO” at Semrush Academy, with Aleyda Solis (2026).",
+        "Digital Marketing & SEO course by Freelancer y Nómada Digital, with Andrea Peris (@andreapseo) (2026).",
+        "Ongoing training in clear writing, terminology and digital content optimization."
       ]
     },
     "methodology": {
@@ -559,8 +654,8 @@
     "heroMark": "ELCHE · WORKING WORLDWIDE",
     "servicesEyebrow": "01 · HOW I CAN HELP",
     "arsenalEyebrow": "02 · PROFILE & TOOLS",
-    "experienceSectionTitle": "Experience & Education",
-    "experienceSectionTitleAccent": "Education",
+    "experienceSectionTitle": "Experience & education",
+    "experienceSectionTitleAccent": "education",
     "experienceEyebrow": "03 · EXPERIENCE",
     "experienceStatement": "Academic grounding + real-world practice",
     "methodologyEyebrow": "04 · METHODOLOGY & INFOGRAPHICS",
@@ -578,8 +673,8 @@
       "eyebrow": "About",
       "title": "Marta Gallardo, the translator & SEO consultant behind Marttelier",
       "titleAccent": "Marttelier",
-      "subtitle": "Where linguistics, strategy and content come together",
-      "story": "I graduated in **Translation and Interpreting from the University of Alicante** and trained in **SEO and digital strategy**. By bringing together languages, search and content creation, I found a way to support projects directly, **with no agency in between**. I care that every message keeps its intent and finds the right people."
+      "subtitle": "I translate, do SEO and film content from Elche, Spain",
+      "story": "I graduated in **Translation and Interpreting from the University of Alicante** and trained in **SEO and digital strategy**. By bringing together languages, search and content creation, I found a way to support projects directly, ==with no agency in between==. As a UGC creator, I also film videos for brands in Spanish, English and French. I care that every message keeps its intent and finds the right people."
     },
     "principles": {
       "eyebrow": "marttelier",
@@ -607,16 +702,41 @@
       "open": "View photo",
       "close": "Close"
     },
-    "videoSoon": "Introduction video · coming soon"
+    "videoSoon": "Introduction video · coming soon",
+    "videoCaption": "One minute to meet me: who I am, how I work and why I bring languages and SEO together.",
+    "closing": {
+      "title": "Shall we get to know each other?",
+      "titleAccent": "get to know",
+      "text": "Tell me what you're working on and I'll suggest where to start: the mini audit is free."
+    }
   },
   "seoPage": {
     "hero": {
       "eyebrow": "SEO positioning",
-      "title": "SEO & International SEO Services",
+      "title": "International SEO consultant for multilingual websites",
       "titleAccent": "International SEO",
       "paragraphs": [
-        "Showing up on Google isn't a matter of luck, it's a matter of strategy. My SEO service turns your website into a channel that attracts people already searching for what you offer: not just more visits, but visits with real interest.",
-        "I analyze your site's starting point and design a plan tailored to you: I improve the technical structure, the relevance of your content and your domain's authority. I explain every step and we work with clear priorities."
+        "I help the people already searching for what you offer find you ==on Google, on the map and in AI answers==, in Spanish, English or French.",
+        "First I look at where you stand; then we decide together what to fix and in what order."
+      ]
+    },
+    "audience": {
+      "eyebrow": "Who it's for",
+      "title": "Does one of these sound like you?",
+      "titleAccent": "sound like you",
+      "items": [
+        {
+          "title": "Businesses with local customers",
+          "text": "Shops, studios, workshops or professionals in and around Elche who want to show up on the map when someone searches nearby."
+        },
+        {
+          "title": "Businesses with customers from abroad",
+          "text": "Tourists, expats or companies from other countries: get found when they search in English or French too."
+        },
+        {
+          "title": "Websites in several languages",
+          "text": "Online shops, companies and brands with a version in another language (or planning one) that gets no visits from those markets."
+        }
       ]
     },
     "services": {
@@ -626,40 +746,40 @@
       "items": [
         {
           "id": "audit",
-          "title": "Professional SEO Audit",
-          "description": "I start with a free 30-minute mini audit: I review your website, your Google Business Profile and whether you show up when someone asks ChatGPT or Gemini about your sector, and I show you the 3 most important problems. If you need to go deeper, the full audit covers the whole site and ends with a prioritized plan.",
+          "title": "SEO audit",
+          "description": "Before touching anything, I review your whole website from the inside and compare it with 3 competitors. You get a plan ordered by priority, presented in a 1-hour meeting. It can be local, multilingual or international, depending on the markets you want to reach.",
           "kicker": "The first step",
           "headline": "Find out what's wrong and what to fix first",
           "points": [
-            "Technical SEO: crawling, indexing and mobile speed",
-            "Structure, internal linking and on-page content",
-            "A prioritized plan and 1 hour to walk you through it",
-            "Ideal before a redesign or if someone can apply the changes"
+            "Keywords, page map and 3 competitors",
+            "Technical, content, Google Business Profile and AI review",
+            "Prioritised plan and a 1-hour meeting to walk you through it",
+            "Questions by email for 30 days"
           ]
         },
         {
           "id": "consulting",
-          "title": "SEO Consulting & Digital Strategy",
-          "description": "An audit tells you what's wrong; consulting tells you what to do and in what order. The groundwork is the same in all three options: what changes is how much I support you and who applies the changes. After the first 3 months you can continue with a monthly plan.",
-          "kicker": "A plan and someone beside you",
-          "headline": "Choose how much support you want",
+          "title": "SEO consulting and monthly support",
+          "description": "With the plan in hand, we keep going month by month. You can apply the changes yourself with me alongside, or let me take care of them. No lock-in: I recommend 3 months to start seeing results.",
+          "kicker": "After the audit",
+          "headline": "You choose: you apply it or I do",
           "points": [
-            "Plan: I give you the action plan and you apply it",
-            "Plan + support: one consultation a month for 3 months and I review what you apply",
-            "Plan + implementation: I apply the changes and explain them every month",
+            "Guidance: every month I give you step-by-step tasks and review what you apply",
+            "Done for you: I apply the changes to your website and profile, plus 2 new pages or articles a month",
+            "Both include a monthly report and 1-hour meeting",
             "One-off consultation for a specific question: a redesign, a domain change, a blog"
           ]
         },
         {
           "id": "local",
-          "title": "Local SEO in Elche and the Costa Blanca",
-          "description": "If your business serves customers in a specific area, showing up on the map and in local searches matters as much as having a good website. I mainly work with businesses in Elche, Alicante and the Costa Blanca that welcome international customers, so tourists and residents searching in other languages can find you too.",
+          "title": "Local SEO in Elche, Alicante and the Costa Blanca",
+          "description": "If you serve customers in a specific area, showing up on the map and in local searches matters as much as having a good website. I work with businesses in Elche, Alicante and the Costa Blanca, including those with customers from other countries.",
           "kicker": "For businesses with local customers",
           "headline": "Get found on the map, in English and French too",
           "points": [
-            "Optimized Google Business Profile, also in other languages",
+            "Optimised Google Business Profile, in other languages too",
             "Reviews: how to ask for them and reply in Spanish, English and French",
-            "Service and area pages, with consistent details on your site and directories",
+            "Service and area pages, with consistent details on your site and in directories",
             "Tracking calls, clicks and visits from day one"
           ]
         }
@@ -670,7 +790,7 @@
       "translationLinkLabel": "Translation",
       "title": "International & Multilingual SEO Specialist",
       "titleAccent": "Multilingual",
-      "description": "Taking a website international isn't about installing a machine-translation plugin. Every market searches differently, so I start by researching which terms users in each country actually use and with what intent. From there I adapt the content and set up what's needed on the technical side, such as hreflang tags, so Google shows each version to the right audience. If you also need a website translation service, we handle it within the same strategy so language and ranking don't go separate ways.",
+      "description": "Taking a website international isn't about installing a translation plugin. ==Every market searches with its own words==, so I research what people actually type in each country and adapt the content to it. Then I set up the technical side, such as hreflang tags, so Google shows each person the right version. And if you need your website translated, we do it within the same strategy.",
       "marketsTitle": "One search, three markets",
       "originLabel": "Original",
       "literalLabel": "Literal translation",
@@ -715,9 +835,9 @@
       "eyebrow": "SEO",
       "title": "Why trust me as your SEO consultant?",
       "titleAccent": "trust",
-      "description": "In SEO, what worked a few years ago is no longer enough: Google changes its systems and artificial intelligence has changed the way people search. Working with me means choosing a transparent, direct service with no intermediaries. My approach stands on four pillars:",
+      "description": "You work with me directly, no agency: I tell you from the start what I can and can't do, and I explain every step.",
       "items": [
-        "Up-to-date training. Private course in digital marketing and SEO, plus ongoing training in international SEO and search-focused content.",
+        "Up-to-date training. Semrush Academy’s “International SEO” course with Aleyda Solis (2026) and a private course in digital marketing and SEO, plus ongoing training in search-focused content.",
         "Command of professional tools. I work with Google Search Console, Google Business Profile, WordPress and Screaming Frog.",
         "My own project as a lab. This website is where I apply and test every improvement before suggesting it to you.",
         "Native, global approach. My translation training lets me look after the language and the searches of every market I work in."
@@ -733,7 +853,7 @@
           "label": "no agency"
         },
         {
-          "value": "30 min",
+          "value": "15 min",
           "label": "free mini audit"
         },
         {
@@ -754,26 +874,54 @@
     },
     "budget": {
       "eyebrow": "SEO",
-      "title": "SEO Rates & Budget",
-      "titleAccent": "Budget",
-      "description": "The budget depends on the website’s current state, scope and type of support. Tell me about the project goals and I’ll prepare a tailored proposal.",
-      "highlight": "A basic review of your website with three prioritised findings, plus a free 30-minute call to get to know your project and discuss the results. It doesn’t include a full report or implementing the improvements; if you decide to continue, we’ll define that in the proposal.",
-      "highlightTitle": "I offer a free initial diagnosis"
+      "title": "SEO budget: start for free",
+      "titleAccent": "start for free",
+      "description": "There's no single rate: it depends on your website, its current state and the markets you want to reach. That's why I always start with a mini audit and, if you want to go on, send you a fixed proposal.",
+      "highlight": "A basic review of your website with three prioritised findings, plus a free 15-minute video call to get to know your project and discuss the results. It doesn’t include a full report or implementing the improvements; if you decide to continue, we’ll define that in the proposal.",
+      "highlightTitle": "What the mini audit includes",
+      "items": [
+        {
+          "title": "Your website",
+          "text": "How Google and your customers see it"
+        },
+        {
+          "title": "Your Google profile",
+          "text": "What shows up when people find you on the map"
+        },
+        {
+          "title": "AI answers",
+          "text": "Whether ChatGPT and Gemini recommend you"
+        },
+        {
+          "title": "3 problems",
+          "text": "With screenshots and how to fix them"
+        }
+      ],
+      "meta": [
+        "15-minute video call",
+        "Proposal within 24 h",
+        "No commitment"
+      ]
     },
     "glance": [
       "In person in Elche; online across Alicante, the Costa Blanca and other countries",
       "Local and international SEO in Spanish, English and French",
-      "Free 30-minute mini audit"
+      "Free mini audit: 15-minute video call"
     ],
-    "glanceTitle": "At a glance"
+    "glanceTitle": "At a glance",
+    "closing": {
+      "title": "Shall we talk about how your customers find you?",
+      "titleAccent": "find you",
+      "text": "Tell me about your project and I'll tell you where I'd start."
+    }
   },
   "translationServicePage": {
     "hero": {
       "eyebrow": "Translation & localization",
-      "title": "Professional Website Translation & Localization with an SEO Focus",
-      "titleAccent": "Localization",
-      "description": "I adapt your company’s content for new markets with semantic precision and an SEO focus.",
-      "intro2": "I translate websites, online shops and digital content, taking care of your brand's voice and the keywords people use to find you in each language."
+      "title": "Website translation services with SEO",
+      "titleAccent": "with SEO",
+      "description": "I translate your website so it sounds natural and gets found on Google in every language.",
+      "intro2": "I translate websites, online shops and digital content, taking care of your brand's voice and ==the keywords people use to find you in each language==."
     },
     "localization": {
       "eyebrow": "WEBSITE LOCALIZATION",
@@ -782,13 +930,18 @@
       "items": [
         {
           "id": "cultural-adaptation",
-          "title": "Cultural adaptation of texts for international markets",
-          "description": "I adjust references, tone and expressions so the message feels natural in the target market without losing its intent."
+          "title": "Cultural adaptation for each market",
+          "description": "I adjust references, tone and expressions so the message sounds natural in the target country."
         },
         {
           "id": "product-catalogues",
-          "title": "Conversion-focused translation of catalogues and product pages",
-          "description": "A product listing doesn't just inform: it helps people decide to buy. I translate catalogs and product listings for online stores, taking care of technical specifications, brand tone and the keywords customers use in each language. I have previous experience translating and managing an e-commerce catalog, with a daily flow of listings."
+          "title": "Catalogues and product pages",
+          "description": "Product pages that help people buy: technical details, brand tone and the words customers search with."
+        },
+        {
+          "id": "legal-web",
+          "title": "Website legal pages",
+          "description": "Privacy, cookies, legal notice and terms of sale, consistent with the rest of your website."
         }
       ]
     },
@@ -797,7 +950,7 @@
       "seoLinkLabel": "SEO",
       "title": "Multilingual SEO translation: content built around how each market searches",
       "titleAccent": "each market",
-      "description": "SEO translation starts from the searches in each language, not from the source text. I research how users in each market search and adapt keywords and structure to preserve your brand's intent and voice. If your project also needs a strategy, I integrate it with the international SEO service."
+      "description": "SEO translation starts from how people search in each language, not from the source text. ==I research the words each market really uses== and adapt the text to them without losing your brand's voice. If you also need a strategy, we combine it with international SEO."
     },
     "digitalContent": {
       "eyebrow": "DIGITAL CONTENT",
@@ -806,13 +959,18 @@
       "items": [
         {
           "id": "editorial-content",
-          "title": "Blog articles, corporate copy and newsletters",
-          "description": "I adapt tone, terminology and calls to action so every piece retains the brand’s voice."
+          "title": "Blogs, newsletters and copy",
+          "description": "I adapt tone, terminology and calls to action so every piece keeps your brand's voice."
         },
         {
           "id": "technical-localization",
-          "title": "Specialized technical localization (B2B)",
-          "description": "I work with sector terminology and context to present specialized information clearly and consistently."
+          "title": "Technical and B2B texts",
+          "description": "Data sheets, presentations and service pages with consistent terminology and a professional register."
+        },
+        {
+          "id": "translation-review",
+          "title": "Translation review",
+          "description": "I review translations done by someone else or with AI, sentence by sentence against the original."
         }
       ]
     },
@@ -857,13 +1015,13 @@
       "title": "Rates",
       "from": "From",
       "recommended": "Recommended",
-      "note": "Prices exclude VAT. You get a fixed quote before we start.",
-      "example": "Example: a 3,000-word website costs €240 with Translation, €300 with SEO translation and €390 ready to publish.",
+      "note": "Prices exclude VAT. You get a fixed quote within 48 hours, before we start.",
+      "example": "Example: a 3,000-word, 10-page website costs €300 with Translation, €360 with SEO translation and €500 ready to publish.",
       "cta": "Ask for a quote",
       "tiers": [
         {
           "name": "Translation",
-          "price": "€0.08",
+          "price": "€0.10",
           "unit": "per word",
           "items": [
             "Translation and localisation, not word for word",
@@ -873,30 +1031,31 @@
         },
         {
           "name": "SEO translation",
-          "price": "€0.10",
+          "price": "€0.12",
           "unit": "per word",
           "items": [
             "Everything in Translation",
             "Real keywords for each language",
-            "Titles, descriptions and URLs for Google",
-            "Image alt texts"
+            "Titles, descriptions, URLs and alt texts",
+            "€0.10 if you have an SEO plan with me"
           ]
         },
         {
           "name": "Website ready to publish",
-          "price": "€0.10",
-          "unit": "per word + €90 for the upload",
+          "price": "€0.12",
+          "unit": "per word + upload",
           "items": [
             "Everything in SEO translation",
-            "I upload it to WordPress or Shopify",
-            "I check every language links to the others (hreflang)"
+            "I set up the language on your site: switcher, menu and hreflang (€90, one-off)",
+            "I upload each page or post to WordPress or Shopify (€5 per page)"
           ]
         }
-      ]
+      ],
+      "extras": "Also: reviewing a translation (including AI translations), €0.05/word · proofreading in Spanish or French, €0.03/word · minimum order, €40."
     },
     "whatTranslate": {
       "eyebrow": "What I translate",
-      "title": "Websites, e-commerce and digital content",
+      "title": "Websites, online shops and digital content",
       "titleAccent": "digital content"
     },
     "seoCompare": {
@@ -919,6 +1078,11 @@
         "Real keywords for each language",
         "Titles, descriptions, URLs and alt text"
       ]
+    },
+    "closing": {
+      "title": "Shall we take your website into another language?",
+      "titleAccent": "another language",
+      "text": "Tell me what you need translated and I'll send you a fixed quote within 48 hours."
     }
   },
   "legal": {

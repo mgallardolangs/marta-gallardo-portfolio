@@ -73,23 +73,37 @@
     "nextStory": "Història següent",
     "end": "Final de l’article",
     "relatedTitle": "Articles relacionats",
-    "metaTitle": "Blog de SEO i traducció SEO | Marttelier"
+    "metaTitle": "Blog de SEO i traducció SEO | Marttelier",
+    "author": {
+      "eyebrow": "Escrito por",
+      "name": "Marta Gallardo",
+      "bio": "Traductora y consultora SEO en Elche. Escribo sobre lo que aplico en mi web y en la de mis clientes, en español, inglés y francés.",
+      "aboutCta": "Sobre mí",
+      "auditCta": "Pide tu mini auditoría gratis"
+    },
+    "closing": {
+      "title": "¿Quieres aplicarlo a tu web?",
+      "titleAccent": "tu web",
+      "text": "Empieza por la mini auditoría gratis: 15 min por videollamada y te digo qué arreglaría primero."
+    }
   },
   "contact": {
-    "title": "Col·laborem",
-    "subtitle": "Explica’m què vols crear, adaptar o posicionar. Et respondré amb una proposta clara per donar forma al projecte.",
+    "title": "Cuéntame tu proyecto",
+    "subtitle": "Elige qué necesitas y escríbeme: te respondo en menos de 24 h con una propuesta clara.",
     "tabs": {
-      "ugc": "UGC",
-      "seo": "Traducció / SEO"
+      "seo": "SEO",
+      "translation": "Traducción",
+      "ugc": "UGC"
     },
     "fields": {
       "company": "Empresa",
       "email": "Email",
-      "ugcDetails": "Explica’m més sobre el projecte creatiu",
-      "seoDetails": "Quin contingut necessites traduir, localitzar o optimitzar?"
+      "seoDetails": "¿Cuál es tu web y qué te gustaría mejorar?",
+      "translationDetails": "¿Qué necesitas traducir y a qué idiomas?",
+      "ugcDetails": "Cuéntame tu marca y qué producto quieres mostrar"
     },
     "companyOptional": "Opcional",
-    "responseNote": "Resposta clara · contacte directe",
+    "responseNote": "Respuesta en menos de 24 h",
     "send": "Enviar",
     "response": {
       "title": "Missatge enviat",
@@ -99,7 +113,19 @@
     "errorRequired": "Si us plau, ompliu aquest camp.",
     "privacyConsent": "He llegit i accepte la {link}.",
     "privacyConsentLink": "política de privacitat",
-    "privacyConsentError": "Has d’acceptar la política de privacitat."
+    "privacyConsentError": "Has d’acceptar la política de privacitat.",
+    "titleAccent": "tu proyecto",
+    "aside": {
+      "eyebrow": "Antes de escribir",
+      "title": "Empieza por la mini auditoría gratis",
+      "titleAccent": "gratis",
+      "items": [
+        "15 min por videollamada: miro tu web y te digo qué arreglaría primero",
+        "Tu propuesta por escrito en menos de 24 h",
+        "En persona en Elche; en línea en Alicante, la Costa Blanca y otros países"
+      ],
+      "social": "También me encuentras en"
+    }
   },
   "footer": {
     "rights": "Tots els drets reservats",
@@ -140,6 +166,7 @@
       "eyebrow": "Sobre mi",
       "highlight": "Una mirada creativa amb precisió estratègica.",
       "languagesLabel": "Idiomes amb què treballo",
+      "languagesNote": "La web és en castellà, anglès i francès, però tradueixo des de les sis llengües d’aquest passaport.",
       "languages": [
         "Espanyol",
         "Francès",
@@ -223,6 +250,11 @@
         }
       ],
       "stepsTitle": "Com treballem"
+    },
+    "ugcStrip": {
+      "eyebrow": "Creació de contingut UGC",
+      "text": "També creo vídeos UGC en castellà, anglès i francès per a marques que volen connectar amb el seu públic en cada idioma.",
+      "cta": "Veure el portfolio UGC"
     },
     "latestArticles": {
       "title": "Últims articles sobre SEO i màrqueting digital",
@@ -442,7 +474,68 @@
             "10 fotos del producte"
           ]
         }
+      ],
+      "summary": "Vídeos desde **100 €**. Te envío un presupuesto cerrado según lo que necesites.",
+      "vat": "Precios sin IVA."
+    },
+    "intro": {
+      "eyebrow": "Creación de contenido UGC",
+      "text": "Soy Marta, creadora UGC desde Elche. Grabo vídeos y fotos naturales para tu marca y, si lo necesitas, te entrego la misma pieza en **español, inglés y francés**.",
+      "ctaWork": "Ver mi trabajo",
+      "ctaQuote": "Pedir presupuesto",
+      "badgeValue": "1 grabación",
+      "badgeText": "lista para 3 mercados",
+      "pauseVideo": "Pausar vídeo",
+      "playVideo": "Reproducir vídeo"
+    },
+    "work": {
+      "eyebrow": "Portfolio",
+      "title": "Mi trabajo como creadora UGC",
+      "titleAccent": "creadora UGC"
+    },
+    "offer": {
+      "eyebrow": "Servicios",
+      "title": "Qué puedo hacer por ti",
+      "titleAccent": "por ti",
+      "items": [
+        {
+          "title": "Vídeos UGC",
+          "text": "Tu producto contado de forma natural: a cámara, con voz en off o en formato demostración."
+        },
+        {
+          "title": "Fotos de producto",
+          "text": "Fotos en contexto real y planos cenitales para tu web, tus anuncios y tus redes."
+        },
+        {
+          "title": "Una pieza, tres idiomas",
+          "text": "El mismo vídeo en español, inglés y francés, subtitulado o narrado por mí."
+        },
+        {
+          "title": "Variantes para anuncios",
+          "text": "Varios ganchos para un mismo vídeo, para que pruebes cuál funciona mejor."
+        }
       ]
+    },
+    "closing": {
+      "title": "¿Grabamos algo para tu marca?",
+      "titleAccent": "para tu marca",
+      "text": "Cuéntame qué producto quieres enseñar y a quién, y te propongo una idea con presupuesto cerrado."
+    },
+    "photos": {
+      "eyebrow": "Fotografía UGC",
+      "title": "Fotos de producto",
+      "titleAccent": "producto",
+      "text": "Fotos en contexto real y planos cenitales, listas para tu web, tus anuncios y tus redes.",
+      "placeholder": "Foto de producto"
+    },
+    "social": {
+      "eyebrow": "Más allá del portfolio",
+      "title": "Sígueme en mis redes",
+      "titleAccent": "mis redes",
+      "text": "Allí cuento el día a día de mis grabaciones, mis viajes y lo que voy aprendiendo por el camino.",
+      "bio": "Creadora UGC · viajes, idiomas y arte",
+      "instagram": "Instagram",
+      "tiktok": "TikTok"
     }
   },
   "translationPage": {
@@ -495,7 +588,8 @@
         {
           "title": "Traducció i gestió de contingut e-commerce + atenció al client en francès",
           "highlight": "Las Tijeras Mágicas",
-          "text": "Traducció diària de fitxes de producte (ES→FR/DE/IT), gestió de catàlegs i atenció a clients francòfons, mantenint precisió i to de marca."
+          "period": "Març 2024 – juny 2025",
+          "text": "Traducció diària de fitxes de producte (ES→FR/DE/IT/EN), gestió de catàlegs i atenció a clients francòfons, mantenint precisió i to de marca."
         },
         {
           "title": "Pràctiques freelance de traducció jurídica",
@@ -514,8 +608,9 @@
       "studies": [
         "Grau en Traducció i Interpretació, amb especialització en francès, escriptura i adaptació de contingut. Segones llengües: alemany i italià. Formació en traducció literària, juridicoeconòmica, tecnicocientífica i audiovisual.",
         "Erasmus+ de sis mesos a París i pràctica diària en entorns francòfons.",
-        "Formació contínua en escriptura clara, terminologia i optimització de continguts digitals.",
-        "Pràctiques de traducció jurídica FR→ES i postedició al costat d’una traductora especialitzada."
+        "«International SEO» en Semrush Academy, con Aleyda Solis (2026).",
+        "Curso de Marketing Digital y SEO de Freelancer y Nómada Digital, con Andrea Peris (@andreapseo) (2026).",
+        "Formació contínua en escriptura clara, terminologia i optimització de continguts digitals."
       ]
     },
     "methodology": {
@@ -607,7 +702,13 @@
       "open": "Veure la foto",
       "close": "Tanca"
     },
-    "videoSoon": "Vídeo de presentació · molt aviat"
+    "videoSoon": "Vídeo de presentació · molt aviat",
+    "videoCaption": "Un minuto para conocerme: quién soy, cómo trabajo y por qué uno los idiomas con el SEO.",
+    "closing": {
+      "title": "¿Nos conocemos?",
+      "titleAccent": "conocemos",
+      "text": "Cuéntame en qué estás y te propongo por dónde empezar: la mini auditoría es gratis."
+    }
   },
   "seoPage": {
     "hero": {
@@ -617,6 +718,25 @@
       "paragraphs": [
         "Aparéixer a Google no és qüestió de sort, sinó d'estratègia. El meu servei de posicionament SEO converteix el teu web en un canal que atrau persones que ja busquen el que ofereixes: no només més visites, sinó visites amb un interés real.",
         "Analitze el punt de partida del teu web i dissenye un pla a mesura: millore l'estructura tècnica, la rellevància dels teus continguts i l'autoritat del teu domini. T'explique cada pas i treballem amb prioritats clares."
+      ]
+    },
+    "audience": {
+      "eyebrow": "Para quién es",
+      "title": "¿Te reconoces en alguno?",
+      "titleAccent": "alguno",
+      "items": [
+        {
+          "title": "Negocios con clientes en la zona",
+          "text": "Tiendas, estudios, talleres o profesionales de Elche y alrededores que quieren salir en el mapa cuando alguien busca cerca."
+        },
+        {
+          "title": "Negocios con clientes de otros países",
+          "text": "Turistas, residentes extranjeros o empresas de fuera: que te encuentren también cuando buscan en inglés o en francés."
+        },
+        {
+          "title": "Webs en varios idiomas",
+          "text": "Tiendas online, empresas y marcas con versión en otro idioma (o que la quieren) que no reciben visitas de esos mercados."
+        }
       ]
     },
     "services": {
@@ -758,14 +878,42 @@
       "titleAccent": "pressupost",
       "description": "El pressupost depén de l’estat del web, l’abast i el tipus d’acompanyament. Conta’m els objectius del projecte i prepararé una proposta ajustada.",
       "highlight": "Una revisió bàsica del teu web amb tres troballes prioritzades, més una telefonada gratuïta de 30 minuts per a conéixer el teu projecte i comentar aquests resultats. No inclou un informe complet ni l’aplicació de les millores; si decideixes continuar, ho concretem en la proposta.",
-      "highlightTitle": "Oferisc un diagnòstic inicial gratuït"
+      "highlightTitle": "Oferisc un diagnòstic inicial gratuït",
+      "items": [
+        {
+          "title": "Tu web",
+          "text": "Cómo la ven Google y tus clientes"
+        },
+        {
+          "title": "Tu ficha de Google",
+          "text": "Lo que sale cuando te buscan en el mapa"
+        },
+        {
+          "title": "La IA",
+          "text": "Si ChatGPT y Gemini te recomiendan"
+        },
+        {
+          "title": "3 problemas",
+          "text": "Con capturas y cómo se arreglan"
+        }
+      ],
+      "meta": [
+        "15 min por videollamada",
+        "Propuesta en 24 h",
+        "Sin compromiso"
+      ]
     },
     "glance": [
       "En persona a Elx; en línia a Alacant, la Costa Blanca i altres països",
       "SEO local i internacional en castellà, anglès i francès",
       "Miniauditoria de 30 minuts, gratuïta"
     ],
-    "glanceTitle": "D’un cop d’ull"
+    "glanceTitle": "D’un cop d’ull",
+    "closing": {
+      "title": "¿Hablamos de cómo te encuentran tus clientes?",
+      "titleAccent": "te encuentran",
+      "text": "Cuéntame tu proyecto y te digo por dónde empezaría."
+    }
   },
   "translationServicePage": {
     "hero": {
@@ -782,13 +930,18 @@
       "items": [
         {
           "id": "cultural-adaptation",
-          "title": "Adaptació cultural de textos per a mercats internacionals",
-          "description": "Adapte referents, to i expressions perquè el missatge resulte natural al mercat de destinació sense perdre la seua intenció."
+          "title": "Adaptación cultural para cada mercado",
+          "description": "Ajusto referencias, tono y expresiones para que el mensaje suene natural en el país de destino."
         },
         {
           "id": "product-catalogues",
-          "title": "Traducció de catàlegs i fitxes de producte orientada a la conversió",
-          "description": "Una fitxa de producte no només informa: ajuda a decidir la compra. Tradueixo catàlegs i fitxes de producte de botigues en línia cuidant les característiques tècniques, el to de la marca i les paraules clau amb què el client busca en cada llengua. Tinc experiència prèvia en la traducció i la gestió del catàleg d'un e-commerce, amb un flux diari de fitxes."
+          "title": "Catálogos y fichas de producto",
+          "description": "Fichas que ayudan a comprar: datos técnicos, tono de marca y las palabras con las que busca el cliente."
+        },
+        {
+          "id": "legal-web",
+          "title": "Textos legales de la web",
+          "description": "Privacidad, cookies, aviso legal y condiciones de venta, coherentes con el resto de tu web."
         }
       ]
     },
@@ -806,13 +959,18 @@
       "items": [
         {
           "id": "editorial-content",
-          "title": "Articles de blog, textos corporatius i butlletins",
-          "description": "Adapte el to, la terminologia i les crides a l’acció perquè cada peça conserve la veu de la marca."
+          "title": "Blogs, newsletters y copys",
+          "description": "Adapto tono, terminología y llamadas a la acción para que cada pieza conserve la voz de tu marca."
         },
         {
           "id": "technical-localization",
-          "title": "Localització tècnica i especialitzada (B2B)",
-          "description": "Treballe la terminologia i el context del sector per presentar informació especialitzada de manera clara i coherent."
+          "title": "Textos técnicos y B2B",
+          "description": "Fichas técnicas, presentaciones y páginas de servicio con terminología coherente y registro profesional."
+        },
+        {
+          "id": "translation-review",
+          "title": "Revisión de traducciones",
+          "description": "Reviso traducciones hechas por otra persona o con IA, frase a frase y comparadas con el original."
         }
       ]
     },
@@ -892,7 +1050,8 @@
             "Comprovo que cada idioma enllaci bé amb els altres (hreflang)"
           ]
         }
-      ]
+      ],
+      "extras": "Además: revisión de una traducción (también hecha con IA), 0,05 €/palabra · corrección de textos en español o francés, 0,03 €/palabra · encargo mínimo, 40 €."
     },
     "whatTranslate": {
       "eyebrow": "Què tradueixo",
@@ -919,6 +1078,11 @@
         "Paraules clau reals de cada idioma",
         "Títols, descripcions, URL i textos alternatius"
       ]
+    },
+    "closing": {
+      "title": "¿Llevamos tu web a otro idioma?",
+      "titleAccent": "otro idioma",
+      "text": "Cuéntame qué quieres traducir y te envío un presupuesto cerrado en 48 h."
     }
   },
   "legal": {

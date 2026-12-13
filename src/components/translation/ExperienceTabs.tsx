@@ -9,6 +9,7 @@ import {
 type ExperienceCard = {
   title: string;
   highlight: string;
+  period?: string;
   text: string;
 };
 
@@ -89,6 +90,7 @@ export default function ExperienceTabs({ tabListAriaLabel, statement, tabs }: Pr
           {tabs.experience.cards.map((card) => (
             <article key={`${card.highlight}-${card.title}`} className="bg-ink px-5 py-6">
               <p className="font-body text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-amaranth">{card.highlight}</p>
+              {card.period ? <p className="mt-1 font-body text-xs text-paper/60">{card.period}</p> : null}
               <h3 className="mt-4 font-heading text-2xl text-paper">{card.title}</h3>
               <p className="mt-4 text-sm leading-7 text-paper/72">{card.text}</p>
             </article>

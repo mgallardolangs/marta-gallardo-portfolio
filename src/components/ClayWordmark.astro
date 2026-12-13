@@ -1,8 +1,9 @@
 ---
 /**
- * The approved logo («mar» + italic «tt» + «elier») with the clay finish drawn in CSS:
- * real text with layered shadows, so it costs no image request and stays sharp at any size.
- * `mono` renders the MG monogram as a clay token instead.
+ * Logo S2 «search bar» (13/12/2026): the name typed into a search field, cursor still blinking.
+ * The wordmark is real text («mar» + italic «tt» + «elier») inside a pill outline, so it costs no
+ * image request and stays sharp at any size. `mono` renders the S2 symbol (the m inside the field)
+ * as an image: burgundy on light surfaces, cream on dark ones (CSS picks which one shows).
  */
 interface Props {
   variant?: 'wordmark' | 'mono';
@@ -20,10 +21,11 @@ const a11y = label ? { 'aria-label': label, role: 'img' } : { 'aria-hidden': 'tr
 
 {variant === 'mono' ? (
   <Tag class={`clay-mono ${className}`.trim()} {...a11y}>
-    <span aria-hidden="true">MG</span>
+    <img class="clay-mono__img clay-mono__img--ink" src="/images/brand/s2-simbolo-burdeos.svg" alt="" width="61" height="39" decoding="async" />
+    <img class="clay-mono__img clay-mono__img--paper" src="/images/brand/s2-simbolo-crema.svg" alt="" width="61" height="39" decoding="async" />
   </Tag>
 ) : (
   <Tag class={`clay-wordmark ${className}`.trim()} {...a11y}>
-    <span aria-hidden="true">mar<em>tt</em>elier</span>
+    <span aria-hidden="true">mar<em>tt</em>elier<span class="clay-wordmark__cursor"></span></span>
   </Tag>
 )}

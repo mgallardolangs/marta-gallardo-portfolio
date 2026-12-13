@@ -1,4 +1,5 @@
-export const CONTACT_TAB_IDS = ['ugc', 'seo'] as const;
+// 13/12/2026: SEO first (every 'free mini audit' button lands here), then translation, then UGC
+export const CONTACT_TAB_IDS = ['seo', 'translation', 'ugc'] as const;
 export const CONTACT_INQUIRY_TAB_IDS = [...CONTACT_TAB_IDS];
 
 export type ContactTabId = (typeof CONTACT_TAB_IDS)[number];
@@ -80,6 +81,20 @@ export function getContactTabTargetIndex(currentIndex: number, key: string) {
 }
 
 export const getNextContactInquiryTabIndex = getContactTabTargetIndex;
+
+// Links from the service pages can open a tab directly: /contacto#traduccion, /contact#translation, /contacto#ugc…
+const CONTACT_HASH_ALIASES: Record<string, ContactTabId> = {
+  seo: 'seo',
+  traduccion: 'translation',
+  translation: 'translation',
+  traduction: 'translation',
+  ugc: 'ugc',
+};
+
+export function getContactTabFromHash(hash: string | undefined | null): ContactTabId {
+  const key = decodeURIComponent(String(hash ?? '').replace(/^#/, '')).toLowerCase();
+  return CONTACT_HASH_ALIASES[key] ?? CONTACT_TAB_IDS[0];
+}
 
 export function getContactPanelState(activeTab: ContactTabId, panelId: ContactTabId) {
   return {
@@ -184,7 +199,14 @@ export function initContactInquirySwitcher(root = getDefaultRoot()) {
       });
     });
 
-    applyState('ugc');
+    applyState(getContactTabFromHash(typeof location === 'undefined' ? '' : location.hash));
+
+    // A link to another tab on this same page (/contacto#ugc) only changes the hash
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      const handleHashChange = () => applyState(getContactTabFromHash(window.location.hash));
+      window.addEventListener('hashchange', handleHashChange);
+      cleanupCallbacks.push(() => window.removeEventListener('hashchange', handleHashChange));
+    }
   });
 
   const cleanupCurrentRoot = () => {

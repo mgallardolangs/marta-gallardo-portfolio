@@ -40,6 +40,7 @@ export type UgcPortfolioItem = {
   embedUrl?: string | null;
   poster: string | null;
   comingSoon?: boolean;
+  hideFromPublic?: boolean;
   label: LocalizedText;
   title: LocalizedText;
   description: LocalizedText;
@@ -69,6 +70,8 @@ export type SkillItem = {
   id: string;
   group: SkillGroup;
   label: LocalizedText;
+  /** Shown in fig green on the SEO page: one standout skill at most (13/12/2026). */
+  featured?: boolean;
 };
 
 export type SiteData = {
@@ -86,11 +89,18 @@ export type SiteData = {
   socialLinks: {
     linkedin: string;
     instagram: string;
+    /** Empty = the TikTok button stays hidden. */
+    tiktok?: string;
   };
   publicLanguagePicker: Locale[];
   nicheBackgrounds: Record<string, string>;
   ugcVideos: Record<string, string[]>;
   ugcPhotos: Record<string, string[]>;
+  /** UGC product photos strip. Empty = the strip only shows placeholders in local dev. */
+  ugcProductPhotos?: { src: string; alt: string }[];
+  /** Muted looping preview for the UGC intro (self-hosted mp4, no third-party cookies). Empty = photo. */
+  ugcIntroVideo?: { src: string; poster: string };
+  ugcSocialCollage?: string[];
   nicheIcons: Record<string, string>;
   aboutPhotos: string[];
   brandVideo: string;

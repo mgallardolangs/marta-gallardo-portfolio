@@ -1,7 +1,7 @@
 {
   "heroMainPhoto": "/images/site/img_5587.webp",
   "heroCutoutPhoto": "/images/site/hero-cutout.webp",
-  "heroLogo3d": "/images/site/logo-3d-clay.webp",
+  "heroLogo3d": "",
   "galleryCutouts": {
     "shotOne": "/images/site/about-me-world.webp",
     "shotTwo": "/images/site/sticker-passport.webp",
@@ -14,7 +14,8 @@
   "instagramScreenshot": "/images/site/instagramScreenshot.png",
   "socialLinks": {
     "linkedin": "https://www.linkedin.com/in/martagall/",
-    "instagram": "https://www.instagram.com/marttelier/"
+    "instagram": "https://www.instagram.com/marttelier/",
+    "tiktok": "https://www.tiktok.com/@marttelier"
   },
   "publicLanguagePicker": [
     "es",
@@ -37,6 +38,7 @@
     "art": [],
     "all": []
   },
+  "ugcProductPhotos": [],
   "nicheIcons": {
     "travel": "",
     "languages": "",
@@ -67,7 +69,7 @@
     {
       "id": "hero-editorial",
       "type": "image",
-      "src": "/images/site/hero-editorial.webp",
+      "src": "/images/site/about-me-world.webp",
       "href": null,
       "label": {
         "es": "Rodeada de libros e idiomas",
@@ -695,8 +697,8 @@
         "id": "translation-content-adaptation",
         "label": {
           "es": "Traducción directa e inversa FR⇄ES",
-          "en": "Translation FR⇄ES ",
-          "fr": "Traduction FR⇄ES ",
+          "en": "Direct and reverse translation FR⇄ES",
+          "fr": "Traduction directe et inverse FR⇄ES",
           "de": "Übersetzung und Inhaltsanpassung FR⇄ES und EN/DE/IT/CA→ES",
           "it": "Traduzione e adattamento dei contenuti FR⇄ES e EN/DE/IT/CA→ES",
           "ca": "Traducció i adaptació de continguts FR⇄ES i EN/DE/IT/CA→ES"
@@ -707,12 +709,12 @@
         "id": "skill-traduccion-directa-en-de-it-ca-es",
         "group": "translation",
         "label": {
-          "es": "TRADUCCIÓN DIRECTA  EN/DE/IT/CA→ES",
-          "en": "DIRECT TRANSLATION EN/DE/IT/CA→ES",
-          "fr": "TRADUCTION EN/DE/IT/CA→ES",
-          "de": "TRADUCCIÓN DIRECTA  EN/DE/IT/CA→ES",
-          "it": "TRADUCCIÓN DIRECTA  EN/DE/IT/CA→ES",
-          "ca": "TRADUCCIÓN DIRECTA  EN/DE/IT/CA→ES"
+          "es": "Traducción directa EN/DE/IT/CA→ES",
+          "en": "Direct translation EN/DE/IT/CA→ES",
+          "fr": "Traduction directe EN/DE/IT/CA→ES",
+          "de": "Direkte Übersetzung EN/DE/IT/CA→ES",
+          "it": "Traduzione diretta EN/DE/IT/CA→ES",
+          "ca": "Traducció directa EN/DE/IT/CA→ES"
         }
       },
       {
@@ -898,6 +900,7 @@
         "id": "skill-seo-visibility-in-ai-chatgpt-gemini",
         "group": "seo",
         "category": "local",
+        "featured": true,
         "label": {
           "es": "Visibilidad en la IA (ChatGPT, Gemini)",
           "en": "Visibility in AI (ChatGPT, Gemini)",
@@ -968,6 +971,7 @@
     },
     {
       "id": "ugc-languages-01",
+      "hideFromPublic": true,
       "category": "languages",
       "type": "video",
       "src": "/images/ugc/ugc-languages-01-poster.jpg",
@@ -1498,7 +1502,7 @@
   "seo": {
     "home": {
       "title": {
-        "es": "Consultora SEO y traducción SEO en Alicante | Marttelier",
+        "es": "Consultora SEO freelance y traducción SEO | Marttelier",
         "en": "SEO Consultant & SEO Translation in Spain | Marttelier",
         "fr": "Consultante SEO et traduction SEO en Espagne | Marttelier",
         "de": "Marta Gallardo | Mehrsprachige SEO-Beraterin",
@@ -1516,9 +1520,9 @@
     },
     "about": {
       "title": {
-        "es": "Sobre mí | Marta Gallardo: Consultora SEO y Lingüista Web",
-        "en": "About | Marta Gallardo: SEO Consultant & Web Linguist",
-        "fr": "À propos | Marta Gallardo : Consultante SEO et linguiste web",
+        "es": "Sobre mí | Marta Gallardo, consultora SEO y traductora",
+        "en": "About | Marta Gallardo, SEO consultant and translator",
+        "fr": "À propos | Marta Gallardo, consultante SEO et traductrice",
         "de": "Über mich | Marta Gallardo: SEO-Beraterin und Weblinguistin",
         "it": "Chi sono | Marta Gallardo: consulente SEO e linguista web",
         "ca": "Sobre mi | Marta Gallardo: consultora SEO i lingüista web"
@@ -1534,17 +1538,17 @@
     },
     "seo": {
       "title": {
-        "es": "Consultora SEO en Alicante y Elche | Marta Gallardo",
-        "en": "SEO Consultant in Elche, Costa Blanca | Marta Gallardo",
-        "fr": "Consultante SEO à Elche (Costa Blanca) | Marta Gallardo",
-        "de": "Freiberufliche und internationale SEO-Beratung | Marta Gallardo",
-        "it": "Consulenza SEO freelance e internazionale | Marta Gallardo",
-        "ca": "Consultoria SEO freelance i internacional | Marta Gallardo"
+        "es": "Consultora SEO en Alicante y Elche | Marttelier",
+        "en": "International SEO Consultant in Spain | Marttelier",
+        "fr": "Consultante SEO international en Espagne | Marttelier",
+        "de": "Freiberufliche und internationale SEO-Beratung | Marttelier",
+        "it": "Consulenza SEO freelance e internazionale | Marttelier",
+        "ca": "Consultoria SEO freelance i internacional | Marttelier"
       },
       "description": {
         "es": "Consultora SEO en Alicante: SEO local para negocios de Elche y la provincia con clientes extranjeros, y SEO internacional para webs en varios idiomas.",
-        "en": "SEO consultant in Elche: local SEO for businesses in Alicante and the Costa Blanca with international customers, plus international SEO for multilingual sites.",
-        "fr": "Consultante SEO à Elche : SEO local pour les entreprises d’Alicante et de la Costa Blanca à clientèle étrangère, et SEO international multilingue.",
+        "en": "International SEO consultant based in Spain: I help your multilingual website rank in every market, with keyword research and content in each language.",
+        "fr": "Consultante SEO international en Espagne : je positionne votre site multilingue en France, en Espagne et sur chaque marché, avec un vrai travail par langue.",
         "de": "SEO-Audits, Beratung sowie lokales und internationales SEO, um die Sichtbarkeit Ihrer Website zu verbessern und qualifizierten Traffic zu gewinnen.",
         "it": "Audit, consulenza e SEO locale e internazionale per migliorare la visibilità del tuo sito e attirare traffico qualificato.",
         "ca": "Auditories, consultoria i SEO local i internacional per millorar la visibilitat del teu web i atraure trànsit qualificat."
@@ -1552,17 +1556,17 @@
     },
     "translation": {
       "title": {
-        "es": "Traducción y Localización Web Profesional | Especialista SEO",
-        "en": "Website Translation & Localization | SEO Specialist",
-        "fr": "Traduction et localisation web | Spécialiste SEO",
+        "es": "Servicio de traducción SEO y localización web | Marttelier",
+        "en": "Website Translation Services with SEO | Marttelier",
+        "fr": "Traduction de site web et traduction SEO | Marttelier",
         "de": "Website-Übersetzung & Lokalisierung | SEO-Beratung",
         "it": "Traduzione e localizzazione web professionale | Specialista SEO",
         "ca": "Traducció i localització web professional | Especialista SEO"
       },
       "description": {
-        "es": "Servicios de traducción profesional y localización web. Adapta el contenido de tu empresa a nuevos mercados con precisión semántica y enfoque SEO.",
-        "en": "Professional translation and website localization services. Adapt your company’s content for new markets with semantic precision and an SEO focus.",
-        "fr": "Traduction et localisation web pour développer votre activité sur de nouveaux marchés grâce à la précision linguistique et au SEO.",
+        "es": "Servicio de traducción SEO para webs y tiendas online: traduzco y localizo tu contenido con las palabras con las que te buscan en cada idioma.",
+        "en": "Website translation services with SEO: I translate and localise your website with the keywords your customers type in each language.",
+        "fr": "Traduction de site web avec une approche SEO : je traduis et localise votre site avec les mots-clés que vos clients tapent dans chaque langue.",
         "de": "Professionelle Übersetzungs- und Website-Lokalisierungsdienste. Passen Sie Ihre Inhalte mit semantischer Präzision und SEO-Fokus an neue Märkte an.",
         "it": "Servizi professionali di traduzione e localizzazione web. Adatta i contenuti della tua azienda a nuovi mercati con precisione semantica e un approccio SEO.",
         "ca": "Serveis professionals de traducció i localització web. Adapta el contingut de la teva empresa a nous mercats amb precisió semàntica i enfocament SEO."
@@ -1604,5 +1608,19 @@
         "ca": "Explica’m què vols crear, adaptar o posicionar. Et respondré amb una proposta clara per donar forma al projecte."
       }
     }
-  }
+  },
+  "ugcIntroVideo": {
+    "src": "",
+    "poster": ""
+  },
+  "ugcSocialCollage": [
+    "/images/site/img_5587.webp",
+    "/images/ugc/ugc-travel-california-poster.webp",
+    "/images/site/nicho-arte.webp",
+    "/images/site/nicho-viajes.webp",
+    "/images/ugc/ugc-art-mondial-poster.webp",
+    "/images/site/about-me-world.webp",
+    "/images/site/nicho-idiomas.webp",
+    "/images/ugc/ugc-travel-suiza-poster.webp"
+  ]
 }

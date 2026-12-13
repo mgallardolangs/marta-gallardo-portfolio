@@ -1,10 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ScrollReveal from '../components/ScrollReveal';
-import TypedTitle from '../components/TypedTitle.astro';
 import UgcContactSheet from '../components/UgcContactSheet';
 import RichText from '../components/RichText.astro';
-import PriceCards from '../components/services/PriceCards.astro';
 import { accentHtml } from '../lib/accentHtml';
 import { getLangFromUrl, getLocalizedRoute, t } from '../i18n';
 import { getPageSeo, siteData } from '../lib/siteData';
@@ -18,130 +16,175 @@ const pageSeo = getPageSeo(siteData, 'ugc', lang, {
   description: { [lang]: pageDescription },
 });
 // Public portfolio shows only finished pieces; "coming soon" slots stay editable in the admin.
-const portfolio = siteData.ugcPortfolio.filter((item) => !item.comingSoon);
+const portfolio = siteData.ugcPortfolio.filter((item) => !item.comingSoon && !item.hideFromPublic);
+const introVideo = siteData.ugcIntroVideo?.src ? siteData.ugcIntroVideo : null;
+const productPhotos = siteData.ugcProductPhotos ?? [];
+// Until there are real photos, the strip only shows placeholders in local dev, never in production.
+const showPhotos = productPhotos.length > 0 || import.meta.env.DEV;
+// Instagram-style collage: 4 columns of 2, offset and floating like a feed preview.
+const socialImages = siteData.ugcSocialCollage?.length
+  ? siteData.ugcSocialCollage
+  : portfolio.map((item) => item.poster ?? item.src).filter(Boolean);
+const socialColumns = [0, 1, 2, 3]
+  .map((col) => socialImages.filter((_, index) => index % 4 === col))
+  .filter((column) => column.length > 0);
+const offerIcons = [
+  '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/>',
+  '<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/>',
+  '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5s1.1-6.1 3.5-8.5z"/>',
+  '<path d="M5 7h14M5 12h10M5 17h6"/><path d="m16 15 3 2-3 2z"/>',
+];
+// Contact links open the UGC tab directly (see contactSwitcher.ts)
+const contactHref = `${getLocalizedRoute('contact', lang)}#ugc`;
 ---
 
-<BaseLayout title={pageSeo.title} description={pageSeo.description}>
+<BaseLayout
+  title={pageSeo.title}
+  description={pageSeo.description}
+  footerCta={{ eyebrow: i.ugcPage.closing.title, eyebrowAccent: i.ugcPage.closing.titleAccent, support: i.ugcPage.closing.text }}
+>
   <div class="bg-paper">
-    <section data-ugc-hero class="px-6 pt-20 pb-5 md:pt-24 md:pb-6">
-      <div class="site-container">
-        <ScrollReveal client:visible className="w-full">
-          <p class="text-xs font-semibold uppercase tracking-[0.34em] text-hazel">
-            {i.ugcPage.hero.eyebrow}
-          </p>
-          <div class="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
-            <h1 class="block text-4xl leading-none text-ink md:text-6xl" set:html={accentHtml(i.ugcPage.pageTitle, i.ugcPage.pageTitleAccent) ?? i.ugcPage.pageTitle} />
-            <h2 class="text-balance text-lg font-semibold uppercase leading-[1.18] tracking-[0.13em] text-ink md:text-2xl lg:justify-self-end lg:text-right lg:text-3xl">
-              {i.ugcPage.contactSheet.headline}
-            </h2>
+    <section data-ugc-hero class="px-6 pt-16 pb-12 md:pt-24 md:pb-16">
+      <div class="site-container ugc-intro">
+        <ScrollReveal client:visible className="flex flex-col gap-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.34em] text-hazel">{i.ugcPage.intro.eyebrow}</p>
+          <h1 class="font-heading text-4xl leading-[1.02] text-ink md:text-6xl" set:html={accentHtml(i.ugcPage.pageTitle, i.ugcPage.pageTitleAccent) ?? i.ugcPage.pageTitle} />
+          <RichText text={i.ugcPage.intro.text} class="max-w-xl font-body text-base leading-8 text-ink-muted md:text-lg" />
+          <div class="ugc-intro__actions">
+            <a href="#ugc-work" class="home-hero__cta home-hero__cta--primary"><span class="home-hero__cta-label">{i.ugcPage.intro.ctaWork}</span></a>
+            <a href={contactHref} class="home-hero__cta home-hero__cta--secondary"><span class="home-hero__cta-label">{i.ugcPage.intro.ctaQuote}</span></a>
           </div>
         </ScrollReveal>
-
-        <div class="mt-5 overflow-hidden" aria-hidden="true">
-          <div class="ugc-hero-rule h-px bg-ink/20" />
+        <div class="ugc-intro__media">
+          <div class="ugc-intro__photo clay-card clay-card--paper">
+            {introVideo ? (
+              <>
+                <video data-ugc-intro-video src={introVideo.src} poster={introVideo.poster || undefined} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                <button type="button" class="ugc-intro__pause" data-ugc-intro-pause data-label-pause={i.ugcPage.intro.pauseVideo} data-label-play={i.ugcPage.intro.playVideo} aria-pressed="false">{i.ugcPage.intro.pauseVideo}</button>
+              </>
+            ) : (
+              <img src={siteData.heroCutoutPhoto} alt="Marta Gallardo" width={720} height={900} loading="eager" decoding="async" />
+            )}
+          </div>
+          <div class="ugc-intro__badge clay-card clay-card--paper">
+            <div class="service-flags" aria-hidden="true"><span>ES</span><span>EN</span><span>FR</span></div>
+            <p class="font-heading text-2xl leading-none text-ink">{i.ugcPage.intro.badgeValue}</p>
+            <p class="font-body text-xs leading-5 text-ink-muted">{i.ugcPage.intro.badgeText}</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="px-6 pb-16 md:pb-20">
-      <div class="site-container">
+    <section id="ugc-work" class="scroll-mt-28 bg-clay px-6 py-16 md:py-20" data-ugc-work>
+      <div class="site-container flex flex-col gap-8">
+        <div class="max-w-3xl space-y-4">
+          <p class="font-body text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-hazel">{i.ugcPage.work.eyebrow}</p>
+          <h2 class="font-heading text-4xl leading-none text-ink md:text-5xl" set:html={accentHtml(i.ugcPage.work.title, i.ugcPage.work.titleAccent) ?? i.ugcPage.work.title} />
+        </div>
         <UgcContactSheet
           client:load
           items={portfolio}
           lang={lang}
           copy={i.ugcPage.contactSheet}
+          showFilters={portfolio.length >= 8}
         />
       </div>
     </section>
 
-    <section class="bg-ink px-6 py-16 text-paper md:py-20" data-ugc-benefits>
-      <div class="site-container grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-        <ScrollReveal client:visible direction="right" className="flex flex-col gap-6">
-          <p class="font-body text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-amaranth">{i.ugcPage.benefits.eyebrow}</p>
-          <TypedTitle
-            as="h2"
-            text={i.ugcPage.benefits.title}
-
-            accent={i.ugcPage.benefits.titleAccent}
-            trigger="visible"
-            class="font-heading text-4xl leading-none text-paper md:text-5xl"
-          />
-        </ScrollReveal>
-        <ScrollReveal client:visible direction="left">
-          <p class="max-w-3xl font-body text-base leading-8 text-paper/74 md:text-lg">{i.ugcPage.benefits.description}</p>
-        </ScrollReveal>
-      </div>
-    </section>
-
-    <section class="bg-amaranth px-6 py-12 md:py-14" data-ugc-languages>
-      <div class="site-container service-languages-strip">
-        <div class="service-flags" aria-hidden="true"><span>ES</span><span>EN</span><span>FR</span></div>
-        <div class="flex flex-col gap-2 text-ink">
-          <h2 class="font-heading text-3xl font-semibold leading-tight md:text-4xl">{i.ugcPage.languagesStrip.title}</h2>
-          <RichText text={i.ugcPage.languagesStrip.text} class="max-w-3xl font-body text-base leading-8 md:text-lg" />
+    <section class="px-6 py-16 md:py-20" data-ugc-offer>
+      <div class="site-container flex flex-col gap-8">
+        <div class="max-w-3xl space-y-4">
+          <p class="font-body text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-hazel">{i.ugcPage.offer.eyebrow}</p>
+          <h2 class="font-heading text-4xl leading-none text-ink md:text-5xl" set:html={accentHtml(i.ugcPage.offer.title, i.ugcPage.offer.titleAccent) ?? i.ugcPage.offer.title} />
+        </div>
+        <div class="ugc-offer__grid">
+          {i.ugcPage.offer.items.map((item, index) => (
+            <article class:list={['clay-card ugc-offer__card', index === 2 ? 'clay-card--amaranth' : 'clay-card--paper']}>
+              <span class="clay-token" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={offerIcons[index]} /></span>
+              <h3 class="font-heading font-semibold">{item.title}</h3>
+              <p class="font-body">{item.text}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
 
-    <section class="px-6 py-16 md:py-20" data-ugc-process>
-      <div class="site-container space-y-10">
-        <div class="max-w-3xl space-y-5">
-          <p class="font-body text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-hazel">{i.ugcPage.process.eyebrow}</p>
-          <TypedTitle
-            as="h2"
-            text={i.ugcPage.process.title}
-
-            accent={i.ugcPage.process.titleAccent}
-            trigger="visible"
-            class="font-heading text-4xl leading-none text-ink md:text-5xl"
-          />
-        </div>
-
-        <div class="relative">
-          <span class="absolute left-6 top-4 block h-[calc(100%-2rem)] w-px border-l-2 border-dashed border-amaranth/60 md:hidden" aria-hidden="true"></span>
-          <span class="absolute left-10 right-10 top-8 hidden h-px border-t-2 border-dashed border-amaranth/60 md:block" aria-hidden="true"></span>
-          <div class="grid items-stretch gap-6 md:grid-cols-5">
-            {i.ugcPage.process.steps.map((step, index) => (
-              <article class="group relative flex h-full flex-col pl-16 md:pl-0" data-ugc-process-step tabindex="0">
-                <span class="ugc-step__num clay-token clay-token--amaranth absolute left-0 top-0 md:relative md:mx-auto">
-                  0{index + 1}
-                </span>
-                <div class="clay-card clay-card--paper ugc-step__card md:mt-6 md:min-h-[170px] md:flex-1">
-                  <h3 class="font-heading text-xl font-semibold text-ink">{step.title}</h3>
-                  <p class="text-sm leading-7 text-ink-muted">{step.description}</p>
-                  {step.items && (
-                    <ul class="mt-3 list-disc space-y-1 pl-4 text-sm leading-7 text-ink-muted">
-                      {step.items.map((item) => <li>{item}</li>)}
-                    </ul>
-                  )}
-                </div>
-              </article>
-            ))}
+    {showPhotos && (
+      <section class="bg-clay px-6 py-16 md:py-20" data-ugc-photos>
+        <div class="site-container flex flex-col gap-8">
+          <div class="max-w-3xl space-y-4">
+            <p class="font-body text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-hazel">{i.ugcPage.photos.eyebrow}</p>
+            <h2 class="font-heading text-4xl leading-none text-ink md:text-5xl" set:html={accentHtml(i.ugcPage.photos.title, i.ugcPage.photos.titleAccent) ?? i.ugcPage.photos.title} />
+            <p class="font-body text-base leading-8 text-ink-muted md:text-lg">{i.ugcPage.photos.text}</p>
+          </div>
+          <div class="ugc-photos__strip">
+            {productPhotos.length > 0
+              ? productPhotos.map((photo) => (
+                  <figure class="ugc-photos__item clay-card clay-card--paper"><img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" /></figure>
+                ))
+              : Array.from({ length: 5 }, () => (
+                  <figure class="ugc-photos__item ugc-photos__item--empty clay-card clay-card--paper"><span>{i.ugcPage.photos.placeholder}</span></figure>
+                ))}
           </div>
         </div>
+      </section>
+    )}
 
+    <section class="bg-paper px-6 py-12 md:py-16" data-ugc-pricing>
+      <div class="site-container ugc-pricing-line clay-card clay-card--paper">
+        <div class="flex flex-col gap-2">
+          <h2 class="font-heading text-3xl leading-none text-ink md:text-4xl">{i.ugcPage.pricing.title}</h2>
+          <RichText text={i.ugcPage.pricing.summary} class="font-body text-base leading-8 text-ink md:text-lg" />
+          <p class="font-body text-xs text-ink-muted">{i.ugcPage.pricing.vat}</p>
+        </div>
+        <a href={contactHref} class="home-hero__cta home-hero__cta--primary"><span class="home-hero__cta-label">{i.ugcPage.pricing.cta}</span></a>
       </div>
     </section>
 
-    <section class="bg-clay px-6 py-16 md:py-24" data-ugc-pricing>
-      <div class="site-container flex flex-col gap-8">
-        <h2 class="font-heading text-4xl leading-none text-ink md:text-5xl">{i.ugcPage.pricing.title}</h2>
-        <PriceCards
-          tiers={i.ugcPage.pricing.tiers}
-          fromLabel={i.ugcPage.pricing.from}
-          recommendedLabel={i.ugcPage.pricing.recommended}
-          note={i.ugcPage.pricing.note}
-          extra={i.ugcPage.pricing.included}
-          ctaLabel={i.ugcPage.pricing.cta}
-          ctaHref={getLocalizedRoute('contact', lang)}
-        />
-        {i.ugcPage.process.closing && (
-          <p class="max-w-2xl font-body text-base leading-8 text-ink md:text-lg">{i.ugcPage.process.closing}</p>
+    <section class="bg-clay px-6 pt-16 md:pt-20" data-ugc-social>
+      <div class="site-container ugc-social">
+        <div class="ugc-social__head">
+          <div class="flex flex-col gap-4">
+            <p class="font-body text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-hazel">{i.ugcPage.social.eyebrow}</p>
+            <h2 class="font-heading text-4xl leading-none text-ink md:text-5xl" set:html={accentHtml(i.ugcPage.social.title, i.ugcPage.social.titleAccent) ?? i.ugcPage.social.title} />
+          </div>
+          <div class="ugc-social__links">
+            <a href={siteData.socialLinks.instagram} target="_blank" rel="noopener" class="ugc-social__pill">{i.ugcPage.social.instagram} <span aria-hidden="true">↗</span></a>
+            {siteData.socialLinks.tiktok && (
+              <a href={siteData.socialLinks.tiktok} target="_blank" rel="noopener" class="ugc-social__pill">{i.ugcPage.social.tiktok} <span aria-hidden="true">↗</span></a>
+            )}
+          </div>
+        </div>
+        <p class="font-body text-sm text-ink-muted"><span class="font-semibold text-ink">@marttelier</span> · {i.ugcPage.social.text}</p>
+        {socialColumns.length > 0 && (
+          <a href={siteData.socialLinks.instagram} target="_blank" rel="noopener" class="ugc-social__collage" aria-label={`${i.ugcPage.social.instagram} @marttelier`}>
+            {socialColumns.map((column) => (
+              <div class="ugc-social__column">
+                {column.map((src) => <img src={src} alt="" loading="lazy" decoding="async" />)}
+              </div>
+            ))}
+          </a>
         )}
       </div>
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-ugc-intro-video]');
+  const button = document.querySelector<HTMLButtonElement>('[data-ugc-intro-pause]');
+  if (video && button) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) video.pause();
+    const sync = () => {
+      button.textContent = video.paused ? button.dataset.labelPlay ?? '' : button.dataset.labelPause ?? '';
+      button.setAttribute('aria-pressed', String(video.paused));
+    };
+    button.addEventListener('click', () => { video.paused ? void video.play() : video.pause(); });
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    sync();
+  }
+</script>
 
 <style>
   .ugc-hero-rule {

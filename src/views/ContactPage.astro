@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import RichText from '../components/RichText.astro';
 import TypedTitle from '../components/TypedTitle.astro';
 import { getLangFromUrl, getLocalizedRoute, t } from '../i18n';
+import { accentHtml } from '../lib/accentHtml';
 import { getPageSeo, siteData } from '../lib/siteData';
 
 const lang = getLangFromUrl(Astro.url);
@@ -22,51 +23,49 @@ const hintClass = 'text-[0.62rem] tracking-[0.18em] text-paper/52';
 const tabClass = 'font-body text-[0.72rem] font-semibold uppercase tracking-[0.28em]';
 const panelClass = 'pt-6';
 const successClass = 'contact-success hidden border-t border-paper/14 pt-8 text-paper';
+// Side card (13/12/2026): the free mini audit, reply time and where Marta works, plus her profiles
+const asideIcons = [
+  '<rect x="3.5" y="4.5" width="17" height="13" rx="2"/><path d="M8 21h8M12 17.5V21"/>',
+  '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+];
+const asideTokens = ['', 'clay-token--hazel', 'clay-token--amaranth'];
+const socialProfiles = [
+  { label: 'LinkedIn', href: siteData.socialLinks?.linkedin },
+  { label: 'Instagram', href: siteData.socialLinks?.instagram },
+  { label: 'TikTok', href: siteData.socialLinks?.tiktok },
+].filter((profile) => Boolean(profile.href));
 ---
 
-<BaseLayout title={pageSeo.title} description={pageSeo.description}>
+<!-- The contact page is the destination, so the footer's "contact" call is left out (footerCta={false}) -->
+<BaseLayout title={pageSeo.title} description={pageSeo.description} footerCta={false}>
   <section data-contact-hero class="bg-paper px-6 pb-8 pt-20 text-ink md:pb-10 md:pt-24">
     <div class="site-container max-w-5xl space-y-6">
       <p class="font-body text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-hazel">{i.contact.eyebrow}</p>
       <TypedTitle
         as="h1"
         text={i.contact.title}
+        accent={i.contact.titleAccent}
         trigger="load"
-        class="max-w-[10ch] font-heading text-4xl leading-[0.92] tracking-[-0.04em] text-ink md:text-6xl"
+        class="max-w-[14ch] font-heading text-4xl leading-[0.92] tracking-[-0.04em] text-ink md:text-6xl"
       />
-      <RichText text={i.contact.subtitle} class="max-w-2xl font-body text-xs leading-5 tracking-[0.12em] text-ink/72 uppercase md:text-sm md:leading-6" />
+      <RichText text={i.contact.subtitle} class="max-w-2xl font-body text-base leading-7 text-ink-muted md:text-lg" />
     </div>
   </section>
 
   <section data-contact-desk class="bg-ink px-6 py-8 text-paper md:py-10">
-    <div class="site-container border border-paper/14 px-5 py-6 md:px-6 md:py-8">
+    <div class="site-container contact-layout">
+    <div class="border border-paper/14 px-5 py-6 md:px-6 md:py-8">
       <div class="border-b border-paper/14 pb-4">
         <div data-contact-tablist role="tablist" aria-label={i.contact.title} class="flex flex-wrap items-start justify-start gap-4 md:gap-5">
-          <button
-            type="button"
-            id="contact-tab-ugc"
-            data-contact-tab="ugc"
-            role="tab"
-            aria-controls="contact-panel-ugc"
-            aria-selected="true"
-            tabindex="0"
-            class={`${tabClass} contact-tab`}
-          >
-            <span class="contact-tab__bracket contact-tab__bracket--left" aria-hidden="true">[</span>
-            <div class="contact-tab__line">
-              <span>{i.contact.tabs.ugc}</span>
-              <span aria-hidden="true">{i.contact.tabs.ugc}</span>
-            </div>
-            <span class="contact-tab__bracket contact-tab__bracket--right" aria-hidden="true">]</span>
-          </button>
           <button
             type="button"
             id="contact-tab-seo"
             data-contact-tab="seo"
             role="tab"
             aria-controls="contact-panel-seo"
-            aria-selected="false"
-            tabindex="-1"
+            aria-selected="true"
+            tabindex="0"
             class={`${tabClass} contact-tab`}
           >
             <span class="contact-tab__bracket contact-tab__bracket--left" aria-hidden="true">[</span>
@@ -76,62 +75,45 @@ const successClass = 'contact-success hidden border-t border-paper/14 pt-8 text-
             </div>
             <span class="contact-tab__bracket contact-tab__bracket--right" aria-hidden="true">]</span>
           </button>
+          <button
+            type="button"
+            id="contact-tab-translation"
+            data-contact-tab="translation"
+            role="tab"
+            aria-controls="contact-panel-translation"
+            aria-selected="false"
+            tabindex="-1"
+            class={`${tabClass} contact-tab`}
+          >
+            <span class="contact-tab__bracket contact-tab__bracket--left" aria-hidden="true">[</span>
+            <div class="contact-tab__line">
+              <span>{i.contact.tabs.translation}</span>
+              <span aria-hidden="true">{i.contact.tabs.translation}</span>
+            </div>
+            <span class="contact-tab__bracket contact-tab__bracket--right" aria-hidden="true">]</span>
+          </button>
+          <button
+            type="button"
+            id="contact-tab-ugc"
+            data-contact-tab="ugc"
+            role="tab"
+            aria-controls="contact-panel-ugc"
+            aria-selected="false"
+            tabindex="-1"
+            class={`${tabClass} contact-tab`}
+          >
+            <span class="contact-tab__bracket contact-tab__bracket--left" aria-hidden="true">[</span>
+            <div class="contact-tab__line">
+              <span>{i.contact.tabs.ugc}</span>
+              <span aria-hidden="true">{i.contact.tabs.ugc}</span>
+            </div>
+            <span class="contact-tab__bracket contact-tab__bracket--right" aria-hidden="true">]</span>
+          </button>
         </div>
       </div>
 
       <div class="mt-4 space-y-4">
-        <section data-contact-panel="ugc" id="contact-panel-ugc" role="tabpanel" aria-labelledby="contact-tab-ugc" class={panelClass}>
-          <form name="ugc-contact" method="POST" data-netlify="true" data-error-msg={i.contact.errorRequired} class="contact-form space-y-4">
-            <input type="hidden" name="form-name" value="ugc-contact" />
-
-            <div class="grid gap-4 md:grid-cols-2">
-              <div>
-                <label for="ugc-email" class={labelClass}>{i.contact.fields.email}</label>
-                <input id="ugc-email" name="Email" type="email" required class={fieldClass} />
-              </div>
-
-              <div>
-                <label for="ugc-company" class={labelClass}>
-                  <span>{i.contact.fields.company}</span>
-                  <span class={hintClass}>{i.contact.companyOptional}</span>
-                </label>
-                <input id="ugc-company" name="Company" type="text" class={fieldClass} />
-              </div>
-            </div>
-
-            <div>
-              <label for="ugc-details" class={labelClass}>{i.contact.fields.ugcDetails}</label>
-              <textarea id="ugc-details" name="Project Description" rows="4" required class={`${fieldClass} min-h-[7rem] resize-y`}></textarea>
-            </div>
-
-            <label for="ugc-privacy" class="flex items-start gap-3 font-body text-sm leading-6 text-paper/80">
-              <input id="ugc-privacy" name="Privacy Consent" type="checkbox" value="accepted" required data-required-msg={i.contact.privacyConsentError} class="mt-1 h-4 w-4 shrink-0 accent-amaranth" />
-              <span>
-                {consentBefore}<a href={getLocalizedRoute('privacy', lang)} target="_blank" class="text-paper underline underline-offset-4 hover:text-amaranth">{i.contact.privacyConsentLink}</a>{consentAfter}
-              </span>
-            </label>
-
-            <div class="flex flex-col gap-3 border-t border-paper/14 pt-4 md:flex-row md:items-end md:justify-between">
-              <p class="max-w-xl font-body text-[0.68rem] uppercase tracking-[0.22em] text-paper/58">{i.contact.responseNote}</p>
-              <button
-                type="submit"
-                class="inline-flex items-center justify-center border border-amaranth bg-amaranth px-5 py-2.5 font-body text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-ink transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_0_var(--color-paper)] focus-visible:-translate-y-0.5 focus-visible:shadow-[0_4px_0_var(--color-paper)] focus-visible:outline-none"
-              >
-                {i.contact.send}
-              </button>
-            </div>
-          </form>
-
-          <div data-contact-success="ugc" role="status" aria-live="polite" tabindex="-1" class={successClass}>
-            <div class="space-y-4">
-              <span class="block h-px w-16 bg-amaranth"></span>
-              <p class="font-heading text-3xl text-paper md:text-4xl">{i.contact.response.title}</p>
-              <p class="max-w-2xl font-body text-sm leading-7 text-paper/72">{i.contact.response.message}</p>
-            </div>
-          </div>
-        </section>
-
-        <section data-contact-panel="seo" id="contact-panel-seo" role="tabpanel" aria-labelledby="contact-tab-seo" class={panelClass} hidden>
+        <section data-contact-panel="seo" id="contact-panel-seo" role="tabpanel" aria-labelledby="contact-tab-seo" class={panelClass}>
           <form name="seo-contact" method="POST" data-netlify="true" data-error-msg={i.contact.errorRequired} class="contact-form space-y-4">
             <input type="hidden" name="form-name" value="seo-contact" />
 
@@ -181,7 +163,129 @@ const successClass = 'contact-success hidden border-t border-paper/14 pt-8 text-
             </div>
           </div>
         </section>
+        <section data-contact-panel="translation" id="contact-panel-translation" role="tabpanel" aria-labelledby="contact-tab-translation" class={panelClass} hidden>
+          <form name="translation-contact" method="POST" data-netlify="true" data-error-msg={i.contact.errorRequired} class="contact-form space-y-4">
+            <input type="hidden" name="form-name" value="translation-contact" />
+
+            <div class="grid gap-4 md:grid-cols-2">
+              <div>
+                <label for="translation-email" class={labelClass}>{i.contact.fields.email}</label>
+                <input id="translation-email" name="Email" type="email" required class={fieldClass} />
+              </div>
+
+              <div>
+                <label for="translation-company" class={labelClass}>
+                  <span>{i.contact.fields.company}</span>
+                  <span class={hintClass}>{i.contact.companyOptional}</span>
+                </label>
+                <input id="translation-company" name="Company" type="text" class={fieldClass} />
+              </div>
+            </div>
+
+            <div>
+              <label for="translation-details" class={labelClass}>{i.contact.fields.translationDetails}</label>
+              <textarea id="translation-details" name="Translation Description" rows="4" required class={`${fieldClass} min-h-[7rem] resize-y`}></textarea>
+            </div>
+
+            <label for="translation-privacy" class="flex items-start gap-3 font-body text-sm leading-6 text-paper/80">
+              <input id="translation-privacy" name="Privacy Consent" type="checkbox" value="accepted" required data-required-msg={i.contact.privacyConsentError} class="mt-1 h-4 w-4 shrink-0 accent-amaranth" />
+              <span>
+                {consentBefore}<a href={getLocalizedRoute('privacy', lang)} target="_blank" class="text-paper underline underline-offset-4 hover:text-amaranth">{i.contact.privacyConsentLink}</a>{consentAfter}
+              </span>
+            </label>
+
+            <div class="flex flex-col gap-3 border-t border-paper/14 pt-4 md:flex-row md:items-end md:justify-between">
+              <p class="max-w-xl font-body text-[0.68rem] uppercase tracking-[0.22em] text-paper/58">{i.contact.responseNote}</p>
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center border border-amaranth bg-amaranth px-5 py-2.5 font-body text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-ink transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_0_var(--color-paper)] focus-visible:-translate-y-0.5 focus-visible:shadow-[0_4px_0_var(--color-paper)] focus-visible:outline-none"
+              >
+                {i.contact.send}
+              </button>
+            </div>
+          </form>
+
+          <div data-contact-success="translation" role="status" aria-live="polite" tabindex="-1" class={successClass}>
+            <div class="space-y-4">
+              <span class="block h-px w-16 bg-amaranth"></span>
+              <p class="font-heading text-3xl text-paper md:text-4xl">{i.contact.response.title}</p>
+              <p class="max-w-2xl font-body text-sm leading-7 text-paper/72">{i.contact.response.message}</p>
+            </div>
+          </div>
+        </section>
+        <section data-contact-panel="ugc" id="contact-panel-ugc" role="tabpanel" aria-labelledby="contact-tab-ugc" class={panelClass} hidden>
+          <form name="ugc-contact" method="POST" data-netlify="true" data-error-msg={i.contact.errorRequired} class="contact-form space-y-4">
+            <input type="hidden" name="form-name" value="ugc-contact" />
+
+            <div class="grid gap-4 md:grid-cols-2">
+              <div>
+                <label for="ugc-email" class={labelClass}>{i.contact.fields.email}</label>
+                <input id="ugc-email" name="Email" type="email" required class={fieldClass} />
+              </div>
+
+              <div>
+                <label for="ugc-company" class={labelClass}>
+                  <span>{i.contact.fields.company}</span>
+                  <span class={hintClass}>{i.contact.companyOptional}</span>
+                </label>
+                <input id="ugc-company" name="Company" type="text" class={fieldClass} />
+              </div>
+            </div>
+
+            <div>
+              <label for="ugc-details" class={labelClass}>{i.contact.fields.ugcDetails}</label>
+              <textarea id="ugc-details" name="Project Description" rows="4" required class={`${fieldClass} min-h-[7rem] resize-y`}></textarea>
+            </div>
+
+            <label for="ugc-privacy" class="flex items-start gap-3 font-body text-sm leading-6 text-paper/80">
+              <input id="ugc-privacy" name="Privacy Consent" type="checkbox" value="accepted" required data-required-msg={i.contact.privacyConsentError} class="mt-1 h-4 w-4 shrink-0 accent-amaranth" />
+              <span>
+                {consentBefore}<a href={getLocalizedRoute('privacy', lang)} target="_blank" class="text-paper underline underline-offset-4 hover:text-amaranth">{i.contact.privacyConsentLink}</a>{consentAfter}
+              </span>
+            </label>
+
+            <div class="flex flex-col gap-3 border-t border-paper/14 pt-4 md:flex-row md:items-end md:justify-between">
+              <p class="max-w-xl font-body text-[0.68rem] uppercase tracking-[0.22em] text-paper/58">{i.contact.responseNote}</p>
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center border border-amaranth bg-amaranth px-5 py-2.5 font-body text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-ink transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_0_var(--color-paper)] focus-visible:-translate-y-0.5 focus-visible:shadow-[0_4px_0_var(--color-paper)] focus-visible:outline-none"
+              >
+                {i.contact.send}
+              </button>
+            </div>
+          </form>
+
+          <div data-contact-success="ugc" role="status" aria-live="polite" tabindex="-1" class={successClass}>
+            <div class="space-y-4">
+              <span class="block h-px w-16 bg-amaranth"></span>
+              <p class="font-heading text-3xl text-paper md:text-4xl">{i.contact.response.title}</p>
+              <p class="max-w-2xl font-body text-sm leading-7 text-paper/72">{i.contact.response.message}</p>
+            </div>
+          </div>
+        </section>
       </div>
+    </div>
+
+    <aside data-contact-aside class="clay-card clay-card--paper contact-aside">
+      <p class="font-body text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-hazel">{i.contact.aside.eyebrow}</p>
+      <h2 class="font-heading text-2xl leading-tight text-ink md:text-3xl" set:html={accentHtml(i.contact.aside.title, i.contact.aside.titleAccent) ?? i.contact.aside.title} />
+      <ul class="contact-aside__list" role="list">
+        {i.contact.aside.items.map((item, index) => (
+          <li>
+            <span class:list={['clay-token', asideTokens[index % asideTokens.length]]} aria-hidden="true"><svg viewBox="0 0 24 24" set:html={asideIcons[index % asideIcons.length]} /></span>
+            <p class="font-body text-sm leading-6 text-ink">{item}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="contact-aside__social">
+        <p class="font-body text-xs text-ink-muted">{i.contact.aside.social}</p>
+        <ul class="service-tool-row" role="list">
+          {socialProfiles.map((profile) => (
+            <li><a class="service-tool-pill" href={profile.href} target="_blank" rel="noopener noreferrer">{profile.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </aside>
     </div>
   </section>
 </BaseLayout>

@@ -8,7 +8,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const locales = ['es', 'en', 'fr', 'de', 'it', 'ca'];
 const legacyVisualTokenPattern = /\b(?:amaranth-soft|amaranth-mist|amaranth-ink|blush-[a-z0-9/-]+|rose-gold)\b|#fff(?:fff)?\b/i;
-const approvedOpaqueHexColors = new Set(['#fbf4ef', '#4a1222', '#f48fa1', '#7d5a45']);
+// 10/12/2026 fig palette: cream, burgundy, pulp, stem green, strawberry, hazel
+const approvedOpaqueHexColors = new Set(['#f6ecdf', '#4a1222', '#9e2f49', '#a9bc4e', '#ee9a8e', '#7d5a45']);
 const hexLiteralPattern = /#(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})\b/gi;
 const sourceExtensions = new Set(['.astro', '.tsx', '.css', '.ts', '.js']);
 
@@ -47,12 +48,6 @@ function getSvgTextNodes(source) {
   }));
 }
 
-function getSvgRootCircleAndTextChildren(source) {
-  const rootMatch = source.match(/^\s*<svg\b[^>]*>\s*(<circle\b[^>]*\/>)\s*(<text\b[^>]*>[\s\S]*?<\/text>)\s*<\/svg>\s*$/i);
-  assert.ok(rootMatch, 'favicon should keep a root <svg> with exactly one <circle> then one <text> child and no other elements');
-  return { circle: rootMatch[1] ?? '', text: rootMatch[2] ?? '' };
-}
-
 function getSvgPaintValues(source) {
   return [...source.matchAll(/\b(?:fill|stroke)=["']([^"']+)["']/gi)].map((match) => match[1].trim());
 }
@@ -76,7 +71,7 @@ test('strict palette cleanup removes legacy visual tokens and unapproved hex col
     assert.deepEqual(
       disallowedHexLiterals,
       [],
-      `${relativePath} should only keep approved opaque hex colors (#FBF4EF, #4A1222, #F48FA1, #7D5A45); transparent variants must use rgb()/rgba()/color-mix() instead`,
+      `${relativePath} should only keep approved opaque hex colors (#F6ECDF, #4A1222, #9E2F49, #A9BC4E, #EE9A8E, #7D5A45); transparent variants must use rgb()/rgba()/color-mix() instead`,
     );
   }
 
@@ -168,31 +163,25 @@ test('Home keeps the approved full-width ink orbit wrapper contract instead of t
   );
 });
 
-test('favicon keeps a round ink badge with one paper MG text child', async () => {
+// 13/12/2026: logo S2 «search bar»: the m (outlined path) inside a pill field, on a burgundy rounded tile.
+test('favicon keeps an ink tile with the outlined S2 search-bar symbol in fig palette colors', async () => {
   const faviconSource = await readSource('public/favicon.svg');
-  const { circle, text } = getSvgRootCircleAndTextChildren(faviconSource);
-  const textNodes = getSvgTextNodes(faviconSource);
   const paintValues = getSvgPaintValues(faviconSource)
     .filter((value) => !/^(?:none|transparent)$/i.test(value))
     .map((value) => value.toLowerCase());
 
-  assert.equal(textNodes.length, 1, 'favicon should expose exactly one text node');
-  assert.equal(textNodes[0]?.textContent, 'MG', 'favicon should render only the MG monogram');
-  assert.match(text, /^<text\b[^>]*>\s*MG\s*<\/text>$/i, 'favicon should keep MG as the only text child');
-  assert.match(circle, /\bfill=["']#4A1222["']/i, 'favicon badge should be ink (#4A1222)');
-  assert.match(textNodes[0]?.attributes ?? '', /\bfill=["']#FBF4EF["']/i, 'favicon MG mark should be paper (#FBF4EF) on the ink badge');
+  assert.match(faviconSource, /^\s*<svg\b[^>]*>\s*<rect\b[^>]*\bfill=["']#4A1222["'][^>]*\/>/i, 'favicon should open with the ink (#4A1222) tile');
+  assert.ok(/<path\b/i.test(faviconSource), 'favicon m should be drawn as an outlined path');
+  assert.match(faviconSource, /<rect\b[^>]*\brx="73"[^>]*\bstroke=["']#EE9A8E["'][^>]*\bstroke-width="10"/i, 'favicon should keep the thin («S2 · fino») strawberry search field outline');
+  assert.equal(getSvgTextNodes(faviconSource).length, 0, 'favicon should not depend on fonts through <text> nodes');
   assert.doesNotMatch(
     faviconSource,
-    /<(?:style|defs|rect|ellipse|path|polygon|polyline|line|image|use|foreignObject)\b/i,
-    'favicon should not include styles, defs, other shapes, image/use nodes, or foreignObject content',
+    /<(?:style|image|use|foreignObject|script)\b/i,
+    'favicon should not include styles, image/use nodes, scripts or foreignObject content',
   );
-  assert.doesNotMatch(faviconSource, /\bbackground(?:-color)?\b\s*(?:=|:)/i, 'favicon should not declare a background');
-  assert.doesNotMatch(faviconSource, /\bstroke\b\s*(?:=|:)/i, 'favicon should not declare stroke paint');
-  assert.deepEqual(
-    [...new Set(paintValues)].sort(),
-    ['#4a1222', '#fbf4ef'],
-    'favicon should only use the ink badge and paper MG colors',
-  );
+  for (const value of paintValues) {
+    assert.ok(approvedOpaqueHexColors.has(value), `favicon paint ${value} should come from the fig palette`);
+  }
 });
 
 test('site orbit dataset preserves all fifteen existing local image assets', async () => {

@@ -7,6 +7,7 @@ import { scopeBlogPostsToLocale } from '../lib/blog';
 import ScrollReveal from '../components/ScrollReveal';
 import TypedTitle from '../components/TypedTitle.astro';
 import { netlifyImage } from '../lib/netlifyImage';
+import { getBlogTopicIcon, getBlogTopicToken } from '../lib/blogTopicIcon';
 
 const lang = getLangFromUrl(Astro.url);
 const i = t(lang);
@@ -15,14 +16,18 @@ const { latest, archive } = getLatestAndArchive(localizedPosts);
 const archivePlaceholderIndex = String(latest ? 2 : 1).padStart(2, '0');
 ---
 
-<BaseLayout title={i.blog.metaTitle ?? `${i.blog.title} — ${i.hero.name}`} description={i.blog.metaDescription}>
+<BaseLayout
+  title={i.blog.metaTitle ?? `${i.blog.title} — ${i.hero.name}`}
+  description={i.blog.metaDescription}
+  footerCta={{ eyebrow: i.blog.closing.title, eyebrowAccent: i.blog.closing.titleAccent, support: i.blog.closing.text }}
+>
   <section data-blog-hero class="bg-paper px-6 pb-12 pt-28 md:pb-16 md:pt-32">
     <div class="site-container max-w-6xl">
       <ScrollReveal client:visible>
         <div class="max-w-4xl">
           <p class="text-accent-ink font-body text-xs font-semibold uppercase tracking-[0.34em]">{i.blog.eyebrow}</p>
           <TypedTitle as="h1" text={i.blog.title} trigger="load" class="mt-6 font-heading text-5xl leading-none text-ink md:text-7xl" />
-          <p class="mt-6 max-w-3xl font-body text-sm font-semibold uppercase tracking-[0.22em] text-ink-muted md:text-[0.82rem]">
+          <p class="mt-6 max-w-2xl font-body text-base leading-7 text-ink-muted md:text-lg">
             {i.blog.subtitle}
           </p>
           <div class="mt-8 h-px w-full max-w-4xl bg-black/10"></div>
@@ -35,17 +40,19 @@ const archivePlaceholderIndex = String(latest ? 2 : 1).padStart(2, '0');
     <div class="site-container max-w-6xl">
       {latest && (
         <ScrollReveal client:visible>
-          <article data-blog-latest-story class="border-y border-black/10 py-6 md:py-8">
-            <div class="grid gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-              <a href={getLocalizedPath(`/blog/${latest.data.slug}`, lang)} class="group block overflow-hidden border border-black/10">
-                {latest.data.image ? (
+          <article data-blog-latest-story class="clay-card clay-card--paper blog-latest">
+            <div class="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10">
+              {latest.data.image && (
+                <a href={getLocalizedPath(`/blog/${latest.data.slug}`, lang)} class="group block overflow-hidden border border-black/10">
                   <img src={netlifyImage(latest.data.image, { width: 1600 })} alt={latest.data.title} width={1600} height={1200} loading="eager" fetchpriority="high" decoding="async" class="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
-                ) : (
-                  <div class="flex aspect-[16/10] items-center justify-center bg-paper px-6 text-center text-accent-ink">
-                    <span class="font-body text-[0.72rem] font-semibold uppercase tracking-[0.28em]">{i.blog.latestStory}</span>
-                  </div>
-                )}
-              </a>
+                </a>
+              )}
+              {!latest.data.image && (
+                <a href={getLocalizedPath(`/blog/${latest.data.slug}`, lang)} class="blog-cover aspect-[16/10]" aria-hidden="true" tabindex="-1">
+                  <span class="clay-token clay-token--amaranth blog-cover__token"><svg viewBox="0 0 24 24" set:html={getBlogTopicIcon(latest)} /></span>
+                  <span class="blog-cover__tag">{latest.data.tags[0]}</span>
+                </a>
+              )}
 
               <div class="flex flex-col gap-4 md:gap-5">
                 <div class="flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-ink-faint">
@@ -58,7 +65,7 @@ const archivePlaceholderIndex = String(latest ? 2 : 1).padStart(2, '0');
                     {latest.data.date.toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' })}
                   </time>
                   {latest.data.tags.map((tag) => (
-                    <span class="border border-black/10 px-2 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-accent-ink">{tag}</span>
+                    <span class="blog-tag">{tag}</span>
                   ))}
                 </div>
 
@@ -80,8 +87,8 @@ const archivePlaceholderIndex = String(latest ? 2 : 1).padStart(2, '0');
       )}
 
       <ScrollReveal client:visible delay={0.08}>
-        <section data-blog-archive class:list={['border-t border-black/10', latest && 'mt-10']}>
-          <div class="border-b border-black/10 py-4">
+        <section data-blog-archive class:list={[latest && 'mt-12']}>
+          <div class="pb-5">
             <p class="text-accent-ink font-body text-[0.72rem] font-semibold uppercase tracking-[0.28em]">{i.blog.archive}</p>
           </div>
 
@@ -94,37 +101,31 @@ const archivePlaceholderIndex = String(latest ? 2 : 1).padStart(2, '0');
               </div>
             </article>
           ) : (
-            archive.map((post, index) => (
-              <article class="group relative grid gap-4 border-b border-black/10 py-5 md:grid-cols-[auto_minmax(0,1fr)] md:items-start md:gap-6">
-                <p class="font-body text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-ink-faint">{String(index + 2).padStart(2, '0')}</p>
-
-                <div class="grid gap-3 md:grid-cols-[minmax(0,1fr)_140px] md:items-start">
-                  <div class="space-y-2">
-                    <a href={getLocalizedPath(`/blog/${post.data.slug}`, lang)} class="block transition hover:text-hazel">
-                      <h3 class="font-heading text-2xl leading-tight text-ink">{post.data.title}</h3>
-                    </a>
-                    <div class="flex flex-wrap items-center gap-3 text-sm text-ink-muted">
-                      <time class="font-body uppercase tracking-[0.18em]">
-                        {post.data.date.toLocaleDateString(lang, { year: 'numeric', month: 'short', day: 'numeric' })}
-                      </time>
-                      {post.data.tags.map((tag) => (
-                        <span class="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-accent-ink">{tag}</span>
-                      ))}
-                    </div>
+            <div class="blog-archive-grid">
+              {archive.map((post, index) => (
+                <article class="clay-card clay-card--paper blog-card group">
+                  <div class="blog-card__head">
+                    <span class:list={['clay-token', getBlogTopicToken(index)]} aria-hidden="true"><svg viewBox="0 0 24 24" set:html={getBlogTopicIcon(post)} /></span>
+                    <p class="font-body text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-ink-faint">{String(index + 2).padStart(2, '0')}</p>
                   </div>
-
-                  {post.data.image ? (
-                    <a href={getLocalizedPath(`/blog/${post.data.slug}`, lang)} class="hidden border border-black/10 md:block md:opacity-0 md:transition md:duration-200 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
-                      <img src={netlifyImage(post.data.image, { width: 500 })} alt={post.data.title} width={420} height={260} loading="lazy" decoding="async" class="aspect-[16/10] w-full object-cover" />
-                    </a>
-                  ) : (
-                    <div class="hidden border border-black/10 md:flex md:aspect-[16/10] md:items-center md:justify-center md:px-3 md:opacity-0 md:transition md:duration-200 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
-                      <span class="font-body text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-accent-ink">{i.blog.archive}</span>
-                    </div>
-                  )}
-                </div>
-              </article>
-            ))
+                  <time class="font-body text-xs uppercase tracking-[0.18em] text-ink-muted">
+                    {post.data.date.toLocaleDateString(lang, { year: 'numeric', month: 'short', day: 'numeric' })}
+                  </time>
+                  <a href={getLocalizedPath(`/blog/${post.data.slug}`, lang)} class="blog-card__link">
+                    <h3 class="font-heading text-2xl leading-tight text-ink">{post.data.title}</h3>
+                  </a>
+                  <div class="flex flex-wrap gap-2">
+                    {post.data.tags.slice(0, 2).map((tag) => (
+                      <span class="blog-tag">{tag}</span>
+                    ))}
+                  </div>
+                  <span class="blog-read-more blog-card__more" aria-hidden="true">
+                    {i.blog.readMore}
+                    <span class="blog-read-more__arrow">→</span>
+                  </span>
+                </article>
+              ))}
+            </div>
           )}
         </section>
       </ScrollReveal>

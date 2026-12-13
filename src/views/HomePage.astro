@@ -28,10 +28,10 @@ const localizedPosts = scopeBlogPostsToLocale(await getCollection('blog'), lang)
 const { latest, archive } = getLatestAndArchive(localizedPosts);
 const latestPosts = latest ? [latest, ...archive].slice(0, 3) : archive.slice(0, 3);
 const homeServices = [
-  // Each service keeps its brand colour (DESIGN.md): SEO burgundy, translation hazel, UGC strawberry.
+  // Each service keeps its brand colour (DESIGN.md): SEO burgundy, translation hazel.
+  // UGC has its own strip further down so it doesn't dilute the SEO message.
   { route: 'seo', title: i.home.services.items.seo, description: i.home.services.descriptions.seo, card: 'clay-card--ink', token: 'clay-token--paper', icon: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5M10.5 8v5"/>' },
   { route: 'translation', title: i.home.services.items.translation, description: i.home.services.descriptions.translation, card: 'clay-card--paper', token: 'clay-token--hazel', icon: '<path d="M4 5h9v7H8l-4 3z"/><path d="M11 12v2h5l4 3v-9h-7"/>' },
-  { route: 'ugc', title: i.home.services.items.ugc, description: i.home.services.descriptions.ugc, card: 'clay-card--amaranth', token: '', icon: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 5h2M10.5 10.5v4l3.5-2z"/>' },
 ];
 import { accentHtml } from '../lib/accentHtml';
 import { professionalServiceJsonLd } from '../lib/structuredData';
@@ -126,7 +126,7 @@ const serviceJsonLd = professionalServiceJsonLd({
             <div class="home-passport">
               <div class="home-passport__cover" aria-hidden="true">
                 <span class="home-passport__cover-title">{i.home.about.passport.cover}</span>
-                <span class="home-passport__emblem">MG</span>
+                <span class="home-passport__emblem"><img src="/images/brand/s2-app.svg" alt="" width="74" height="74" loading="lazy" decoding="async" /></span>
                 <span class="home-passport__cover-brand">marttelier</span>
               </div>
               <div class="home-passport__page">
@@ -168,6 +168,7 @@ const serviceJsonLd = professionalServiceJsonLd({
                           <li class="home-passport__stamp" style={`--tilt: ${[-8, 5, -4, 9, -6, 4][index % 6]}deg`}>{language}</li>
                         ))}
                       </ul>
+                      <p class="home-passport__note">{i.home.about.languagesNote}</p>
                     </dd>
                   </div>
                 </dl>
@@ -231,6 +232,21 @@ const serviceJsonLd = professionalServiceJsonLd({
         </div>
       </section>
 
+      <section data-home-ugc class="home-ugc bg-ink px-6 py-16 md:py-20">
+        <div class="site-container">
+          <a href={getLocalizedRoute('ugc', lang)} class="clay-card clay-card--amaranth home-ugc-strip">
+            <span class="clay-token" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 5h2M10.5 10.5v4l3.5-2z"/></svg>
+            </span>
+            <div class="home-ugc-strip__body">
+              <p class="font-body text-xs font-semibold uppercase tracking-[0.3em]">{i.home.ugcStrip.eyebrow}</p>
+              <p class="font-body home-ugc-strip__text">{i.home.ugcStrip.text}</p>
+            </div>
+            <span class="home-ugc-strip__cta font-body">{i.home.ugcStrip.cta} <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </section>
+
       <section class="bg-clay px-6 py-20 md:py-24">
         <div class="site-container flex flex-col gap-10 md:gap-14">
           <ScrollReveal client:visible direction="right" className="flex flex-col gap-6">
@@ -249,8 +265,8 @@ const serviceJsonLd = professionalServiceJsonLd({
             <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
               {latestPosts.map((post, index) => (
                 <article class="group clay-card clay-card--paper home-post-card h-full">
-                  <a href={getLocalizedPath(`/blog/${post.data.slug}`, lang)} class="home-post-card__media" tabindex="-1" aria-hidden="true">
-                    {post.data.image ? (
+                  {post.data.image && (
+                    <a href={getLocalizedPath(`/blog/${post.data.slug}`, lang)} class="home-post-card__media" tabindex="-1" aria-hidden="true">
                       <img
                         src={netlifyImage(post.data.image, { width: 720 })}
                         alt={post.data.title}
@@ -260,12 +276,8 @@ const serviceJsonLd = professionalServiceJsonLd({
                         decoding="async"
                         class="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-[1.02]"
                       />
-                    ) : (
-                      <div class="flex aspect-[16/10] items-center justify-center">
-                        <span class="font-body text-xs font-semibold uppercase tracking-[0.28em] text-amaranth">{i.blog.latestStory}</span>
-                      </div>
-                    )}
-                  </a>
+                    </a>
+                  )}
                   <div class="home-post-card__body">
                     <p class="font-body text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-ink-muted">
                       {String(index + 1).padStart(2, '0')} · {post.data.date.toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' })}

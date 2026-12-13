@@ -105,7 +105,12 @@ function normalizePath(path) {
   if (!trimmedPath) return '/';
 
   const withLeadingSlash = trimmedPath.startsWith('/') ? trimmedPath : `/${trimmedPath}`;
-  const normalizedSlashes = withLeadingSlash.replace(/\/{2,}/g, '/');
+  // The build uses format: 'file', so at build time pages see paths such as
+  // /servicios/seo.html or /en/index.html: drop the file part before matching.
+  const normalizedSlashes = withLeadingSlash
+    .replace(/\/{2,}/g, '/')
+    .replace(/\/index\.html$/, '/')
+    .replace(/\.html$/, '');
   return normalizedSlashes === '/' ? '/' : normalizedSlashes.replace(/\/+$/, '');
 }
 
