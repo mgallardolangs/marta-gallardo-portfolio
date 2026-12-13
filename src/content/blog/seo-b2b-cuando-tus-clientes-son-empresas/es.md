@@ -23,7 +23,7 @@ Además, la decisión no se toma en un día. Esa persona vuelve a la web varias 
 
 Quien compra para su empresa busca con la terminología de su sector, que no siempre coincide con la que usa la web. Como traductora, es lo primero que miro: si el término de la página es el mismo que el cliente escribe en Google. En otro idioma, la diferencia es todavía mayor, porque la traducción literal no suele ser la palabra que se busca.
 
-Pasa incluso dentro del mismo idioma. En España pedimos un «zumo» y en buena parte de Latinoamérica, un «jugo». En inglés, unas zapatillas de deporte son *trainers* en Reino Unido y *sneakers* en Estados Unidos. Si tu web solo usa una de las dos palabras, no aparecerás cuando tu cliente busque la otra. En un sector técnico ocurre lo mismo, con una diferencia: cada término que falta puede ser un pedido que se pierde.
+Pasa incluso dentro del mismo idioma. En España pedimos un «zumo» y en buena parte de Latinoamérica, un «jugo». En inglés, unas zapatillas de deporte son *trainers* en Reino Unido y *sneakers* en Estados Unidos. Si tu web solo usa una de las dos palabras, no aparecerás cuando tu cliente busque la otra. En un sector técnico ocurre lo mismo, con una diferencia: cada término que falta puede ser un pedido que se pierde. Pensemos en una ferretería de herrajes de Elche que quiere vender en Reino Unido. Si traduce «bisagra de cazoleta» palabra por palabra (*cup hinge*), se pierde a buena parte de sus clientes, que buscan sobre todo *concealed hinge* («bisagra oculta»).
 
 Si quieres ver cómo se traduce una web sin perder estas palabras, te lo cuento en el artículo sobre [traducción SEO](/blog/traduccion-seo).
 
@@ -37,7 +37,7 @@ En la práctica, eso significa:
 - Contenido que responda a las dudas de antes de contratar: cómo se trabaja, cuánto tarda, qué incluye.
 - La web en el idioma de los clientes a los que te quieres dirigir.
 
-Todavía no he conseguido clientes a través de la web, sino de las redes sociales (LinkedIn e Instagram). Pero es normal, porque el SEO es un trabajo a largo plazo: lo habitual es empezar a ver movimiento a los tres meses y resultados claros a los seis.
+Todavía no he conseguido clientes a través de la web, sino de las redes sociales (LinkedIn e Instagram). Pero es normal, porque el SEO es un trabajo a largo plazo: lo habitual es empezar a ver movimiento a los tres meses. En B2B, como la decisión de compra tarda más, los resultados claros suelen llegar entre los seis y los doce meses.
 
 ## Por qué cuesta dar el paso
 

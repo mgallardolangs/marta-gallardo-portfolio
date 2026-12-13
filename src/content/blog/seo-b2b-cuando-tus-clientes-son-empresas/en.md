@@ -23,7 +23,7 @@ On top of that, the decision isn't made in a day. That person comes back to the 
 
 People buying for their company search with the terminology of their industry, which doesn't always match the words on the website. As a translator, it's the first thing I check: whether the term on the page is the same one the customer types into Google. In another language the gap is even wider, because the literal translation is rarely the word people search for.
 
-It even happens within the same language. In Spain people order a *zumo*, while in much of Latin America they ask for a *jugo*. In English, sports shoes are *trainers* in the UK and *sneakers* in the US. If your website only uses one of the two words, you won't show up when your customer searches for the other. The same thing happens in a technical industry, with one difference: every missing term can be a lost order.
+It even happens within the same language. In Spain people order a *zumo*, while in much of Latin America they ask for a *jugo*. In English, sports shoes are *trainers* in the UK and *sneakers* in the US. If your website only uses one of the two words, you won't show up when your customer searches for the other. The same thing happens in a technical industry, with one difference: every missing term can be a lost order. Picture a hardware supplier in Elche that wants to sell in the UK. If it translates «bisagra de cazoleta» word for word (*cup hinge*), it misses many of its customers, who mostly search for *concealed hinge*.
 
 If you want to see how to translate a website without losing these words, I explain it in my post on [SEO translation](/en/blog/seo-translation).
 
@@ -37,7 +37,7 @@ In practice, that means:
 - Content that answers the questions people have before hiring you: how you work, how long it takes, what's included.
 - The website in the language of the customers you want to reach.
 
-I still haven't won clients through my website, but through social media (LinkedIn and Instagram). That's normal, because SEO is long-term work: you usually start to see movement after three months and clear results after six.
+I still haven't won clients through my website, but through social media (LinkedIn and Instagram). That's normal, because SEO is long-term work: you usually start to see movement after three months. In B2B, because buying decisions take longer, clear results tend to arrive between six and twelve months.
 
 ## Why it's hard to take the step
 

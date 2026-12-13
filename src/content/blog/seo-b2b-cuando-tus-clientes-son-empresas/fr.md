@@ -23,7 +23,7 @@ De plus, la décision ne se prend pas en un jour. Cette personne revient plusieu
 
 Quand on achète pour son entreprise, on cherche avec la terminologie de son secteur, qui ne correspond pas toujours à celle du site. En tant que traductrice, c'est la première chose que je vérifie : si le terme de la page est celui que le client tape dans Google. Dans une autre langue, l'écart est encore plus grand, car la traduction littérale est rarement le mot que l'on cherche.
 
-Cela arrive même au sein d'une même langue. En France, on parle de « portable », et au Québec, de « cellulaire ». En anglais, des chaussures de sport sont des *trainers* au Royaume-Uni et des *sneakers* aux États-Unis. Si votre site n'utilise qu'un des deux mots, vous n'apparaîtrez pas quand votre client cherchera l'autre. Dans un secteur technique, c'est pareil, à une différence près : chaque terme absent peut être une commande perdue.
+Cela arrive même au sein d'une même langue. En France, on parle de « portable », et au Québec, de « cellulaire ». En anglais, des chaussures de sport sont des *trainers* au Royaume-Uni et des *sneakers* aux États-Unis. Si votre site n'utilise qu'un des deux mots, vous n'apparaîtrez pas quand votre client cherchera l'autre. Dans un secteur technique, c'est pareil, à une différence près : chaque terme absent peut être une commande perdue. Prenons une quincaillerie spécialisée d'Elche qui veut vendre au Royaume-Uni. Si elle traduit « bisagra de cazoleta » mot à mot (*cup hinge*), elle passe à côté d'une bonne partie de ses clients, qui cherchent surtout *concealed hinge* (« charnière invisible »).
 
 Si vous voulez voir comment traduire un site sans perdre ces mots, je l'explique dans mon article sur la [traduction SEO](/fr/blog/traduction-seo).
 
@@ -37,7 +37,7 @@ Concrètement, cela veut dire :
 - Des contenus qui répondent aux questions qu'on se pose avant de s'engager : comment on travaille, combien de temps cela prend, ce qui est inclus.
 - Le site dans la langue des clients que vous voulez atteindre.
 
-Je n'ai pas encore trouvé de clients grâce à mon site, mais grâce aux réseaux sociaux (LinkedIn et Instagram). C'est normal, car le SEO est un travail de long terme : on commence généralement à voir du mouvement au bout de trois mois et des résultats clairs au bout de six.
+Je n'ai pas encore trouvé de clients grâce à mon site, mais grâce aux réseaux sociaux (LinkedIn et Instagram). C'est normal, car le SEO est un travail de long terme : on commence généralement à voir du mouvement au bout de trois mois. En B2B, comme la décision d'achat prend plus de temps, les résultats clairs arrivent plutôt entre six et douze mois.
 
 ## Pourquoi il est difficile de se lancer
 
