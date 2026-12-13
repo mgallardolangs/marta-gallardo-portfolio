@@ -232,7 +232,7 @@ class MockButtonElement extends MockElement {
 
 class MockPanelElement extends MockElement {
   constructor(panelId) {
-    super({ dataset: { contactPanel: panelId }, id: `contact-panel-${panelId}`, role: 'tabpanel', hidden: panelId !== 'ugc' });
+    super({ dataset: { contactPanel: panelId }, id: `contact-panel-${panelId}`, role: 'tabpanel', hidden: panelId !== 'seo' });
     this.setAttribute('data-contact-panel', panelId);
   }
 }
@@ -273,21 +273,23 @@ function createContactForm(formName) {
 }
 
 function createInquiryRoot() {
-  const ugcTab = new MockButtonElement('ugc', 'contact-panel-ugc');
   const seoTab = new MockButtonElement('seo', 'contact-panel-seo');
-  const tablist = new MockTablistElement([ugcTab, seoTab]);
-  const ugcPanel = new MockPanelElement('ugc');
+  const translationTab = new MockButtonElement('translation', 'contact-panel-translation');
+  const ugcTab = new MockButtonElement('ugc', 'contact-panel-ugc');
+  const tablist = new MockTablistElement([seoTab, translationTab, ugcTab]);
   const seoPanel = new MockPanelElement('seo');
+  const translationPanel = new MockPanelElement('translation');
+  const ugcPanel = new MockPanelElement('ugc');
 
   return {
     root: new MockRoot({
       tablists: [tablist],
-      tabs: [ugcTab, seoTab],
-      panels: [ugcPanel, seoPanel],
+      tabs: [seoTab, translationTab, ugcTab],
+      panels: [seoPanel, translationPanel, ugcPanel],
     }),
     tablist,
-    tabs: { ugc: ugcTab, seo: seoTab },
-    panels: { ugc: ugcPanel, seo: seoPanel },
+    tabs: { seo: seoTab, translation: translationTab, ugc: ugcTab },
+    panels: { seo: seoPanel, translation: translationPanel, ugc: ugcPanel },
   };
 }
 
@@ -355,27 +357,31 @@ test('resolved non-ok contact submissions fall back to native submit instead of 
   assert.equal(successMessage.classList.contains('hidden'), true);
 });
 
-test('contact inquiry helper exports a pure two-tab keyboard contract', () => {
-  assert.deepEqual(contactSwitcher.CONTACT_TAB_IDS, ['ugc', 'seo']);
+test('contact inquiry helper exports a pure three-tab keyboard contract and hash deep links', () => {
+  assert.deepEqual(contactSwitcher.CONTACT_TAB_IDS, ['seo', 'translation', 'ugc']);
   assert.equal(typeof contactSwitcher.getContactTabTargetIndex, 'function');
   assert.equal(typeof contactSwitcher.getContactPanelState, 'function');
   assert.equal(contactSwitcher.getContactTabTargetIndex(0, 'ArrowRight'), 1);
-  assert.equal(contactSwitcher.getContactTabTargetIndex(1, 'ArrowRight'), 0);
-  assert.equal(contactSwitcher.getContactTabTargetIndex(0, 'ArrowLeft'), 1);
+  assert.equal(contactSwitcher.getContactTabTargetIndex(2, 'ArrowRight'), 0);
+  assert.equal(contactSwitcher.getContactTabTargetIndex(0, 'ArrowLeft'), 2);
   assert.equal(contactSwitcher.getContactTabTargetIndex(1, 'ArrowLeft'), 0);
-  assert.equal(contactSwitcher.getContactTabTargetIndex(1, 'Home'), 0);
-  assert.equal(contactSwitcher.getContactTabTargetIndex(0, 'End'), 1);
-  assert.deepEqual(contactSwitcher.getContactPanelState('ugc', 'ugc'), { hidden: false });
-  assert.deepEqual(contactSwitcher.getContactPanelState('ugc', 'seo'), { hidden: true });
+  assert.equal(contactSwitcher.getContactTabTargetIndex(2, 'Home'), 0);
+  assert.equal(contactSwitcher.getContactTabTargetIndex(0, 'End'), 2);
+  assert.deepEqual(contactSwitcher.getContactPanelState('seo', 'seo'), { hidden: false });
+  assert.deepEqual(contactSwitcher.getContactPanelState('seo', 'ugc'), { hidden: true });
 
-  assert.deepEqual(contactForms.CONTACT_INQUIRY_TAB_IDS, ['ugc', 'seo']);
+  assert.equal(contactSwitcher.getContactTabFromHash(''), 'seo');
+  assert.equal(contactSwitcher.getContactTabFromHash('#traduccion'), 'translation');
+  assert.equal(contactSwitcher.getContactTabFromHash('#translation'), 'translation');
+  assert.equal(contactSwitcher.getContactTabFromHash('#traduction'), 'translation');
+  assert.equal(contactSwitcher.getContactTabFromHash('#ugc'), 'ugc');
+  assert.equal(contactSwitcher.getContactTabFromHash('#unknown'), 'seo');
+
+  assert.deepEqual(contactForms.CONTACT_INQUIRY_TAB_IDS, ['seo', 'translation', 'ugc']);
   assert.equal(typeof contactForms.getNextContactInquiryTabIndex, 'function');
   assert.equal(contactForms.getNextContactInquiryTabIndex(0, 'ArrowRight'), 1);
-  assert.equal(contactForms.getNextContactInquiryTabIndex(1, 'ArrowRight'), 0);
-  assert.equal(contactForms.getNextContactInquiryTabIndex(0, 'ArrowLeft'), 1);
-  assert.equal(contactForms.getNextContactInquiryTabIndex(1, 'ArrowLeft'), 0);
-  assert.equal(contactForms.getNextContactInquiryTabIndex(1, 'Home'), 0);
-  assert.equal(contactForms.getNextContactInquiryTabIndex(0, 'End'), 1);
+  assert.equal(contactForms.getNextContactInquiryTabIndex(2, 'ArrowRight'), 0);
+  assert.equal(contactForms.getNextContactInquiryTabIndex(0, 'End'), 2);
 });
 
 test('contact inquiry switcher keeps one visible panel, keyboard focus, and rerun-safe cleanup for public and admin roots', () => {
@@ -397,36 +403,37 @@ test('contact inquiry switcher keeps one visible panel, keyboard focus, and reru
     assert.equal(typeof publicCleanup, 'function');
     assert.equal(typeof adminCleanup, 'function');
 
-    assert.equal(publicInquiry.tabs.ugc.getAttribute('aria-selected'), 'true');
-    assert.equal(publicInquiry.tabs.ugc.tabIndex, 0);
-    assert.equal(publicInquiry.tabs.seo.getAttribute('aria-selected'), 'false');
-    assert.equal(publicInquiry.tabs.seo.tabIndex, -1);
-    assert.equal(publicInquiry.panels.ugc.hidden, false);
-    assert.equal(publicInquiry.panels.seo.hidden, true);
-
-    publicInquiry.tabs.seo.dispatch('click');
     assert.equal(publicInquiry.tabs.seo.getAttribute('aria-selected'), 'true');
     assert.equal(publicInquiry.tabs.seo.tabIndex, 0);
+    assert.equal(publicInquiry.tabs.ugc.getAttribute('aria-selected'), 'false');
+    assert.equal(publicInquiry.tabs.ugc.tabIndex, -1);
     assert.equal(publicInquiry.panels.seo.hidden, false);
+    assert.equal(publicInquiry.panels.translation.hidden, true);
     assert.equal(publicInquiry.panels.ugc.hidden, true);
-    assert.equal(publicInquiry.tabs.seo.focusCount ?? 0, 0);
 
-    const arrowEvent = adminInquiry.tabs.ugc.dispatch('keydown', { key: 'ArrowRight' });
+    publicInquiry.tabs.ugc.dispatch('click');
+    assert.equal(publicInquiry.tabs.ugc.getAttribute('aria-selected'), 'true');
+    assert.equal(publicInquiry.tabs.ugc.tabIndex, 0);
+    assert.equal(publicInquiry.panels.ugc.hidden, false);
+    assert.equal(publicInquiry.panels.seo.hidden, true);
+    assert.equal(publicInquiry.tabs.ugc.focusCount ?? 0, 0);
+
+    const arrowEvent = adminInquiry.tabs.seo.dispatch('keydown', { key: 'ArrowRight' });
     assert.equal(arrowEvent.defaultPrevented, true);
+    assert.equal(adminInquiry.tabs.translation.getAttribute('aria-selected'), 'true');
+    assert.equal(adminInquiry.tabs.translation.focusCount, 1);
+
+    adminInquiry.tabs.translation.dispatch('keydown', { key: 'Home' });
     assert.equal(adminInquiry.tabs.seo.getAttribute('aria-selected'), 'true');
     assert.equal(adminInquiry.tabs.seo.focusCount, 1);
 
-    adminInquiry.tabs.seo.dispatch('keydown', { key: 'Home' });
-    assert.equal(adminInquiry.tabs.ugc.getAttribute('aria-selected'), 'true');
-    assert.equal(adminInquiry.tabs.ugc.focusCount, 1);
-
     contactForms.initContactInquirySwitcher(publicInquiry.root);
-    publicInquiry.tabs.ugc.dispatch('keydown', { key: 'End' });
-    assert.equal(publicInquiry.tabs.seo.focusCount, 1);
+    publicInquiry.tabs.seo.dispatch('keydown', { key: 'End' });
+    assert.equal(publicInquiry.tabs.ugc.focusCount, 1);
 
     publicCleanup();
-    publicInquiry.tabs.ugc.dispatch('click');
-    assert.equal(publicInquiry.tabs.seo.getAttribute('aria-selected'), 'true');
+    publicInquiry.tabs.seo.dispatch('click');
+    assert.equal(publicInquiry.tabs.ugc.getAttribute('aria-selected'), 'true');
   } finally {
     globalThis.HTMLElement = originalHTMLElement;
     globalThis.HTMLButtonElement = originalHTMLButtonElement;
@@ -560,7 +567,7 @@ test('contact task1 keeps ugc success visible after switching to seo and back in
   initContactForms(integrated.root);
 
   assert.equal(integrated.root.querySelector('[data-contact-tablist]'), integrated.tablist);
-  assert.equal(integrated.root.querySelectorAll('[role="tabpanel"]').length, 2);
+  assert.equal(integrated.root.querySelectorAll('[role="tabpanel"]').length, 3);
   assert.equal(integrated.root.querySelectorAll('.contact-form').length, 2);
   assert.equal(integrated.contacts.ugc.form.listenerCount('submit'), 1);
   assert.equal(integrated.contacts.seo.form.listenerCount('submit'), 1);

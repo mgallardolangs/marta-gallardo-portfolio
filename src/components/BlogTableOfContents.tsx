@@ -111,7 +111,7 @@ export default function BlogTableOfContents({ headings, title, readTimeLabel, re
                 href={`#${heading.id}`}
                 aria-current={isActive ? 'location' : undefined}
                 data-active={isActive ? 'true' : 'false'}
-                className={`border px-3 py-2 font-body text-[0.7rem] font-semibold uppercase tracking-[0.18em] transition ${isActive ? 'border-ink bg-ink text-amaranth' : 'border-amaranth bg-amaranth text-ink hover:border-ink'}`}
+                className={`border px-3 py-2 font-body text-[0.7rem] font-semibold uppercase tracking-[0.18em] transition ${isActive ? 'border-ink bg-ink text-paper' : 'border-ink/15 bg-paper text-ink hover:border-ink'}`}
               >
                 {heading.number} {heading.text}
               </a>
@@ -121,7 +121,7 @@ export default function BlogTableOfContents({ headings, title, readTimeLabel, re
       </nav>
 
       <aside className="hidden lg:block">
-        <nav aria-labelledby="blog-toc-title" className="sticky top-28 bg-amaranth px-4 py-5 text-ink">
+        <nav aria-labelledby="blog-toc-title" className="blog-toc sticky top-28 px-4 py-5 text-ink">
           <div className="mb-6 space-y-2">
             <p id="blog-toc-title" className="font-body text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-ink">
               {title}
@@ -141,7 +141,7 @@ export default function BlogTableOfContents({ headings, title, readTimeLabel, re
                     href={`#${heading.id}`}
                     aria-current={activeId === heading.id ? 'location' : undefined}
                     data-active={isHeadingActive ? 'true' : 'false'}
-                    className={`flex gap-3 px-3 py-2 transition ${isHeadingActive ? 'bg-ink font-semibold text-amaranth' : 'text-ink hover:bg-ink/10'}`}
+                    className={`flex gap-3 px-3 py-2 transition ${isHeadingActive ? 'blog-toc__item--active font-semibold' : 'text-ink-muted hover:text-ink'}`}
                   >
                     <span className="font-body text-[0.68rem] font-semibold uppercase tracking-[0.2em]">{heading.number}</span>
                     <span className="font-body text-sm leading-6">{heading.text}</span>
@@ -157,7 +157,7 @@ export default function BlogTableOfContents({ headings, title, readTimeLabel, re
                               href={`#${child.id}`}
                               aria-current={isChildActive ? 'location' : undefined}
                               data-active={isChildActive ? 'true' : 'false'}
-                              className={`flex gap-3 px-3 py-2 transition ${isChildActive ? 'bg-ink font-semibold text-amaranth' : 'text-ink hover:bg-ink/10'}`}
+                              className={`flex gap-3 px-3 py-2 transition ${isChildActive ? 'blog-toc__item--active font-semibold' : 'text-ink-muted hover:text-ink'}`}
                             >
                               <span className="font-body text-[0.68rem] font-semibold uppercase tracking-[0.2em]">{child.number}</span>
                               <span className="font-body text-sm leading-6">{child.text}</span>

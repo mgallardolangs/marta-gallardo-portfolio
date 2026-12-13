@@ -35,6 +35,8 @@ type Props = {
   lang: Locale;
   copy: UgcContactSheetCopy;
   adminPreview?: boolean;
+  /** Category filters only help once there are enough pieces to filter. */
+  showFilters?: boolean;
 };
 
 const FILTERS: UgcFilter[] = ['all', 'travel', 'languages', 'art', 'products'];
@@ -45,6 +47,7 @@ export default function UgcContactSheet({
   lang,
   copy,
   adminPreview = false,
+  showFilters = true,
 }: Props) {
   const adminStore = useAdminStore();
   const items = adminPreview && adminStore.initialized
@@ -241,6 +244,7 @@ export default function UgcContactSheet({
   return (
     <>
       <div className="mx-auto w-full max-w-6xl space-y-5">
+        {(adminPreview || showFilters) && (
         <div className="flex flex-wrap items-center gap-2">
           {FILTERS.map((currentFilter) => {
             const isActive = currentFilter === filter;
@@ -281,6 +285,7 @@ export default function UgcContactSheet({
             );
           })}
         </div>
+        )}
 
         <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-3">
           {items.map((item, index) => {

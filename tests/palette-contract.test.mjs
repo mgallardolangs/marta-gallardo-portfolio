@@ -11,10 +11,11 @@ const distDir = path.join(rootDir, 'dist');
 const sourceExtensions = new Set(['.astro', '.tsx', '.css', '.ts', '.js']);
 const distExtensions = new Set(['.html', '.css', '.js']);
 const forbiddenLegacyPalettePattern = /\b(?:amaranth-(?:soft|mist|ink)|blush-[a-z0-9/-]+|rose-gold)\b|#fff(?:fff)?\b/i;
-const approvedOpaqueHexColors = new Set(['#fbf4ef', '#4a1222', '#f48fa1', '#7d5a45']);
+// 10/12/2026 fig palette: cream, burgundy, pulp, stem green, strawberry, hazel
+const approvedOpaqueHexColors = new Set(['#f6ecdf', '#4a1222', '#9e2f49', '#a9bc4e', '#ee9a8e', '#7d5a45']);
 const hexLiteralPattern = /#(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})\b/gi;
 const rgbFunctionPattern = /rgba?\(\s*([^)]*)\)/gi;
-const approvedRgbTriplets = new Set(['251,244,239', '74,18,34', '244,143,161', '125,90,69']);
+const approvedRgbTriplets = new Set(['246,236,223', '74,18,34', '158,47,73', '169,188,78', '238,154,142', '125,90,69']);
 
 function decodeCssEscapes(source) {
   return source.replace(/\\([0-9a-fA-F]{1,6}\s?|.)/g, (_, escapedValue) => {
@@ -99,7 +100,7 @@ test('all src files drop legacy palette token names even when CSS escapes are de
     assert.deepEqual(
       disallowedHexLiterals,
       [],
-      `${relativePath} should only keep approved opaque hex colors (#FBF4EF, #4A1222, #F48FA1, #7D5A45)`,
+      `${relativePath} should only keep approved opaque hex colors (#F6ECDF, #4A1222, #9E2F49, #A9BC4E, #EE9A8E, #7D5A45)`,
     );
   }));
 });
@@ -163,10 +164,11 @@ test('theme color declarations reject backslash escapes and extra amaranth varia
 
 test('palette audit allows approved paper, ink, and amaranth triplets across comma, space, and underscore syntax', () => {
   const sampleSource = [
-    'box-shadow: 0 0 0 rgb(251 244 239 / 0.52);',
+    'box-shadow: 0 0 0 rgb(246 236 223 / 0.52);',
     'color: rgb(74 18 34 / 0.15);',
-    'background: rgb(244 143 161 / 0.35);',
-    'border-color: rgba(244, 143, 161, 0.4);',
+    'background: rgb(238 154 142 / 0.35);',
+    'border-color: rgba(238, 154, 142, 0.4);',
+    'background: rgb(169 188 78 / 0.6);',
     'shadow-[0_18px_40px_rgb(74_18_34_/_0.24)]',
   ].join('\n');
 
@@ -195,7 +197,7 @@ test('palette audit rejects any non-approved rgb triplet across src', async () =
     assert.deepEqual(
       extractDisallowedRgbFunctions(source),
       [],
-      `${relativePath} should only contain rgb()/rgba() triplets for paper (244/245/241), ink (6/4/3), or approved amaranth (232/50/86)`,
+      `${relativePath} should only contain rgb()/rgba() triplets from the fig palette (cream 246/236/223, burgundy 74/18/34, pulp 158/47/73, stem green 169/188/78, strawberry 238/154/142, hazel 125/90/69)`,
     );
   }));
 });
@@ -218,7 +220,7 @@ test('palette audit rejects any non-approved rgb triplet across built assets whe
     assert.deepEqual(
       extractDisallowedRgbFunctions(paletteSource),
       [],
-      `${relativePath} should only contain built rgb()/rgba() triplets for paper (244/245/241), ink (6/4/3), or approved amaranth (232/50/86)`,
+      `${relativePath} should only contain built rgb()/rgba() triplets from the fig palette`,
     );
   }));
 });

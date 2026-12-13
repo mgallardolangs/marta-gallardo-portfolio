@@ -587,7 +587,7 @@ test('Blog Task 1 protects the approved Home, UGC, and Translation source contra
 
   assert.match(homeSource, /data-home-orbit/, 'Home should keep the approved orbit section marker untouched');
   assert.match(ugcSource, /data-ugc-hero/, 'UGC should keep the approved editorial hero marker untouched');
-  assert.match(ugcSource, /i\.ugcPage\.contactSheet\.headline/, 'UGC should keep the approved contact sheet copy contract untouched');
+  assert.match(ugcSource, /i\.ugcPage\.work\.title/, 'UGC should keep the portfolio section heading (Rediseño 2, 13/12)');
   assert.match(translationSource, /data-translation-page/, 'Translation should keep the approved page shell marker untouched');
   assert.doesNotMatch(translationSource, /page\.heroMark/, 'Translation should stop rendering the hidden hero mark while keeping the rest of the shell untouched');
   assert.match(translationSource, /page\.methodologyDisplayTitle/, 'Translation should keep the approved methodology display title untouched');

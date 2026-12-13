@@ -11,19 +11,15 @@ async function readSource(relativePath) {
   return readFile(path.join(rootDir, relativePath), 'utf8');
 }
 
-test('public UGC hero keeps the denser approved two-column source contract', async () => {
+test('public UGC intro shows the creator, three languages and two calls to action (Rediseño 2)', async () => {
   const source = await readSource('src/views/UgcPage.astro');
 
-  assert.match(source, /<section data-ugc-hero class="px-6 pt-20 pb-5 md:pt-24 md:pb-6">/);
-  assert.match(source, /<p class="text-xs font-semibold uppercase tracking-\[0\.34em\] text-hazel">\s*\{i\.ugcPage\.hero\.eyebrow\}\s*<\/p>/);
-  assert.match(
-    source,
-    /<div class="mt-5 grid gap-8 lg:grid-cols-\[minmax\(0,1\.2fr\)_minmax\(0,0\.8fr\)\] lg:items-end">[\s\S]*?<h1 class="block text-4xl leading-none text-ink md:text-6xl" set:html=\{accentHtml\(i\.ugcPage\.pageTitle[\s\S]*?<h2 class="text-balance text-lg font-semibold uppercase leading-\[1\.18\] tracking-\[0\.1[234]em\] text-ink md:text-2xl lg:justify-self-end lg:text-right lg:text-3xl">\s*\{i\.ugcPage\.contactSheet\.headline\}\s*<\/h2>[\s\S]*?<\/div>/s,
-  );
-  assert.match(source, /<div class="mt-5 overflow-hidden" aria-hidden="true">/);
-  assert.doesNotMatch(source, /pt-28|md:pt-32|pb-8|md:pb-10/);
-  assert.doesNotMatch(source, /text-5xl leading-none text-ink md:text-7xl/);
-  assert.doesNotMatch(source, /text-2xl font-semibold uppercase leading-\[1\.18\] tracking-\[0\.18em\] text-ink md:text-4xl/);
+  assert.match(source, /<section data-ugc-hero class="px-6 pt-16 pb-12 md:pt-24 md:pb-16">/);
+  assert.match(source, /\{i\.ugcPage\.intro\.eyebrow\}/);
+  assert.match(source, /<h1 [^>]*set:html=\{accentHtml\(i\.ugcPage\.pageTitle, i\.ugcPage\.pageTitleAccent\)/);
+  assert.match(source, /href="#ugc-work"/);
+  assert.match(source, /i\.ugcPage\.intro\.ctaQuote/);
+  assert.match(source, /class="ugc-intro__badge/);
 });
 
 test('admin UGC preview mirrors the current hero and exposes editable benefit and process copy', async () => {

@@ -31,34 +31,12 @@ const successClass = 'contact-success hidden border-t border-paper/14 pt-8 text-
           <div class="group/edit relative">
             <button
               type="button"
-              id="contact-tab-ugc"
-              data-contact-tab="ugc"
-              role="tab"
-              aria-controls="contact-panel-ugc"
-              aria-selected="true"
-              tabindex="0"
-              class={`${tabClass} contact-tab`}
-            >
-              <span class="contact-tab__bracket contact-tab__bracket--left" aria-hidden="true">[</span>
-              <div class="contact-tab__line">
-                <EditableText client:load i18nKey="contact.tabs.ugc" as="span" className="" clickToEdit={false} editButtonTargetId="admin-contact-ugc-tab-edit" />
-                <span aria-hidden="true">
-                  <EditableText client:load i18nKey="contact.tabs.ugc" as="span" className="" clickToEdit={false} showEditButton={false} />
-                </span>
-              </div>
-              <span class="contact-tab__bracket contact-tab__bracket--right" aria-hidden="true">]</span>
-            </button>
-            <span id="admin-contact-ugc-tab-edit" />
-          </div>
-          <div class="group/edit relative">
-            <button
-              type="button"
               id="contact-tab-seo"
               data-contact-tab="seo"
               role="tab"
               aria-controls="contact-panel-seo"
-              aria-selected="false"
-              tabindex="-1"
+              aria-selected="true"
+              tabindex="0"
               class={`${tabClass} contact-tab`}
             >
               <span class="contact-tab__bracket contact-tab__bracket--left" aria-hidden="true">[</span>
@@ -72,66 +50,55 @@ const successClass = 'contact-success hidden border-t border-paper/14 pt-8 text-
             </button>
             <span id="admin-contact-seo-tab-edit" />
           </div>
+          <div class="group/edit relative">
+            <button
+              type="button"
+              id="contact-tab-translation"
+              data-contact-tab="translation"
+              role="tab"
+              aria-controls="contact-panel-translation"
+              aria-selected="false"
+              tabindex="-1"
+              class={`${tabClass} contact-tab`}
+            >
+              <span class="contact-tab__bracket contact-tab__bracket--left" aria-hidden="true">[</span>
+              <div class="contact-tab__line">
+                <EditableText client:load i18nKey="contact.tabs.translation" as="span" className="" clickToEdit={false} editButtonTargetId="admin-contact-translation-tab-edit" />
+                <span aria-hidden="true">
+                  <EditableText client:load i18nKey="contact.tabs.translation" as="span" className="" clickToEdit={false} showEditButton={false} />
+                </span>
+              </div>
+              <span class="contact-tab__bracket contact-tab__bracket--right" aria-hidden="true">]</span>
+            </button>
+            <span id="admin-contact-translation-tab-edit" />
+          </div>
+          <div class="group/edit relative">
+            <button
+              type="button"
+              id="contact-tab-ugc"
+              data-contact-tab="ugc"
+              role="tab"
+              aria-controls="contact-panel-ugc"
+              aria-selected="false"
+              tabindex="-1"
+              class={`${tabClass} contact-tab`}
+            >
+              <span class="contact-tab__bracket contact-tab__bracket--left" aria-hidden="true">[</span>
+              <div class="contact-tab__line">
+                <EditableText client:load i18nKey="contact.tabs.ugc" as="span" className="" clickToEdit={false} editButtonTargetId="admin-contact-ugc-tab-edit" />
+                <span aria-hidden="true">
+                  <EditableText client:load i18nKey="contact.tabs.ugc" as="span" className="" clickToEdit={false} showEditButton={false} />
+                </span>
+              </div>
+              <span class="contact-tab__bracket contact-tab__bracket--right" aria-hidden="true">]</span>
+            </button>
+            <span id="admin-contact-ugc-tab-edit" />
+          </div>
         </div>
       </div>
 
       <div class="mt-4 space-y-4">
-        <section data-contact-panel="ugc" id="contact-panel-ugc" role="tabpanel" aria-labelledby="contact-tab-ugc" class={panelClass}>
-          <form name="ugc-contact" method="POST" data-netlify="true" data-error-msg={i.contact.errorRequired} class="contact-form space-y-4">
-            <input type="hidden" name="form-name" value="ugc-contact" />
-
-            <div class="grid gap-4 md:grid-cols-2">
-              <div>
-                <label for="ugc-email" class={labelClass}><EditableText client:load i18nKey="contact.fields.email" as="span" className="" /></label>
-                <input id="ugc-email" name="Email" type="email" required class={fieldClass} />
-              </div>
-
-              <div>
-                <label for="ugc-company" class={labelClass}>
-                  <EditableText client:load i18nKey="contact.fields.company" as="span" className="" />
-                  <EditableText client:load i18nKey="contact.companyOptional" as="span" className={hintClass} />
-                </label>
-                <input id="ugc-company" name="Company" type="text" class={fieldClass} />
-              </div>
-            </div>
-
-            <div>
-              <label for="ugc-details" class={labelClass}><EditableText client:load i18nKey="contact.fields.ugcDetails" as="span" className="" /></label>
-              <textarea id="ugc-details" name="Project Description" rows="4" required class={`${fieldClass} min-h-[7rem] resize-y`}></textarea>
-            </div>
-
-            <label for="ugc-privacy" class="flex items-start gap-3 font-body text-sm leading-6 text-paper/80">
-              <input id="ugc-privacy" name="Privacy Consent" type="checkbox" value="accepted" required class="mt-1 h-4 w-4 shrink-0 accent-amaranth" />
-              <span class="space-y-1">
-                <EditableText client:load i18nKey="contact.privacyConsent" as="span" className="block" />
-                <EditableText client:load i18nKey="contact.privacyConsentLink" as="span" className="block text-paper underline underline-offset-4" />
-              </span>
-            </label>
-
-            <div class="flex flex-col gap-3 border-t border-paper/14 pt-4 md:flex-row md:items-end md:justify-between">
-              <EditableText client:load i18nKey="contact.responseNote" as="p" className="max-w-xl font-body text-[0.68rem] uppercase tracking-[0.22em] text-paper/58" />
-              <div class="group/edit relative">
-                <button
-                  type="submit"
-                  class="inline-flex items-center justify-center border border-amaranth bg-amaranth px-5 py-2.5 font-body text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-ink transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_0_var(--color-paper)] focus-visible:-translate-y-0.5 focus-visible:shadow-[0_4px_0_var(--color-paper)] focus-visible:outline-none"
-                >
-                  <EditableText client:load i18nKey="contact.send" as="span" className="" clickToEdit={false} editButtonTargetId="admin-contact-ugc-submit-edit" />
-                </button>
-                <span id="admin-contact-ugc-submit-edit" />
-              </div>
-            </div>
-          </form>
-
-          <div data-contact-success="ugc" role="status" aria-live="polite" tabindex="-1" class={successClass}>
-            <div class="space-y-4">
-              <span class="block h-px w-16 bg-amaranth"></span>
-              <EditableText client:load i18nKey="contact.response.title" as="p" className="font-heading text-3xl text-paper md:text-4xl" />
-              <EditableText client:load i18nKey="contact.response.message" as="p" className="max-w-2xl font-body text-sm leading-7 text-paper/72" />
-            </div>
-          </div>
-        </section>
-
-        <section data-contact-panel="seo" id="contact-panel-seo" role="tabpanel" aria-labelledby="contact-tab-seo" class={panelClass} hidden>
+        <section data-contact-panel="seo" id="contact-panel-seo" role="tabpanel" aria-labelledby="contact-tab-seo" class={panelClass}>
           <form name="seo-contact" method="POST" data-netlify="true" data-error-msg={i.contact.errorRequired} class="contact-form space-y-4">
             <input type="hidden" name="form-name" value="seo-contact" />
 
@@ -178,6 +145,116 @@ const successClass = 'contact-success hidden border-t border-paper/14 pt-8 text-
           </form>
 
           <div data-contact-success="seo" role="status" aria-live="polite" tabindex="-1" class={successClass}>
+            <div class="space-y-4">
+              <span class="block h-px w-16 bg-amaranth"></span>
+              <EditableText client:load i18nKey="contact.response.title" as="p" className="font-heading text-3xl text-paper md:text-4xl" />
+              <EditableText client:load i18nKey="contact.response.message" as="p" className="max-w-2xl font-body text-sm leading-7 text-paper/72" />
+            </div>
+          </div>
+        </section>
+
+        <section data-contact-panel="translation" id="contact-panel-translation" role="tabpanel" aria-labelledby="contact-tab-translation" class={panelClass} hidden>
+          <form name="translation-contact" method="POST" data-netlify="true" data-error-msg={i.contact.errorRequired} class="contact-form space-y-4">
+            <input type="hidden" name="form-name" value="translation-contact" />
+
+            <div class="grid gap-4 md:grid-cols-2">
+              <div>
+                <label for="translation-email" class={labelClass}><EditableText client:load i18nKey="contact.fields.email" as="span" className="" /></label>
+                <input id="translation-email" name="Email" type="email" required class={fieldClass} />
+              </div>
+
+              <div>
+                <label for="translation-company" class={labelClass}>
+                  <EditableText client:load i18nKey="contact.fields.company" as="span" className="" />
+                  <EditableText client:load i18nKey="contact.companyOptional" as="span" className={hintClass} />
+                </label>
+                <input id="translation-company" name="Company" type="text" class={fieldClass} />
+              </div>
+            </div>
+
+            <div>
+              <label for="translation-details" class={labelClass}><EditableText client:load i18nKey="contact.fields.translationDetails" as="span" className="" /></label>
+              <textarea id="translation-details" name="Translation Description" rows="4" required class={`${fieldClass} min-h-[7rem] resize-y`}></textarea>
+            </div>
+
+            <label for="translation-privacy" class="flex items-start gap-3 font-body text-sm leading-6 text-paper/80">
+              <input id="translation-privacy" name="Privacy Consent" type="checkbox" value="accepted" required class="mt-1 h-4 w-4 shrink-0 accent-amaranth" />
+              <span class="space-y-1">
+                <EditableText client:load i18nKey="contact.privacyConsent" as="span" className="block" />
+                <EditableText client:load i18nKey="contact.privacyConsentLink" as="span" className="block text-paper underline underline-offset-4" />
+              </span>
+            </label>
+
+            <div class="flex flex-col gap-3 border-t border-paper/14 pt-4 md:flex-row md:items-end md:justify-between">
+              <EditableText client:load i18nKey="contact.responseNote" as="p" className="max-w-xl font-body text-[0.68rem] uppercase tracking-[0.22em] text-paper/58" />
+              <div class="group/edit relative">
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center border border-amaranth bg-amaranth px-5 py-2.5 font-body text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-ink transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_0_var(--color-paper)] focus-visible:-translate-y-0.5 focus-visible:shadow-[0_4px_0_var(--color-paper)] focus-visible:outline-none"
+                >
+                  <EditableText client:load i18nKey="contact.send" as="span" className="" clickToEdit={false} editButtonTargetId="admin-contact-translation-submit-edit" />
+                </button>
+                <span id="admin-contact-translation-submit-edit" />
+              </div>
+            </div>
+          </form>
+
+          <div data-contact-success="translation" role="status" aria-live="polite" tabindex="-1" class={successClass}>
+            <div class="space-y-4">
+              <span class="block h-px w-16 bg-amaranth"></span>
+              <EditableText client:load i18nKey="contact.response.title" as="p" className="font-heading text-3xl text-paper md:text-4xl" />
+              <EditableText client:load i18nKey="contact.response.message" as="p" className="max-w-2xl font-body text-sm leading-7 text-paper/72" />
+            </div>
+          </div>
+        </section>
+
+        <section data-contact-panel="ugc" id="contact-panel-ugc" role="tabpanel" aria-labelledby="contact-tab-ugc" class={panelClass} hidden>
+          <form name="ugc-contact" method="POST" data-netlify="true" data-error-msg={i.contact.errorRequired} class="contact-form space-y-4">
+            <input type="hidden" name="form-name" value="ugc-contact" />
+
+            <div class="grid gap-4 md:grid-cols-2">
+              <div>
+                <label for="ugc-email" class={labelClass}><EditableText client:load i18nKey="contact.fields.email" as="span" className="" /></label>
+                <input id="ugc-email" name="Email" type="email" required class={fieldClass} />
+              </div>
+
+              <div>
+                <label for="ugc-company" class={labelClass}>
+                  <EditableText client:load i18nKey="contact.fields.company" as="span" className="" />
+                  <EditableText client:load i18nKey="contact.companyOptional" as="span" className={hintClass} />
+                </label>
+                <input id="ugc-company" name="Company" type="text" class={fieldClass} />
+              </div>
+            </div>
+
+            <div>
+              <label for="ugc-details" class={labelClass}><EditableText client:load i18nKey="contact.fields.ugcDetails" as="span" className="" /></label>
+              <textarea id="ugc-details" name="Project Description" rows="4" required class={`${fieldClass} min-h-[7rem] resize-y`}></textarea>
+            </div>
+
+            <label for="ugc-privacy" class="flex items-start gap-3 font-body text-sm leading-6 text-paper/80">
+              <input id="ugc-privacy" name="Privacy Consent" type="checkbox" value="accepted" required class="mt-1 h-4 w-4 shrink-0 accent-amaranth" />
+              <span class="space-y-1">
+                <EditableText client:load i18nKey="contact.privacyConsent" as="span" className="block" />
+                <EditableText client:load i18nKey="contact.privacyConsentLink" as="span" className="block text-paper underline underline-offset-4" />
+              </span>
+            </label>
+
+            <div class="flex flex-col gap-3 border-t border-paper/14 pt-4 md:flex-row md:items-end md:justify-between">
+              <EditableText client:load i18nKey="contact.responseNote" as="p" className="max-w-xl font-body text-[0.68rem] uppercase tracking-[0.22em] text-paper/58" />
+              <div class="group/edit relative">
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center border border-amaranth bg-amaranth px-5 py-2.5 font-body text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-ink transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_0_var(--color-paper)] focus-visible:-translate-y-0.5 focus-visible:shadow-[0_4px_0_var(--color-paper)] focus-visible:outline-none"
+                >
+                  <EditableText client:load i18nKey="contact.send" as="span" className="" clickToEdit={false} editButtonTargetId="admin-contact-ugc-submit-edit" />
+                </button>
+                <span id="admin-contact-ugc-submit-edit" />
+              </div>
+            </div>
+          </form>
+
+          <div data-contact-success="ugc" role="status" aria-live="polite" tabindex="-1" class={successClass}>
             <div class="space-y-4">
               <span class="block h-px w-16 bg-amaranth"></span>
               <EditableText client:load i18nKey="contact.response.title" as="p" className="font-heading text-3xl text-paper md:text-4xl" />

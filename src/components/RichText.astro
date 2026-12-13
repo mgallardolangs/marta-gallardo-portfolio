@@ -1,5 +1,5 @@
 ---
-// RichText — renders \n as paragraph breaks and **text** as <strong>
+// RichText — renders \n as paragraph breaks, **text** as <strong> and ==text== as a fig-green highlighter mark
 // Handles both literal \n and escaped \\n from JSON files
 interface Props {
   text: string;
@@ -9,7 +9,9 @@ interface Props {
 const { text, class: className = '' } = Astro.props;
 
 function parseBold(segment: string): string {
-  return segment.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  return segment
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/==(.+?)==/g, '<mark class="leaf-mark">$1</mark>');
 }
 
 // Split on literal \n (from JSON \\n) or actual newlines

@@ -376,11 +376,11 @@ test('public page views resolve editable SEO with exact page keys and localized 
   );
 
   assert.match(aboutSource, /getPageSeo\(siteData,\s*'about',\s*lang/);
-  assert.match(aboutSource, /<BaseLayout\s+title=\{pageSeo\.title\}\s+description=\{pageSeo\.description\}>/);
+  assert.match(aboutSource, /<BaseLayout\s+title=\{pageSeo\.title\}\s+description=\{pageSeo\.description\}[\s>]/);
   assert.match(seoSource, /getPageSeo\(siteData,\s*'seo',\s*lang/);
-  assert.match(seoSource, /<BaseLayout\s+title=\{pageSeo\.title\}\s+description=\{pageSeo\.description\}>/);
+  assert.match(seoSource, /<BaseLayout\s+title=\{pageSeo\.title\}\s+description=\{pageSeo\.description\}[\s>]/);
   assert.match(translationSource, /getPageSeo\(siteData,\s*'translation',\s*lang/);
-  assert.match(translationSource, /<BaseLayout\s+title=\{pageSeo\.title\}\s+description=\{pageSeo\.description\}>/);
+  assert.match(translationSource, /<BaseLayout\s+title=\{pageSeo\.title\}\s+description=\{pageSeo\.description\}[\s>]/);
 
   assert.match(
     ugcSource,
@@ -394,7 +394,7 @@ test('public page views resolve editable SEO with exact page keys and localized 
   );
   assert.match(
     ugcSource,
-    /<BaseLayout\s+title=\{pageSeo\.title\}\s+description=\{pageSeo\.description\}>/,
+    /<BaseLayout\s+title=\{pageSeo\.title\}\s+description=\{pageSeo\.description\}[\s>]/,
     'UgcPage should pass resolved pageSeo strings into BaseLayout',
   );
 
@@ -410,7 +410,7 @@ test('public page views resolve editable SEO with exact page keys and localized 
   );
   assert.match(
     contactSource,
-    /<BaseLayout\s+title=\{pageSeo\.title\}\s+description=\{pageSeo\.description\}>/,
+    /<BaseLayout\s+title=\{pageSeo\.title\}\s+description=\{pageSeo\.description\}[\s>]/,
     'ContactPage should pass resolved pageSeo strings into BaseLayout',
   );
 });

@@ -43,10 +43,10 @@ const typedViewSpecs = [
   ['src/views/HomePage.astro', /text=\{i\.home\.latestArticles\.title\}/, 1],
   ['src/views/AboutPage.astro', /accentHtml\(page\.hero\.title, page\.hero\.titleAccent\)/, 1], // static h1 and values heading since 24/11/2026; only the trajectory heading types
   // 24/11/2026: service page h1s are static (LCP); section headings below the fold keep typing.
-  ['src/views/SeoServicePage.astro', /accentHtml\(page\.hero\.title, page\.hero\.titleAccent\)/, 4],
+  ['src/views/SeoServicePage.astro', /accentHtml\(page\.hero\.title, page\.hero\.titleAccent\)/, 3],
   // 24/11/2026: Translation sections 2-4 became 'Qué traduzco' + 'Traducción vs traducción SEO' (3 section headings)
   ['src/views/TranslationServicePage.astro', /accentHtml\(page\.hero\.title, page\.hero\.titleAccent\)/, 3],
-  ['src/views/UgcPage.astro', /accentHtml\(i\.ugcPage\.pageTitle, i\.ugcPage\.pageTitleAccent\)/, 2],
+  ['src/views/UgcPage.astro', /accentHtml\(i\.ugcPage\.pageTitle, i\.ugcPage\.pageTitleAccent\)/, 0],
   ['src/views/BlogIndexPage.astro', /text=\{i\.blog\.title\}/, 1],
   ['src/views/ContactPage.astro', /text=\{i\.contact\.title\}/, 1],
 ];
@@ -325,12 +325,12 @@ test('Phase 2 Spanish and localized copy match the approved content set', async 
   const [es, en, fr, de, it, ca] = await Promise.all(locales.map((locale) => readJson(`src/i18n/${locale}.json`)));
 
   assert.equal(es.home.hero.kicker, 'marttelier');
-  assert.equal(es.home.hero.title, 'Consultora SEO y traductora para que tu web se posicione en cualquier idioma');
-  assert.equal(es.home.hero.description, 'Soy Marta Gallardo, **consultora SEO**, traductora y creadora UGC desde Elche (Alicante). Hago que tu proyecto se encuentre, se entienda y convenza en varios idiomas con **auditoría SEO técnica**, **SEO local e internacional**, **traducción SEO** y vídeos UGC pensados para convertir.');
-  assert.equal(es.home.hero.ctaDiagnosis, 'Solicitar diagnóstico SEO');
+  assert.equal(es.home.hero.title, 'Consultora SEO freelance y traductora: que te encuentren aquí y en otros idiomas');
+  assert.equal(es.home.hero.description, 'Soy Marta Gallardo, **consultora SEO freelance** y traductora en Elche (Alicante). Ayudo a negocios a ==aparecer en Google aquí y en el idioma de sus clientes==, con **SEO local**, **SEO internacional** y **traducción SEO** revisada frase a frase por mí.');
+  assert.equal(es.home.hero.ctaDiagnosis, 'Pide tu mini auditoría gratis');
   assert.equal(es.home.hero.ctaServices, 'Ver servicios');
-  assert.equal(es.home.services.items.seo, 'Consultoría y Auditoría SEO');
-  assert.equal(es.home.services.items.translation, 'Traducción y Localización Web');
+  assert.equal(es.home.services.items.seo, 'SEO local e internacional');
+  assert.equal(es.home.services.items.translation, 'Traducción SEO');
   assert.equal(es.home.services.items.ugc, 'Creación de Contenido UGC');
   assert.equal(es.about.title, 'Encantada, soy Marta.');
   assert.equal(es.about.text, [
@@ -344,16 +344,16 @@ test('Phase 2 Spanish and localized copy match the approved content set', async 
   assert.equal(es.ugcPage.niches.travel.intro, 'Creo contenido para turismo, alojamientos y productos de viaje que transmite la experiencia con naturalidad: recorridos, recomendaciones, integraciones y piezas que ayudan a imaginar el destino antes de reservar.');
   assert.equal(es.ugcPage.niches.languages.intro, 'Creo contenido claro y cercano para apps, plataformas educativas y servicios internacionales. Adapto el mensaje al idioma, al contexto cultural y a la forma en que cada audiencia decide y conecta.');
   assert.equal(es.ugcPage.niches.art.intro, 'Creo piezas editoriales para marcas de arte, diseño y lifestyle. Cuido composición, ritmo y narrativa para que cada plano refuerce la identidad del producto.');
-  assert.equal(es.contact.subtitle, 'Cuéntame qué quieres crear, adaptar o posicionar. Te responderé con una propuesta clara para dar forma al proyecto.');
+  assert.equal(es.contact.subtitle, 'Elige qué necesitas y escríbeme: te respondo en menos de 24 h con una propuesta clara.');
   assert.equal(es.translationPage.hero.title, 'Servicios de Traducción, SEO y Localización');
   assert.equal(es.translationPage.hero.text, 'Adapto contenidos para que suenen naturales, conecten con cada mercado y tengan más oportunidades de encontrarse. Traducción, localización y SEO multilingüe con una misma intención: que tu mensaje funcione, esté donde esté tu audiencia.');
-  assert.equal(es.translationPage.experience.cards[0].text, 'Traducción diaria de fichas de producto (ES→FR/DE/IT/ES), gestión de catálogos y atención a clientes francófonos, manteniendo precisión y tono de marca.');
+  assert.equal(es.translationPage.experience.cards[0].text, 'Traducción diaria de fichas de producto (ES→FR/DE/IT/EN), gestión de catálogos y atención a clientes francófonos, manteniendo precisión y tono de marca.');
   assert.equal(es.translationPage.experience.cards[1].text, 'Traducción FR⇄ES de textos legales y posedición, con foco en precisión terminológica y coherencia.');
   assert.equal(es.translationPage.experience.cards[2].text, 'Trabajo y convivencia en Suiza en un entorno multicultural, reforzando adaptabilidad, empatía y fluidez comunicativa.');
   assert.equal(es.translationPage.education.studies[0], 'Grado en Traducción e Interpretación, especializado en francés, redacción y adaptación de contenidos. Segundos idiomas: alemán e italiano. Formación en traducción literaria, jurídico-económica, técnico-científica y audiovisual.');
   assert.equal(es.translationPage.education.studies[1], 'Erasmus+ en París: práctica diaria en entornos francófonos.');
-  assert.equal(es.translationPage.education.studies[2], 'Formación continua en escritura clara, terminología y optimización de contenidos digitales.');
-  assert.equal(es.translationPage.education.studies[3], 'Curso privado de Marketing Digital y SEO.');
+  assert.equal(es.translationPage.education.studies[4], 'Formación continua en escritura clara, terminología y optimización de contenidos digitales.');
+  assert.equal(es.translationPage.education.studies[3], 'Curso de Marketing Digital y SEO de Freelancer y Nómada Digital, con Andrea Peris (@andreapseo) (2026).');
   assert.equal(es.ugcPage.hero.headline, '@marttelier');
   assert.equal(en.ugcPage.hero.headline, '@marttelier');
   assert.equal(fr.ugcPage.hero.headline, '@marttelier');

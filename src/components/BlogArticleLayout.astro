@@ -2,12 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ScrollReveal from './ScrollReveal';
 import BlogTableOfContents from './BlogTableOfContents';
-import { getLocalizedPath, t } from '../i18n';
+import { getLocalizedPath, getLocalizedRoute, t } from '../i18n';
 import { getAdjacentLocalePost } from '../lib/blog';
 import { buildBlogOutline, type BlogHeadingLike } from '../lib/blogOutline';
 import { netlifyImage } from '../lib/netlifyImage';
 import { blogPostingJsonLd } from '../lib/structuredData';
 import JsonLd from './JsonLd.astro';
+import { siteData } from '../lib/siteData';
 
 type BlogPost = {
   id: string;
@@ -59,6 +60,7 @@ const readTime = Math.max(1, Math.ceil(String(post.body ?? '').trim().split(/\s+
   description={post.data.description}
   image={post.data.image}
   alternateLinks={alternateLinks}
+  footerCta={{ eyebrow: i.blog.closing.title, eyebrowAccent: i.blog.closing.titleAccent, support: i.blog.closing.text }}
 >
   <JsonLd data={articleJsonLd} />
   <article data-blog-article class="bg-paper">
@@ -110,6 +112,20 @@ const readTime = Math.max(1, Math.ceil(String(post.body ?? '').trim().split(/\s+
             <div data-blog-prose class="prose prose-lg max-w-[650px] font-body text-ink prose-headings:text-ink prose-a:text-hazel prose-a:no-underline hover:prose-a:underline prose-blockquote:border-l-black/20 prose-blockquote:text-ink-muted [&_h2]:scroll-mt-32 [&_h3]:scroll-mt-32">
               <slot />
             </div>
+
+            <!-- Author card (13/12/2026): who writes, with links to About and to the free mini audit -->
+            <aside data-blog-author class="clay-card clay-card--paper blog-author">
+              <img src={siteData.heroCutoutPhoto ?? '/images/site/hero-cutout.webp'} alt="" width="96" height="96" loading="lazy" decoding="async" class="blog-author__photo" />
+              <div class="flex flex-col gap-2">
+                <p class="font-body text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-hazel">{i.blog.author.eyebrow}</p>
+                <p class="font-heading text-2xl leading-tight text-ink">{i.blog.author.name}</p>
+                <p class="font-body text-sm leading-6 text-ink-muted">{i.blog.author.bio}</p>
+                <div class="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+                  <a href={getLocalizedRoute('contact', lang)} class="blog-read-more">{i.blog.author.auditCta}<span class="blog-read-more__arrow" aria-hidden="true">→</span></a>
+                  <a href={getLocalizedRoute('about', lang)} class="blog-read-more">{i.blog.author.aboutCta}<span class="blog-read-more__arrow" aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </aside>
 
             <footer class="mt-14 border-t border-black/10 pt-8">
               <p class="text-accent-ink font-body text-[0.72rem] font-semibold uppercase tracking-[0.28em]">{i.blog.end}</p>
@@ -212,7 +228,7 @@ const readTime = Math.max(1, Math.ceil(String(post.body ?? '').trim().split(/\s+
 
   [data-blog-prose] :global(strong) {
     padding-inline: 0.15em;
-    background: linear-gradient(transparent 45%, rgb(244 143 161 / 0.55) 45%);
+    background: linear-gradient(transparent 45%, rgb(238 154 142 / 0.55) 45%);
     color: var(--color-ink);
     font-weight: 700;
     box-decoration-break: clone;
@@ -251,7 +267,7 @@ const readTime = Math.max(1, Math.ceil(String(post.body ?? '').trim().split(/\s+
   }
 
   [data-blog-prose] :global(tbody tr:nth-child(even)) {
-    background: rgb(244 143 161 / 0.12);
+    background: rgb(238 154 142 / 0.12);
   }
 
   [data-blog-prose] :global(li::marker) {

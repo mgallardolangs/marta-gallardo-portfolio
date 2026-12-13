@@ -56,6 +56,7 @@ function localizeSkill(skill, lang) {
     id: skill.id,
     group: skill.group,
     category: skill.category,
+    featured: skill.featured === true,
     label: localize(skill.label, lang),
   };
 }

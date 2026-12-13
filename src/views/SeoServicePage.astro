@@ -7,7 +7,6 @@ import ServiceSwitcher from '../components/translation/ServiceSwitcher';
 import RelatedArticles from '../components/RelatedArticles.astro';
 import TypedTitle from '../components/TypedTitle.astro';
 import ServiceGlance from '../components/services/ServiceGlance.astro';
-import ServiceSteps from '../components/services/ServiceSteps.astro';
 import { accentHtml } from '../lib/accentHtml';
 import { getLangFromUrl, getLocalizedRoute, t } from '../i18n';
 import { getPageSeo, siteData } from '../lib/siteData';
@@ -22,6 +21,17 @@ const pageSeo = getPageSeo(siteData, 'seo', lang, {
   description: { [lang]: pageDescription },
 });
 const arsenal = getTranslationArsenalColumns(lang, siteData, 'seo');
+const audienceIcons = [
+  '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+  '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5s1.1-6.1 3.5-8.5z"/>',
+  '<path d="M4 6h9M8.5 4v2c0 4-2 7-4.5 8.5M6 10c1 2.5 3 4.2 5.5 5"/><path d="m12.5 20 3.5-8 3.5 8M13.6 17.5h4.8"/>',
+];
+const auditIcons = [
+  '<rect x="3.5" y="4.5" width="17" height="13" rx="2"/><path d="M8 21h8M12 17.5V21"/>',
+  '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+  '<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+  '<path d="M5 6.5h14M5 12h14M5 17.5h9"/><circle cx="18.5" cy="17.5" r="2.5"/>',
+];
 // SEO skills come from site data (editable in the admin); each has a category that groups them under a heading
 const skillCategories: Record<string, string> = page.arsenal.skillCategories ?? {};
 const skillGroups = [
@@ -49,7 +59,11 @@ const serviceJsonLd = {
 };
 ---
 
-<BaseLayout title={pageSeo.title} description={pageSeo.description}>
+<BaseLayout
+  title={pageSeo.title}
+  description={pageSeo.description}
+  footerCta={page.closing ? { eyebrow: page.closing.title, eyebrowAccent: page.closing.titleAccent, support: page.closing.text } : undefined}
+>
   <GsapPageRuntime />
   <script type="application/ld+json" set:html={JSON.stringify(serviceJsonLd)} />
   <div class="bg-paper" data-seo-service-page>
@@ -76,6 +90,26 @@ const serviceJsonLd = {
         </div>
       </div>
     </section>
+
+    {page.audience && (
+      <section class="bg-clay px-6 py-16 md:py-20" data-seo-audience>
+        <div class="site-container flex flex-col gap-10">
+          <div class="flex flex-col gap-4">
+            <p class="font-body text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-hazel">{page.audience.eyebrow}</p>
+            <h2 class="font-heading text-4xl leading-none text-ink md:text-5xl" set:html={accentHtml(page.audience.title, page.audience.titleAccent) ?? page.audience.title} />
+          </div>
+          <ul class="seo-audience" role="list">
+            {page.audience.items.map((item, index) => (
+              <li class:list={['clay-card seo-audience__card', index === 1 ? 'clay-card--amaranth' : 'clay-card--paper']}>
+                <span class="clay-token" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={audienceIcons[index % audienceIcons.length]} /></span>
+                <h3 class="font-heading text-xl leading-tight">{item.title}</h3>
+                <p class="font-body text-sm leading-6">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
 
     <section id="seo-services" class="scroll-mt-24 bg-ink px-6 py-16 text-paper md:py-20">
       <div class="site-container flex flex-col gap-10">
@@ -186,47 +220,38 @@ const serviceJsonLd = {
                 </div>
               ))}
             </dl>
-            <div class="flex flex-col gap-4 border-t border-paper/18 pt-6 md:flex-row md:items-center md:justify-between">
-              <p class="font-body text-base leading-7 text-paper/80 md:text-lg">{page.why.ctaText}</p>
-              <a href={getLocalizedRoute('contact', lang)} class="service-cta-light">
-                {i.home.hero.ctaDiagnosis}
-              </a>
-            </div>
           </div>
         )}
 
-        <div class="service-arsenal">
-          <article class="service-arsenal__panel">
+        <div class="service-arsenal service-arsenal--compact" data-seo-arsenal>
+          <div class="service-arsenal__tools">
             <p class="font-body text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-amaranth">{page.arsenal.toolsTitle}</p>
-            <span class="mt-4 block h-px bg-paper/18"></span>
-            <div class="service-tools-grid">
+            <ul class="service-tool-row" role="list">
               {arsenal.tools.map((tool) => (
-                <div class="service-tool">
+                <li class="service-tool-pill">
                   {tool.logoSrc ? (
-                    <img src={tool.logoSrc} alt="" width="40" height="40" loading="lazy" decoding="async" class="h-10 w-10 object-contain" />
+                    <img src={tool.logoSrc} alt="" width="22" height="22" loading="lazy" decoding="async" />
                   ) : (
                     <span class="service-tool__mono" aria-hidden="true">{tool.label.replace(/^Google\s+/, '').slice(0, 2)}</span>
                   )}
-                  <p class="font-body text-[0.68rem] font-medium uppercase tracking-[0.1em]">{tool.label}</p>
-                </div>
+                  <span>{tool.label}</span>
+                </li>
               ))}
-            </div>
-          </article>
-
-          <article class="service-arsenal__panel service-arsenal__panel--skills">
+            </ul>
+          </div>
+          <div class="service-arsenal__skills">
             <p class="font-body text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-amaranth">{page.arsenal.skillsTitle}</p>
-            <span class="mt-4 block h-px bg-paper/18"></span>
-            <div class="service-skill-groups">
+            <div class="service-skill-columns">
               {skillGroups.map((group) => (
-                <div class="service-skill-group">
+                <div class="service-skill-column">
                   {group.title && <h3 class="service-skill-group__title">{group.title}</h3>}
-                  <ul class="flex flex-wrap gap-2" role="list">
-                    {group.skills.map((skill) => <li class="service-chip">{skill.label}</li>)}
+                  <ul role="list">
+                    {group.skills.map((skill) => <li class:list={[skill.featured && 'service-skill--featured']}>{skill.label}</li>)}
                   </ul>
                 </div>
               ))}
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
@@ -235,30 +260,27 @@ const serviceJsonLd = {
       <div class="site-container seo-closing">
         <div class="seo-closing__intro">
           <p class="font-body text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-hazel">{page.budget.eyebrow}</p>
-          <TypedTitle
-            as="h2"
-            text={page.budget.title}
-
-            accent={page.budget.titleAccent}
-            trigger="visible"
-            class="font-heading text-4xl leading-none text-ink md:text-5xl"
-          />
-          <RichText text={page.budget.description} class="font-body text-base leading-8 text-ink-muted" />
+          <h2 class="font-heading text-4xl leading-none text-ink md:text-5xl" set:html={accentHtml(page.budget.title, page.budget.titleAccent) ?? page.budget.title} />
+          <RichText text={page.budget.description} class="font-body text-base leading-8 text-ink-muted md:text-lg" />
+          <a href={getLocalizedRoute('contact', lang)} class="home-hero__cta home-hero__cta--primary service-final-cta">
+            <span class="home-hero__cta-label">{i.home.hero.ctaDiagnosis}</span>
+          </a>
         </div>
-        {page.budget.highlight && (
-          <aside class="seo-budget-highlight seo-closing__offer">
-            {page.budget.highlightTitle && (
-              <h3 class="font-heading text-2xl leading-tight text-ink">{page.budget.highlightTitle}</h3>
-            )}
-            <RichText text={page.budget.highlight} class="font-body text-sm leading-7 text-ink" />
-            <a href={getLocalizedRoute('contact', lang)} class="home-hero__cta home-hero__cta--primary service-final-cta">
-              <span class="home-hero__cta-label">{i.home.hero.ctaDiagnosis}</span>
-            </a>
-          </aside>
-        )}
-        <div class="seo-closing__steps">
-          <ServiceSteps title={i.home.visibility.stepsTitle} steps={i.home.visibility.steps} />
-        </div>
+        <aside class="clay-card clay-card--paper seo-mini-audit" aria-label={page.budget.highlightTitle}>
+          <h3 class="font-heading text-2xl leading-tight text-ink">{page.budget.highlightTitle}</h3>
+          <ol class="seo-mini-audit__grid" role="list">
+            {(page.budget.items ?? []).map((item, index) => (
+              <li class="seo-mini-audit__item">
+                <span class:list={['clay-token', index === 3 && 'clay-token--amaranth']} aria-hidden="true"><svg viewBox="0 0 24 24" set:html={auditIcons[index % auditIcons.length]} /></span>
+                <p class="font-body text-sm font-semibold text-ink">{item.title}</p>
+                <p class="font-body text-xs leading-5 text-ink-muted">{item.text}</p>
+              </li>
+            ))}
+          </ol>
+          <ul class="seo-mini-audit__meta" role="list">
+            {(page.budget.meta ?? []).map((label) => <li>✓ {label}</li>)}
+          </ul>
+        </aside>
       </div>
     </section>
 

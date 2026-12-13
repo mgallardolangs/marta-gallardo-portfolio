@@ -73,23 +73,37 @@
     "nextStory": "Storia successiva",
     "end": "Fine dell’articolo",
     "relatedTitle": "Articoli correlati",
-    "metaTitle": "Blog di SEO e traduzione SEO | Marttelier"
+    "metaTitle": "Blog di SEO e traduzione SEO | Marttelier",
+    "author": {
+      "eyebrow": "Written by",
+      "name": "Marta Gallardo",
+      "bio": "Translator and SEO consultant based in Elche, Spain. I write about what I apply to my own website and my clients', in Spanish, English and French.",
+      "aboutCta": "About me",
+      "auditCta": "Get your free mini audit"
+    },
+    "closing": {
+      "title": "Want to apply this to your website?",
+      "titleAccent": "your website",
+      "text": "Start with the free mini audit: a 15-minute video call where I tell you what I'd fix first."
+    }
   },
   "contact": {
-    "title": "Collaboriamo",
-    "subtitle": "Raccontami cosa vuoi creare, adattare o posizionare. Ti risponderò con una proposta chiara per dare forma al progetto.",
+    "title": "Tell me about your project",
+    "subtitle": "Choose what you need and write to me: I'll reply within 24 hours with a clear proposal.",
     "tabs": {
-      "ugc": "UGC",
-      "seo": "Traduzione / SEO"
+      "seo": "SEO",
+      "translation": "Translation",
+      "ugc": "UGC"
     },
     "fields": {
       "company": "Azienda",
       "email": "Email",
-      "ugcDetails": "Raccontami di più del progetto creativo",
-      "seoDetails": "Quali contenuti devono essere tradotti, localizzati o ottimizzati?"
+      "seoDetails": "What's your website and what would you like to improve?",
+      "translationDetails": "What do you need translated, and into which languages?",
+      "ugcDetails": "Tell me about your brand and the product you want to show"
     },
     "companyOptional": "Facoltativo",
-    "responseNote": "Risposta chiara · contatto diretto",
+    "responseNote": "Reply within 24 hours",
     "send": "Invia",
     "response": {
       "title": "Messaggio inviato",
@@ -99,7 +113,19 @@
     "errorRequired": "Si prega di compilare questo campo.",
     "privacyConsent": "Ho letto e accetto l’{link}.",
     "privacyConsentLink": "informativa sulla privacy",
-    "privacyConsentError": "Devi accettare l’informativa sulla privacy."
+    "privacyConsentError": "Devi accettare l’informativa sulla privacy.",
+    "titleAccent": "your project",
+    "aside": {
+      "eyebrow": "Before you write",
+      "title": "Start with the free mini audit",
+      "titleAccent": "free",
+      "items": [
+        "15 min video call: I look at your website and tell you what I'd fix first",
+        "Your written proposal within 24 hours",
+        "In person in Elche; online across Alicante, the Costa Blanca and other countries"
+      ],
+      "social": "You can also find me on"
+    }
   },
   "footer": {
     "rights": "Tutti i diritti riservati",
@@ -140,6 +166,7 @@
       "eyebrow": "Chi sono",
       "highlight": "Uno sguardo creativo con precisione strategica.",
       "languagesLabel": "Lingue con cui lavoro",
+      "languagesNote": "Il sito è in spagnolo, inglese e francese, ma traduco da tutte e sei le lingue di questo passaporto.",
       "languages": [
         "Spagnolo",
         "Francese",
@@ -223,6 +250,11 @@
         }
       ],
       "stepsTitle": "Come lavoriamo"
+    },
+    "ugcStrip": {
+      "eyebrow": "Creazione di contenuti UGC",
+      "text": "Creo anche video UGC in spagnolo, inglese e francese per i brand che vogliono raggiungere il loro pubblico in ogni lingua.",
+      "cta": "Vedi il portfolio UGC"
     },
     "latestArticles": {
       "title": "Ultimi articoli su SEO e marketing digitale",
@@ -442,7 +474,68 @@
             "10 foto del prodotto"
           ]
         }
+      ],
+      "summary": "Videos from **€100**. I'll send you a fixed quote based on what you need.",
+      "vat": "Prices exclude VAT."
+    },
+    "intro": {
+      "eyebrow": "UGC content creation",
+      "text": "I'm Marta, a UGC creator based in Spain. I film natural videos and photos for your brand and, if you need it, deliver the same piece in **Spanish, English and French**.",
+      "ctaWork": "See my work",
+      "ctaQuote": "Request a quote",
+      "badgeValue": "1 shoot",
+      "badgeText": "ready for 3 markets",
+      "pauseVideo": "Pause video",
+      "playVideo": "Play video"
+    },
+    "work": {
+      "eyebrow": "Portfolio",
+      "title": "My work as a UGC creator",
+      "titleAccent": "UGC creator"
+    },
+    "offer": {
+      "eyebrow": "Services",
+      "title": "What I can do for you",
+      "titleAccent": "for you",
+      "items": [
+        {
+          "title": "UGC videos",
+          "text": "Your product shown naturally: talking to camera, with a voiceover or as a demo."
+        },
+        {
+          "title": "Product photos",
+          "text": "Real-life and flat-lay photos for your website, your ads and your social media."
+        },
+        {
+          "title": "One piece, three languages",
+          "text": "The same video in Spanish, English and French, subtitled or narrated by me."
+        },
+        {
+          "title": "Ad variations",
+          "text": "Several hooks for the same video, so you can test which one works best."
+        }
       ]
+    },
+    "closing": {
+      "title": "Shall we film something for your brand?",
+      "titleAccent": "for your brand",
+      "text": "Tell me which product you want to show and who it's for, and I'll send you an idea with a fixed quote."
+    },
+    "photos": {
+      "eyebrow": "UGC photography",
+      "title": "Product photos",
+      "titleAccent": "photos",
+      "text": "Real-life and flat-lay photos, ready for your website, your ads and your social media.",
+      "placeholder": "Product photo"
+    },
+    "social": {
+      "eyebrow": "Beyond the portfolio",
+      "title": "Follow me on social media",
+      "titleAccent": "social media",
+      "text": "That's where I share my shoots, my travels and what I learn along the way.",
+      "bio": "UGC creator · travel, languages and art",
+      "instagram": "Instagram",
+      "tiktok": "TikTok"
     }
   },
   "translationPage": {
@@ -495,7 +588,8 @@
         {
           "title": "Traduzione e gestione di contenuti e-commerce + assistenza clienti in francese",
           "highlight": "Las Tijeras Mágicas",
-          "text": "Traduzione quotidiana di schede prodotto (ES→FR/DE/IT), gestione dei cataloghi e assistenza ai clienti francofoni, mantenendo precisione e tono di marca."
+          "period": "Marzo 2024 – giugno 2025",
+          "text": "Traduzione quotidiana di schede prodotto (ES→FR/DE/IT/EN), gestione dei cataloghi e assistenza ai clienti francofoni, mantenendo precisione e tono di marca."
         },
         {
           "title": "Tirocinio freelance in traduzione giuridica",
@@ -514,8 +608,9 @@
       "studies": [
         "Laurea (Grado) in Traduzione e Interpretazione, con specializzazione in francese, scrittura e adattamento di contenuti. Seconde lingue: tedesco e italiano. Formazione in traduzione letteraria, giuridico-economica, tecnico-scientifica e audiovisiva.",
         "Erasmus+ di sei mesi a Parigi e pratica quotidiana in contesti francofoni.",
-        "Formazione continua in scrittura chiara, terminologia e ottimizzazione dei contenuti digitali.",
-        "Tirocinio in traduzione giuridica FR→ES e post-editing accanto a una traduttrice specializzata."
+        "“International SEO” at Semrush Academy, with Aleyda Solis (2026).",
+        "Digital Marketing & SEO course by Freelancer y Nómada Digital, with Andrea Peris (@andreapseo) (2026).",
+        "Formazione continua in scrittura chiara, terminologia e ottimizzazione dei contenuti digitali."
       ]
     },
     "methodology": {
@@ -607,7 +702,13 @@
       "open": "Vedi foto",
       "close": "Chiudi"
     },
-    "videoSoon": "Video di presentazione · in arrivo"
+    "videoSoon": "Video di presentazione · in arrivo",
+    "videoCaption": "One minute to meet me: who I am, how I work and why I bring languages and SEO together.",
+    "closing": {
+      "title": "Shall we get to know each other?",
+      "titleAccent": "get to know",
+      "text": "Tell me what you're working on and I'll suggest where to start: the mini audit is free."
+    }
   },
   "seoPage": {
     "hero": {
@@ -617,6 +718,25 @@
       "paragraphs": [
         "Comparire su Google non è questione di fortuna, ma di strategia. Il mio servizio di posizionamento SEO trasforma il tuo sito in un canale che attrae persone che già cercano ciò che offri: non solo più visite, ma visite con un interesse reale.",
         "Analizzo il punto di partenza del tuo sito e progetto un piano su misura: miglioro la struttura tecnica, la rilevanza dei tuoi contenuti e l'autorevolezza del tuo dominio. Ti spiego ogni passo e lavoriamo con priorità chiare."
+      ]
+    },
+    "audience": {
+      "eyebrow": "Who it's for",
+      "title": "Does one of these sound like you?",
+      "titleAccent": "sound like you",
+      "items": [
+        {
+          "title": "Businesses with local customers",
+          "text": "Shops, studios, workshops or professionals in and around Elche who want to show up on the map when someone searches nearby."
+        },
+        {
+          "title": "Businesses with customers from abroad",
+          "text": "Tourists, expats or companies from other countries: get found when they search in English or French too."
+        },
+        {
+          "title": "Websites in several languages",
+          "text": "Online shops, companies and brands with a version in another language (or planning one) that gets no visits from those markets."
+        }
       ]
     },
     "services": {
@@ -758,14 +878,42 @@
       "titleAccent": "budget",
       "description": "Il budget dipende dallo stato del sito, dall’ambito e dal tipo di supporto. Raccontami gli obiettivi del progetto e preparerò una proposta su misura.",
       "highlight": "Un’analisi di base del tuo sito con tre risultati prioritari, più una chiamata gratuita di 30 minuti per conoscere il tuo progetto e commentare i risultati. Non include un report completo né l’applicazione dei miglioramenti; se decidi di continuare, lo definiamo nella proposta.",
-      "highlightTitle": "Offro una diagnosi iniziale gratuita"
+      "highlightTitle": "Offro una diagnosi iniziale gratuita",
+      "items": [
+        {
+          "title": "Your website",
+          "text": "How Google and your customers see it"
+        },
+        {
+          "title": "Your Google profile",
+          "text": "What shows up when people find you on the map"
+        },
+        {
+          "title": "AI answers",
+          "text": "Whether ChatGPT and Gemini recommend you"
+        },
+        {
+          "title": "3 problems",
+          "text": "With screenshots and how to fix them"
+        }
+      ],
+      "meta": [
+        "15-minute video call",
+        "Proposal within 24 h",
+        "No commitment"
+      ]
     },
     "glance": [
       "Di persona a Elche; online ad Alicante, sulla Costa Blanca e in altri paesi",
       "SEO locale e internazionale in spagnolo, inglese e francese",
       "Mini audit di 30 minuti gratuito"
     ],
-    "glanceTitle": "In breve"
+    "glanceTitle": "In breve",
+    "closing": {
+      "title": "Shall we talk about how your customers find you?",
+      "titleAccent": "find you",
+      "text": "Tell me about your project and I'll tell you where I'd start."
+    }
   },
   "translationServicePage": {
     "hero": {
@@ -782,13 +930,18 @@
       "items": [
         {
           "id": "cultural-adaptation",
-          "title": "Adattamento culturale dei testi per i mercati internazionali",
-          "description": "Adatto riferimenti, tono ed espressioni perché il messaggio risulti naturale nel mercato di destinazione senza perdere la sua intenzione."
+          "title": "Cultural adaptation for each market",
+          "description": "I adjust references, tone and expressions so the message sounds natural in the target country."
         },
         {
           "id": "product-catalogues",
-          "title": "Traduzione di cataloghi e schede prodotto orientata alla conversione",
-          "description": "Una scheda prodotto non si limita a informare: aiuta a decidere l'acquisto. Traduco cataloghi e schede prodotto di negozi online curando le caratteristiche tecniche, il tono del brand e le parole chiave con cui il cliente cerca in ciascuna lingua. Ho già esperienza nella traduzione e nella gestione del catalogo di un e-commerce, con un flusso quotidiano di schede."
+          "title": "Catalogues and product pages",
+          "description": "Product pages that help people buy: technical details, brand tone and the words customers search with."
+        },
+        {
+          "id": "legal-web",
+          "title": "Website legal pages",
+          "description": "Privacy, cookies, legal notice and terms of sale, consistent with the rest of your website."
         }
       ]
     },
@@ -806,13 +959,18 @@
       "items": [
         {
           "id": "editorial-content",
-          "title": "Articoli di blog, testi aziendali e newsletter",
-          "description": "Adatto tono, terminologia e inviti all’azione affinché ogni contenuto conservi la voce del brand."
+          "title": "Blogs, newsletters and copy",
+          "description": "I adapt tone, terminology and calls to action so every piece keeps your brand's voice."
         },
         {
           "id": "technical-localization",
-          "title": "Localizzazione tecnica e specialistica (B2B)",
-          "description": "Lavoro sulla terminologia e sul contesto del settore per presentare informazioni specialistiche in modo chiaro e coerente."
+          "title": "Technical and B2B texts",
+          "description": "Data sheets, presentations and service pages with consistent terminology and a professional register."
+        },
+        {
+          "id": "translation-review",
+          "title": "Translation review",
+          "description": "I review translations done by someone else or with AI, sentence by sentence against the original."
         }
       ]
     },
@@ -892,7 +1050,8 @@
             "Controllo che ogni lingua rimandi alle altre (hreflang)"
           ]
         }
-      ]
+      ],
+      "extras": "Also: reviewing a translation (including AI translations), €0.05/word · proofreading in Spanish or French, €0.03/word · minimum order, €40."
     },
     "whatTranslate": {
       "eyebrow": "Cosa traduco",
@@ -919,6 +1078,11 @@
         "Parole chiave reali di ogni lingua",
         "Titoli, descrizioni, URL e testi alternativi"
       ]
+    },
+    "closing": {
+      "title": "Shall we take your website into another language?",
+      "titleAccent": "another language",
+      "text": "Tell me what you need translated and I'll send you a fixed quote within 48 hours."
     }
   },
   "legal": {

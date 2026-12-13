@@ -3,6 +3,7 @@ export {
   CONTACT_TAB_IDS,
   cleanupContactInquirySwitcher,
   getContactPanelState,
+  getContactTabFromHash,
   getContactTabTargetIndex,
   getNextContactInquiryTabIndex,
   initContactInquirySwitcher,

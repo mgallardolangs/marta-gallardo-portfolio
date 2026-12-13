@@ -345,7 +345,7 @@ export default function OvalMediaOrbit({
             ref={centerRef}
             className="pointer-events-none absolute left-1/2 top-1/2 z-30 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
           >
-            <span className="font-heading text-[3rem] tracking-[-0.08em] text-paper md:text-[4.75rem]">MG</span>
+            <img src="/images/brand/s2-simbolo-crema.svg" alt="" width="140" height="90" className="h-auto w-24 md:w-36" decoding="async" />
             <div ref={underlineRef} className="mt-3 h-px w-16 bg-amaranth md:w-24" />
           </div>
 

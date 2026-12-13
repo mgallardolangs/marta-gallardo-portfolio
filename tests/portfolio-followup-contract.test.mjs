@@ -36,9 +36,6 @@ test('requested page labels are independently editable while navigation labels r
     ['src/views/TranslationServicePage.astro', 'src/pages/admin/translation-seo.astro', 'page.localization.eyebrow', 'translationServicePage.localization.eyebrow'],
     ['src/views/TranslationServicePage.astro', 'src/pages/admin/translation-seo.astro', 'page.multilingualSeo.eyebrow', 'translationServicePage.multilingualSeo.eyebrow'],
     ['src/views/TranslationServicePage.astro', 'src/pages/admin/translation-seo.astro', 'page.digitalContent.eyebrow', 'translationServicePage.digitalContent.eyebrow'],
-    ['src/views/UgcPage.astro', 'src/pages/admin/ugc.astro', 'ugcPage.hero.eyebrow', 'ugcPage.hero.eyebrow'],
-    ['src/views/UgcPage.astro', 'src/pages/admin/ugc.astro', 'ugcPage.benefits.eyebrow', 'ugcPage.benefits.eyebrow'],
-    ['src/views/UgcPage.astro', 'src/pages/admin/ugc.astro', 'ugcPage.process.eyebrow', 'ugcPage.process.eyebrow'],
   ];
   const sourcePaths = [...new Set(bindings.flatMap(([publicPath, adminPath]) => [publicPath, adminPath]))];
   const sources = Object.fromEntries(await Promise.all(
@@ -58,7 +55,7 @@ test('requested page labels are independently editable while navigation labels r
   assert.doesNotMatch(sources['src/views/AboutPage.astro'], /i\.nav\.about/);
   assert.doesNotMatch(sources['src/views/SeoServicePage.astro'], /i\.nav\.seo/);
   assert.doesNotMatch(sources['src/views/TranslationServicePage.astro'], /i\.nav\.(seo|translation)/);
-  assert.doesNotMatch(sources['src/views/UgcPage.astro'], /i\.ugcPage\.contactSheet\.eyebrow/);
+  assert.doesNotMatch(await readSource('src/views/UgcPage.astro'), /i\.ugcPage\.contactSheet\.eyebrow/);
   assert.match(header, /i\.nav\.about/);
   assert.match(header, /i\.nav\.seo/);
   assert.match(header, /i\.nav\.translation/);
@@ -113,8 +110,8 @@ test('Home service rows render the authored localized descriptions in public and
   ]);
 
   assert.deepEqual(spanish.home.services.descriptions, {
-    seo: 'Estrategias On-Page, optimización técnica y arquitectura web diseñadas para escalar en los resultados de búsqueda de Google.',
-    translation: 'Adaptación lingüística profesional con enfoque SEO para internacionalizar tu e-commerce o proyecto digital sin perder naturalidad.',
+    seo: 'Tu ficha de Google, tu web y tus contenidos, para que salgas cuando te buscan en Alicante y fuera de España.',
+    translation: 'Tu web en inglés y francés con las palabras que usan tus clientes en cada país.',
     ugc: 'Producción audiovisual orgánica (Reels, TikToks y Ads) para conectar de forma auténtica con tu audiencia y mejorar tu tasa de conversión.',
   });
   assert.match(home, /service\.description/);

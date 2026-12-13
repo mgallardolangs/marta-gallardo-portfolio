@@ -77,6 +77,11 @@ export const blogPostPaths = {
     en: '/en/blog/google-business-profile-in-english-international-customers',
     fr: '/fr/blog/fiche-google-en-anglais-clients-etrangers',
   },
+  'seo-b2b-cuando-tus-clientes-son-empresas': {
+    es: '/blog/seo-b2b-cuando-tus-clientes-son-empresas',
+    en: '/en/blog/b2b-seo-when-your-customers-are-businesses',
+    fr: '/fr/blog/seo-b2b-quand-vos-clients-sont-des-entreprises',
+  },
 };
 
 // German, Italian and Catalan are not published (15/11/2026): each of their pages
