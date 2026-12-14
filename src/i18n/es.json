@@ -433,7 +433,16 @@
       "title": "Fotos de producto",
       "titleAccent": "producto",
       "text": "Fotos en contexto real y planos cenitales, listas para tu web, tus anuncios y tus redes.",
-      "placeholder": "Foto de producto"
+      "placeholder": "Foto de producto",
+      "alts": [
+        "Libro en japonés abierto sobre una manta en el sofá",
+        "Champús I.C.O.N. en tamaño de viaje junto a los de tamaño normal en la ducha",
+        "Portátil con el pódcast «Café Francés» y auriculares sobre el teclado",
+        "Rutina de noche sobre las sábanas: sérum, mascarilla, rodillo facial y vela",
+        "Equipo de creadora UGC: iPhone, foco, trípode, micrófono y soporte de ventosas",
+        "Desayuno visto desde arriba: tostada francesa con fruta y plato de salmón",
+        "Escritorio de estudio de alemán con apuntes, diccionario visual y rotuladores"
+      ]
     },
     "social": {
       "eyebrow": "Más allá del portfolio",

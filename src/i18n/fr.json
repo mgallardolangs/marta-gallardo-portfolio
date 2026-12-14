@@ -526,7 +526,16 @@
       "title": "Photos produit",
       "titleAccent": "produit",
       "text": "Photos en situation réelle et vues du dessus, prêtes pour votre site, vos publicités et vos réseaux.",
-      "placeholder": "Photo produit"
+      "placeholder": "Photo produit",
+      "alts": [
+        "Livre en japonais ouvert sur un plaid dans le canapé",
+        "Shampoings I.C.O.N. format voyage à côté des grands formats dans la douche",
+        "Ordinateur portable avec le podcast « Café Francés » et des écouteurs sur le clavier",
+        "Routine du soir sur les draps : sérum, masque, rouleau facial et bougie",
+        "Matériel de créatrice UGC : iPhone, lampe, trépied, micro et support à ventouses",
+        "Petit-déjeuner vu du dessus : pain perdu aux fruits et assiette de saumon",
+        "Bureau d’étude de l’allemand avec notes, dictionnaire visuel et surligneurs"
+      ]
     },
     "social": {
       "eyebrow": "Au-delà du portfolio",
