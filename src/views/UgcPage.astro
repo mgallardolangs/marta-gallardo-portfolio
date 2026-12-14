@@ -117,10 +117,10 @@ const contactHref = `${getLocalizedRoute('contact', lang)}#ugc`;
             <h2 class="font-heading text-4xl leading-none text-ink md:text-5xl" set:html={accentHtml(i.ugcPage.photos.title, i.ugcPage.photos.titleAccent) ?? i.ugcPage.photos.title} />
             <p class="font-body text-base leading-8 text-ink-muted md:text-lg">{i.ugcPage.photos.text}</p>
           </div>
-          <div class="ugc-photos__strip">
+          <div class="ugc-photos__strip" tabindex="0" role="region" aria-label={i.ugcPage.photos.title}>
             {productPhotos.length > 0
-              ? productPhotos.map((photo) => (
-                  <figure class="ugc-photos__item clay-card clay-card--paper"><img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" /></figure>
+              ? productPhotos.map((photo, index) => (
+                  <figure class="ugc-photos__item clay-card clay-card--paper"><img src={photo.src} alt={i.ugcPage.photos.alts?.[index] ?? photo.alt} width={1000} height={1400} loading="lazy" decoding="async" /></figure>
                 ))
               : Array.from({ length: 5 }, () => (
                   <figure class="ugc-photos__item ugc-photos__item--empty clay-card clay-card--paper"><span>{i.ugcPage.photos.placeholder}</span></figure>

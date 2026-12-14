@@ -526,7 +526,16 @@
       "title": "Product photos",
       "titleAccent": "photos",
       "text": "Real-life and flat-lay photos, ready for your website, your ads and your social media.",
-      "placeholder": "Product photo"
+      "placeholder": "Product photo",
+      "alts": [
+        "Japanese book open on a blanket on the sofa",
+        "Travel-size I.C.O.N. shampoos next to full-size bottles in the shower",
+        "Laptop playing the “Café Francés” podcast with earbuds on the keyboard",
+        "Night routine on the bed sheets: serum, sheet mask, face roller and candle",
+        "UGC creator kit: iPhone, light, tripod, microphone and suction phone mount",
+        "Breakfast from above: French toast with fruit and a salmon plate",
+        "German study desk with notes, a visual dictionary and highlighters"
+      ]
     },
     "social": {
       "eyebrow": "Beyond the portfolio",

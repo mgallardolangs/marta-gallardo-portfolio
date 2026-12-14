@@ -38,7 +38,15 @@
     "art": [],
     "all": []
   },
-  "ugcProductPhotos": [],
+  "ugcProductPhotos": [
+    { "src": "/images/ugc/fotos/libro-cozy-sofa.webp", "alt": "Libro en japonés abierto sobre una manta en el sofá" },
+    { "src": "/images/ugc/fotos/champus-icon-viaje.webp", "alt": "Champús I.C.O.N. en tamaño de viaje junto a los de tamaño normal en la ducha" },
+    { "src": "/images/ugc/fotos/podcast-frances-portatil.webp", "alt": "Portátil con el pódcast «Café Francés» y auriculares sobre el teclado" },
+    { "src": "/images/ugc/fotos/rutina-noche-skincare.webp", "alt": "Rutina de noche sobre las sábanas: sérum, mascarilla, rodillo facial y vela" },
+    { "src": "/images/ugc/fotos/equipo-creadora-ugc.webp", "alt": "Equipo de creadora UGC: iPhone, foco, trípode, micrófono y soporte de ventosas" },
+    { "src": "/images/ugc/fotos/desayuno-cenital.webp", "alt": "Desayuno visto desde arriba: tostada francesa con fruta y plato de salmón" },
+    { "src": "/images/ugc/fotos/escritorio-idiomas.webp", "alt": "Escritorio de estudio de alemán con apuntes, diccionario visual y rotuladores" }
+  ],
   "nicheIcons": {
     "travel": "",
     "languages": "",
